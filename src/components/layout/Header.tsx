@@ -5,6 +5,7 @@ import { resolveHref } from '@/components/ui/CMSLink'
 import { isMediaDoc } from '@/components/ui/Media'
 import { getGlobal } from '@/lib/cms/queries'
 import { mediaSrc } from '@/lib/url'
+import { HeaderShell } from './HeaderShell'
 import { DesktopNav, MobileNav, type NavItem, type NavLink } from './NavClient'
 
 export async function Header() {
@@ -28,15 +29,22 @@ export async function Header() {
   const ctaHref = resolveHref(header.quoteCta)
   const cta = ctaHref && header.quoteCta?.label ? { label: header.quoteCta.label, href: ctaHref } : null
   const logo = isMediaDoc(settings.logo) ? settings.logo : null
+  const logoDark = isMediaDoc(settings.logoOnDark) ? settings.logoOnDark : null
   const phone = header.showContactShortcuts && settings.phone ? { href: `tel:${settings.phone}`, label: settings.phoneDisplay ?? settings.phone } : null
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-white [--header-h:4.5rem]">
+    <HeaderShell>
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-4 xl:gap-6">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${settings.siteName} home`}>
           {logo?.url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={mediaSrc(logo.url)} alt="" width={logo.width ?? 160} height={logo.height ?? 48} className="h-10 w-auto" />
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={mediaSrc(logo.url)} alt="" width={logo.width ?? 160} height={logo.height ?? 48} className="logo-on-light h-10 w-auto" />
+              {logoDark?.url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={mediaSrc(logoDark.url)} alt="" width={logoDark.width ?? 160} height={logoDark.height ?? 48} className="logo-on-dark h-10 w-auto" />
+              ) : null}
+            </>
           ) : (
             <span className="text-step-1 font-extrabold [font-variation-settings:'wdth'_120]">{settings.siteName}</span>
           )}
@@ -44,7 +52,7 @@ export async function Header() {
         <DesktopNav items={items} cta={cta} />
         <div className="flex items-center gap-3">
           {phone ? (
-            <a href={phone.href} className="hidden font-semibold xl:inline" data-track="click_to_call" data-cta-location="header">
+            <a href={phone.href} className="hidden font-medium xl:inline" data-track="click_to_call" data-cta-location="header">
               {phone.label}
             </a>
           ) : null}
@@ -56,6 +64,6 @@ export async function Header() {
           <MobileNav items={items} cta={cta} phone={phone} />
         </div>
       </div>
-    </header>
+    </HeaderShell>
   )
 }

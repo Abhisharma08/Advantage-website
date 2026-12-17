@@ -60,3 +60,4 @@ node_modules/
 .env.test
 /test-results/
 /playwright-report/
+/data/source/screenshots/

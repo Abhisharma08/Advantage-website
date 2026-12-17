@@ -88,6 +88,12 @@ export const CaseStudies: CollectionConfig = {
         seoTab,
       ],
     },
+    {
+      name: 'bannerImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { position: 'sidebar', description: 'Wide photo behind the page title. Falls back to the default banner in Site settings.' },
+    },
     ...routeFields('work'),
     publishedAtField,
     createdByField,

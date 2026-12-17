@@ -1,42 +1,44 @@
 @import 'tailwindcss';
 
 /*
- * AD Vantage design tokens, derived from the logo (black, slate grey, leaf green #6CB442/#36A848).
- * Ink text on cool paper; signal green (logo hue, darkened to pass WCAG AA) for actions;
- * route = the logo's leaf green, used only for decorative route lines and markers (never text).
- * One family (Archivo) using its width axis: expanded, heavy headings like street signage.
+ * AD Vantage design tokens — aligned with the live advanintegrated.in brand:
+ * Roboto, dark-navy headings (#050748), brand green (#4abc1e) for accents and fills,
+ * light-green tint bands (#e3ffd9) and a near-black navy footer (#000014).
+ * Text-bearing green (buttons, dates, links) uses a deeper green of the same hue (#2e7d0f)
+ * so white/green text meets WCAG AA (the source green is 2.47:1 on white).
  */
 @theme {
-  --color-ink: #1d2321;
-  --color-paper: #f7f8f5;
+  --color-ink: #050748;
+  --color-body: #2f3150;
+  --color-paper: #f6f8fb;
   --color-white: #ffffff;
-  --color-signal: #23803a;
-  --color-signal-dark: #1a6330;
-  --color-signal-tint: #e8f4e3;
-  --color-route: #6cb442;
-  --color-stone: #5b6360;
-  --color-rule: #d9ded9;
+  --color-signal: #2e7d0f;
+  --color-signal-dark: #245f0b;
+  --color-signal-tint: #e3ffd9;
+  --color-route: #4abc1e;
+  --color-stone: #5f6184;
+  --color-rule: #e4e6ef;
+  --color-night: #000014;
   --color-danger: #b3261e;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale: 1.25 (major third) from 17px body */
   --text-step--1: 0.875rem;
   --text-step-0: 1.0625rem;
-  --text-step-1: 1.3125rem;
-  --text-step-2: 1.625rem;
-  --text-step-3: 2.0625rem;
-  --text-step-4: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
-  --text-step-5: clamp(2.6rem, 1.6rem + 4.4vw, 4.75rem);
+  --text-step-1: 1.25rem;
+  --text-step-2: 1.5rem;
+  --text-step-3: 2rem;
+  --text-step-4: clamp(2rem, 1.6rem + 1.6vw, 2.625rem);
+  --text-step-5: clamp(2.4rem, 1.7rem + 2.8vw, 3.5rem);
 
-  --radius-sm: 4px;
+  --radius-sm: 6px;
   --radius-md: 10px;
 }
 
 @layer base {
   html {
-    color: var(--color-ink);
-    background: var(--color-paper);
+    color: var(--color-body);
+    background: var(--color-white);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 6rem;
@@ -44,40 +46,39 @@
   body {
     font-family: var(--font-sans);
     font-size: var(--text-step-0);
-    line-height: 1.6;
-    font-variation-settings: 'wdth' 100;
+    line-height: 1.65;
   }
-  /* Display headings (titles, section heads): expanded + heavy, like street signage. */
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   h1 {
     font-size: var(--text-step-5);
-    font-variation-settings: 'wdth' 118;
   }
   h2 {
     font-size: var(--text-step-4);
-    font-variation-settings: 'wdth' 112;
   }
   h3 {
     font-size: var(--text-step-2);
-    font-weight: 750;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    font-variation-settings: 'wdth' 104;
+    font-weight: 600;
+    letter-spacing: 0;
   }
   h4 {
     font-size: var(--text-step-1);
-    font-weight: 700;
-    line-height: 1.25;
+    font-weight: 600;
     letter-spacing: 0;
-    font-variation-settings: 'wdth' 100;
+  }
+  .on-dark h1,
+  .on-dark h2,
+  .on-dark h3,
+  .on-dark h4 {
+    color: #fff;
   }
   p {
     text-wrap: pretty;
@@ -86,7 +87,7 @@
     color: inherit;
   }
   :focus-visible {
-    outline: 3px solid var(--color-signal-dark);
+    outline: 3px solid var(--color-signal);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -112,12 +113,17 @@
 
   /* Structural device: the route line. Marks the start of a titled section. */
   .route-rule {
+    display: none;
+  }
+  /* Small green label above headings (as on the live site's “ABOUT US”). */
+  .eyebrow {
     display: block;
-    width: 3.5rem;
-    height: 0.375rem;
-    border-radius: 999px;
-    background: var(--color-route);
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.75rem;
+    font-size: var(--text-step--1);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-signal);
   }
   .on-dark .route-rule {
     background: var(--color-route);
@@ -138,22 +144,19 @@
   }
   /* Reading headings inside long-form copy: normal width, quieter than display heads. */
   .prose-site {
-    color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+    color: var(--color-body);
   }
   .prose-site h2 {
-    font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);
-    font-weight: 750;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    font-variation-settings: 'wdth' 102;
-    margin-top: 2.2em;
+    font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 2em;
     color: var(--color-ink);
   }
   .prose-site h3 {
     font-size: var(--text-step-1);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
-    font-variation-settings: 'wdth' 100;
     margin-top: 1.8em;
     color: var(--color-ink);
   }
@@ -168,7 +171,7 @@
     margin-top: 0;
   }
   .prose-site strong {
-    font-weight: 650;
+    font-weight: 600;
     color: var(--color-ink);
   }
   .prose-site h2 + *,
@@ -225,24 +228,34 @@
   .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     min-height: 3rem;
-    padding: 0.75rem 1.35rem;
-    font-weight: 700;
-    font-variation-settings: 'wdth' 110;
-    border-radius: var(--radius-sm);
+    padding: 0.75rem 1.75rem;
+    font-weight: 500;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    border-radius: 999px;
     text-decoration: none;
     transition:
       background-color 150ms,
       color 150ms,
-      border-color 150ms;
+      border-color 150ms,
+      box-shadow 150ms;
   }
   .btn-primary {
     background: var(--color-signal);
     color: #fff;
+    box-shadow: 0 8px 20px -10px rgb(46 125 15 / 0.7);
   }
   .btn-primary:hover {
     background: var(--color-signal-dark);
+  }
+  .btn-secondary {
+    border: 2px solid currentColor;
+  }
+  .btn-secondary:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
   }
   .btn:active {
     transform: translateY(1px);
@@ -251,16 +264,53 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
-  .btn-secondary {
-    border: 2px solid currentColor;
-  }
-  .btn-secondary:hover {
-    background: color-mix(in srgb, currentColor 8%, transparent);
-  }
   .link-text {
-    font-weight: 700;
-    color: var(--color-signal-dark);
+    font-weight: 500;
+    color: var(--color-signal);
     text-underline-offset: 4px;
+  }
+  .on-dark .link-text {
+    color: var(--color-route);
+  }
+
+  /* data-dark-hero is only set by the page banner and full-bleed hero components, which always
+     open a page. Fixed header that sits transparently over a dark banner/hero at the top of the page
+     (like the live site) and turns solid white once the page scrolls. */
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    background: #fff;
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-rule);
+    transition:
+      background-color 200ms,
+      color 200ms,
+      border-color 200ms,
+      box-shadow 200ms;
+  }
+  .site-header[data-scrolled='true'] {
+    box-shadow: 0 10px 30px -20px rgb(5 7 72 / 0.45);
+  }
+  .site-main {
+    padding-top: 4.5rem;
+  }
+  body:has(.site-main [data-dark-hero]) .site-main {
+    padding-top: 0;
+  }
+  body:has(.site-main [data-dark-hero]) .site-header:not([data-scrolled='true']):not([data-menu-open='true']) {
+    background: transparent;
+    border-color: transparent;
+    color: #fff;
+  }
+  .site-header .logo-on-dark {
+    display: none;
+  }
+  body:has(.site-main [data-dark-hero]) .site-header:not([data-scrolled='true']):not([data-menu-open='true']) .logo-on-dark {
+    display: block;
+  }
+  body:has(.site-main [data-dark-hero]) .site-header:not([data-scrolled='true']):not([data-menu-open='true']) .logo-on-light {
+    display: none;
   }
 }
 
@@ -281,5 +331,22 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Chevron on “more” style pill buttons (as on the live site). */
+  .btn-more::after {
+    content: '';
+    width: 0.45em;
+    height: 0.45em;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-left: 0.15em;
+  }
+  /* Dark photo band used behind page titles and the home hero. */
+  .photo-band-overlay {
+    background: linear-gradient(180deg, rgb(0 0 20 / 0.72) 0%, rgb(0 0 20 / 0.55) 45%, rgb(0 0 20 / 0.7) 100%);
   }
 }

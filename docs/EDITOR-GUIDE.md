@@ -28,6 +28,10 @@ The dashboard shows drafts awaiting review, recently updated articles and (for a
 
 ![Live preview](images/admin-live-preview.png)
 
+## Page banners
+
+Inner pages open with a photo banner behind the title (as on the previous site). Pages use a **Hero** section with the **Banner** variant; services, articles and case studies use the **Banner image** field in the sidebar. If no banner is set, the **Default banner** from Site settings → Identity is used. Choose wide, dark-enough photos — the title is white.
+
 ## Home page slider
 
 The home page Hero section uses the **Slider** variant. The hero's own fields are slide 1 (it carries the page H1). Open **Slider → Additional slides** to add, reorder (drag) or remove slides (up to 5 extra). Each slide needs a heading and a landscape photo at least 1600 px wide — set the focal point on the photo. Turn **Advance automatically** off to make the slider manual, or change **Seconds per slide**. Visitors can always pause, go back or pick a slide; auto-rotation stops while the slider is hovered or focused and never runs for people who prefer reduced motion. Any other page can use the Slider variant too.

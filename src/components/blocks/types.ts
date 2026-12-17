@@ -1,4 +1,5 @@
 import type { Page } from '@/payload-types'
+import type { Crumb } from '@/components/ui/Breadcrumbs'
 import type { RoutedCollection, RoutedDoc } from '@/lib/cms/queries'
 
 export type LayoutBlock = NonNullable<Page['layout']>[number]
@@ -9,6 +10,8 @@ export type BlockContext = {
   collection: RoutedCollection
   path: string
   pageNumber: number
+  /** Breadcrumb trail for the page (shown in banner heroes). */
+  crumbs?: Crumb[]
   /** Whether this block is the first on the page (above the fold). */
   isFirst: boolean
 }

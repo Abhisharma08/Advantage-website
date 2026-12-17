@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+
+import { setHeaderMenuOpen } from './HeaderShell'
 import React, { useEffect, useId, useRef, useState } from 'react'
 
 export type NavLink = { label: string; href: string; newTab?: boolean }
@@ -55,6 +57,9 @@ function DesktopMenu({ item, cta }: { item: Extract<NavItem, { kind: 'menu' }>; 
     setOpen(false)
   }
   useEffect(() => {
+    setHeaderMenuOpen(ref.current, open)
+  }, [open])
+  useEffect(() => {
     if (!open) return
     const onDoc = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
     const onKey = (e: KeyboardEvent) => {
@@ -86,8 +91,8 @@ function DesktopMenu({ item, cta }: { item: Extract<NavItem, { kind: 'menu' }>; 
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
         className={[
-          'relative flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 font-semibold hover:text-signal-dark xl:px-3',
-          open ? 'text-signal-dark' : '',
+          'relative flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-[0.95rem] font-medium uppercase tracking-[0.02em] hover:text-route xl:px-3',
+          open ? 'text-signal' : '',
           sectionActive ? 'after:absolute after:inset-x-2 after:-bottom-[0.95rem] after:h-1 after:rounded-full after:bg-route xl:after:inset-x-3' : '',
         ].join(' ')}
       >
@@ -100,7 +105,7 @@ function DesktopMenu({ item, cta }: { item: Extract<NavItem, { kind: 'menu' }>; 
       <div
         id={id}
         hidden={!open}
-        className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-rule bg-white shadow-[0_24px_48px_-24px_rgba(29,35,33,0.35)]"
+        className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-rule bg-white text-ink shadow-[0_24px_48px_-24px_rgba(5,7,72,0.35)]"
       >
         <div className="container-site py-8 xl:py-10">
           <div className="grid gap-x-10 gap-y-8" style={{ gridTemplateColumns: template }}>
@@ -161,7 +166,7 @@ export function DesktopNav({ items, cta }: { items: NavItem[]; cta?: NavLink | n
               <A
                 link={item}
                 current={isActive(pathname, item.href)}
-                className="relative flex min-h-11 items-center whitespace-nowrap px-2 font-semibold hover:text-signal-dark xl:px-3 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-2 xl:aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-[0.95rem] aria-[current=page]:after:h-1 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-route"
+                className="relative flex min-h-11 items-center whitespace-nowrap px-2 text-[0.95rem] font-medium uppercase tracking-[0.02em] hover:text-route xl:px-3 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-2 xl:aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-[0.95rem] aria-[current=page]:after:h-1 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-route"
               />
             </li>
           ),
@@ -182,6 +187,7 @@ export function MobileNav({ items, cta, phone }: { items: NavItem[]; cta?: NavLi
     setOpen(false)
   }
   useEffect(() => {
+    setHeaderMenuOpen(buttonRef.current, open)
     document.body.style.overflow = open ? 'hidden' : ''
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -195,10 +201,10 @@ export function MobileNav({ items, cta, phone }: { items: NavItem[]; cta?: NavLi
   }, [open])
   return (
     <div className="lg:hidden">
-      <button ref={buttonRef} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)} className="flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] border-2 border-ink px-3 font-semibold">
+      <button ref={buttonRef} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)} className="flex min-h-11 items-center gap-2 rounded-full border-2 border-current px-4 font-medium">
         {open ? 'Close' : 'Menu'}
       </button>
-      <div id={panelId} hidden={!open} className="fixed inset-x-0 top-[var(--header-h,4.5rem)] bottom-0 z-40 overflow-y-auto bg-white px-5 pt-4 pb-10">
+      <div id={panelId} hidden={!open} className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto bg-white px-5 pt-4 pb-10 text-ink">
         <nav aria-label="Main (mobile)">
           <ul className="divide-y divide-rule">
             {items.map((item) =>

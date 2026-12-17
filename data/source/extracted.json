@@ -1,5 +1,5 @@
 {
-  "extractedAt": "2026-12-17T06:25:23.293Z",
+  "extractedAt": "2026-12-17T13:18:05.028Z",
   "totals": {
     "pages": 89,
     "byType": {
@@ -1009,7 +1009,7 @@
       "path": "/3d-hoardings-advertising",
       "variants": [],
       "type": "service",
-      "contentHash": "1060f515dc7a11ca9ad87120c6ac0823743da1a9bc555c0d4d8e67602b86fe9b",
+      "contentHash": "2e8944676eff0e0c3b7d9946d33d292e08e7a32cc8afece85e9356840c04c061",
       "meta": {
         "title": "Advan Integrated",
         "description": "Advan Integrated official website.",
@@ -1024,18 +1024,9 @@
       },
       "sections": [
         {
-          "kind": "richText",
+          "kind": "textImage",
+          "heading": "3D Digital Billboards",
           "body": [
-            {
-              "type": "heading",
-              "level": 2,
-              "children": [
-                {
-                  "type": "text",
-                  "text": "3D Digital Billboards"
-                }
-              ]
-            },
             {
               "type": "paragraph",
               "children": [
@@ -1054,7 +1045,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "image": {
+            "src": "https://advanintegrated.in/images/service/3D-OOH-done-for-Ray-Ban-by-Advantage-Integrated-Marketing-2-1.mp4",
+            "alt": ""
+          },
+          "imagePosition": "right"
         },
         {
           "kind": "textImage",

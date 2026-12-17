@@ -6,6 +6,7 @@ import { isMediaDoc, Media } from '@/components/ui/Media'
 import { RichText } from '@/components/ui/RichText'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { slugify } from '@/lib/routing/normalize'
+import { mediaSrc } from '@/lib/url'
 import type { BlockProps } from './types'
 
 export function RichTextBlock({ block }: BlockProps<'richText'>) {
@@ -37,7 +38,23 @@ export function TextImageBlock({ block }: BlockProps<'textImage'>) {
           </div>
         </div>
         <div className={['md:col-span-6', imageLeft ? 'md:order-1' : ''].join(' ')}>
-          <Media media={block.media} sizes="(min-width: 768px) 50vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
+          {isMediaDoc(block.media) && block.media.mimeType?.startsWith('video/') ? (
+            // Short campaign clip: muted loop like the live site; controls let visitors pause it.
+            <video
+              className="aspect-video w-full rounded-[var(--radius-md)] bg-night object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              aria-label={block.media.alt || block.heading || 'Campaign video'}
+            >
+              <source src={mediaSrc(block.media.url)} type={block.media.mimeType} />
+            </video>
+          ) : (
+            <Media media={block.media} sizes="(min-width: 768px) 50vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
+          )}
           {isMediaDoc(block.media) && block.media.caption ? <p className="mt-2 text-step--1 text-stone">{block.media.caption}</p> : null}
         </div>
       </div>

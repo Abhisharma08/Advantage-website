@@ -57,6 +57,12 @@ export const Posts: CollectionConfig = {
       ],
       admin: { position: 'sidebar' },
     },
+    {
+      name: 'bannerImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { position: 'sidebar', description: 'Wide photo behind the page title. Falls back to the default banner in Site settings.' },
+    },
     { name: 'author', type: 'relationship', relationTo: 'team', admin: { position: 'sidebar', description: 'Approved team profile (optional).' } },
     {
       name: 'publishedAt',

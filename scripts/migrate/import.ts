@@ -67,7 +67,6 @@ async function importMedia() {
   const stats = { created: 0, existing: 0, failed: 0, skippedMissingFile: 0 }
   for (const entry of Object.values(manifest.entries)) {
     if (entry.status !== 'ok' || !entry.file || !entry.sha256) continue
-    if (/\/images\/hero\//.test(entry.url)) continue // decorative banner backgrounds; not used in the new design
     if (!existsSync(path.join(DATA, entry.file))) {
       // Binary not present in this checkout (e.g. CI). Content imports without it; re-run after downloading media.
       stats.skippedMissingFile++
@@ -412,13 +411,27 @@ async function main() {
   for (const g of SERVICE_GROUPS) navGroup.set(g.hubPath, g.key)
 
   /* ---- service groups ---- */
+  const homeFeatureItems = home.sections.flatMap((s) => (s.kind === 'features' ? s.items : []))
+  const homeCards = new Map<string, (typeof homeFeatureItems)[number]>()
+  for (const [key, title] of [['retail-branding', /retail/i], ['outdoor-ads', /outdoor/i], ['brand-activation', /activation/i]] as const) {
+    const item = homeFeatureItems.find((it) => title.test(it.title))
+    if (item) homeCards.set(key, item)
+  }
   const groupIds = new Map<string, number>()
   for (const g of SERVICE_GROUPS) {
     const id = await upsert({
       collection: 'service-groups',
       sourceKey: g.key,
       where: { key: { equals: g.key } },
-      data: { name: g.name, key: g.key, order: g.order, icon: g.icon },
+      data: {
+        name: g.name,
+        key: g.key,
+        order: g.order,
+        icon: g.icon,
+        // Card photo + description from the live home page “What we do” cards.
+        image: mediaId(homeCards.get(g.key)?.icon?.src) ?? undefined,
+        description: homeCards.get(g.key)?.text ?? undefined,
+      },
       contentType: 'serviceGroup',
     })
     if (id && id > 0) groupIds.set(g.key, id)
@@ -500,6 +513,7 @@ async function main() {
         navigationLabel: override.navigationLabel ?? navLabel.get(page.path) ?? hubGroup?.name ?? undefined,
         summary: summaryFrom(page, flags),
         coverImage: mediaId(firstImage?.src) ?? undefined,
+        bannerImage: mediaId(page.hero.backgroundImage) ?? undefined,
         layout,
         group: groupKey ? groupIds.get(groupKey) : undefined,
         order: (i + 1) * 10,
@@ -546,6 +560,7 @@ async function main() {
         slug,
         excerpt: post.excerpt ?? undefined,
         coverImage: mediaId(post.coverImage?.src) ?? undefined,
+        bannerImage: mediaId(byPath.get('/blog')?.hero.backgroundImage) ?? undefined,
         body: lex(post.body),
         displayType: story ? 'campaign' : 'insight',
         client: story ? clientIds.get(story.client) : undefined,
@@ -586,7 +601,18 @@ async function main() {
 
   /* ---- pages ---- */
   const pageDefs: Array<{ path: string; title: string; pageType: string; layout: Array<Record<string, unknown>>; flags: string[]; slug: string; isHome?: boolean }> = []
-  const minimalHero = (heading: string, intro?: string | null) => ({ blockType: 'hero', heading, intro: intro ?? undefined, variant: 'minimal', alignment: 'left', useAsPageHeading: true, settings: settings() })
+  // Inner-page title band (live-site style): the page's own banner photo, else the default banner.
+  const defaultBannerSrc = byPath.get('/blog')?.hero.backgroundImage
+  const minimalHero = (heading: string, intro?: string | null, bannerSrc?: string | null) => ({
+    blockType: 'hero',
+    heading,
+    intro: intro ?? undefined,
+    variant: 'banner',
+    alignment: 'center',
+    useAsPageHeading: true,
+    media: mediaId(bannerSrc ?? defaultBannerSrc) ?? undefined,
+    settings: settings(),
+  })
 
   // Home
   {
@@ -608,7 +634,7 @@ async function main() {
         heading: video?.heading ?? home.hero.heading ?? 'AD Vantage',
         intro: video?.text ?? undefined,
         variant: 'slider',
-        alignment: 'left',
+        alignment: 'center',
         useAsPageHeading: true,
         media: mediaId('https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp') ?? undefined,
         // Additional slides: each uses a service page's own heading/tagline and campaign photo.
@@ -622,19 +648,28 @@ async function main() {
         autoplay: true,
         interval: 7,
         video: mediaId(video?.src) ?? undefined,
-        primaryCta: internalLink('/contact', 'Request a quote'),
-        secondaryCta: internalLink('/our-work', 'See our work'),
+        primaryCta: internalLink(video?.cta?.href ?? '/contact', video?.cta?.label ?? 'Get to know more'),
+        settings: settings(),
+      },
+      // “Our creative spark” band with the source “Our Work” button.
+      {
+        blockType: 'hero',
+        heading: sparkHeading ? blockText([sparkHeading]) : 'Our creative spark—your business advantage.',
+        variant: 'minimal',
+        alignment: 'center',
+        useAsPageHeading: false,
+        primaryCta: internalLink('/our-work', 'Our Work'),
         settings: settings(),
       },
       {
         blockType: 'serviceCards',
-        heading: sparkHeading ? blockText([sparkHeading]) : 'What we do',
+        heading: whatWeDo ? blockText(whatWeDo.body.filter((b) => b.type === 'heading').slice(-1)) || 'What we do' : 'What we do',
         intro: wwdParas.join(' ') || undefined,
         mode: 'groups',
-        settings: settings('default', 'spacious'),
+        variant: 'cards',
+        settings: settings('default'),
       },
     ]
-    if (projects) layout.push({ blockType: 'portfolioGrid', heading: 'Our work', intro: blockText(richs.find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) || undefined, mode: 'recent', limit: 6, viewAllLabel: 'Explore all work', settings: settings('muted') })
     const storyImage = mediaId('https://advanintegrated.in/images/about/our-story.webp')
     if (aboutIntro && storyImage) {
       const aboutHeading = aboutIntro.body.find((b) => b.type === 'heading')
@@ -643,18 +678,34 @@ async function main() {
         heading: aboutHeading ? blockText([aboutHeading]) : 'About us',
         body: lex(aboutIntro.body.filter((b) => b !== aboutHeading).map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)), false),
         media: storyImage,
-        imagePosition: 'left',
-        cta: internalLink('/about', 'More about AD Vantage'),
-        settings: settings(),
+        imagePosition: 'right',
+        cta: internalLink('/about', 'Read More'),
+        settings: settings('brand'),
       })
-      flags.push('Home “About Us” now pairs the source copy with the About page “Our story” photo; CTA label “More about AD Vantage” is new.')
     } else if (aboutIntro) layout.push({ blockType: 'richText', content: lex(aboutIntro.body), width: 'prose', settings: settings() })
-    if (testimonialsSection && testimonialIds.length) layout.push({ blockType: 'testimonials', heading: testimonialsSection.heading, testimonials: testimonialIds, variant: 'grid', settings: settings('brand') })
-    if (logos) layout.push({ blockType: 'logoCloud', heading: logos.heading, mode: 'featured', limit: 30, settings: settings() })
-    layout.push({ blockType: 'articleFeed', heading: 'From the blog', mode: 'recent', displayType: 'insight', limit: 3, settings: settings('muted') })
-    if (cta) layout.push({ blockType: 'cta', heading: cta.heading, text: cta.text ? cta.text.charAt(0) + cta.text.slice(1).toLowerCase() : undefined, buttons: [{ link: { ...internalLink('/contact', 'Request a quote'), appearance: 'primary' } }], showContactShortcuts: true, settings: settings('dark') })
+    if (projects)
+      layout.push({
+        blockType: 'portfolioGrid',
+        heading: 'Our Work',
+        intro: blockText(richs.find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) || undefined,
+        mode: 'recent',
+        limit: 6,
+        viewAllLabel: (projects as { cta?: { label: string } }).cta?.label ?? 'Explore All',
+        settings: settings('dark'),
+      })
+    if (testimonialsSection && testimonialIds.length) layout.push({ blockType: 'testimonials', heading: testimonialsSection.heading, testimonials: testimonialIds, variant: 'grid', settings: settings() })
+    if (logos) layout.push({ blockType: 'logoCloud', heading: logos.heading, mode: 'featured', limit: 30, settings: settings('brand') })
+    if (cta && formId && formId > 0)
+      layout.push({
+        blockType: 'enquiryForm',
+        heading: cta.heading,
+        intro: cta.text ?? undefined,
+        form: formId,
+        showContactDetails: true,
+        settings: { ...settings('default'), anchorId: 'enquiry' },
+      })
     flags.push('Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new.')
-    flags.push('“From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case.')
+    flags.push('Home follows the live-site section order (hero, creative-spark band, What we do, About, Our Work, logos, contact form).')
     pageDefs.push({ path: '/', title: 'Home', slug: 'home', isHome: true, pageType: 'landing', layout, flags })
   }
   // Services index
@@ -667,14 +718,14 @@ async function main() {
       slug: 'services',
       pageType: 'hub',
       flags,
-      layout: [minimalHero(p.hero.heading ?? 'Services', p.hero.subheading), { blockType: 'serviceCards', mode: 'groups', settings: settings('default') }, ...attachOrphanHeadings(p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j + 1)))],
+      layout: [minimalHero(p.hero.heading ?? 'Services', p.hero.subheading, p.hero.backgroundImage), { blockType: 'serviceCards', mode: 'groups', variant: 'map', settings: settings('default') }, ...attachOrphanHeadings(p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j + 1)))],
     })
   }
   // About
   {
     const p = byPath.get('/about')!
     const flags = [...p.editorialFlags]
-    pageDefs.push({ path: '/about', title: p.hero.heading ?? 'About Us', slug: 'about', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'About Us'), ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j))] })
+    pageDefs.push({ path: '/about', title: p.hero.heading ?? 'About Us', slug: 'about', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'About Us', null, p.hero.backgroundImage), ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j))] })
   }
   // Our work
   {
@@ -689,7 +740,7 @@ async function main() {
       pageType: 'hub',
       flags,
       layout: [
-        minimalHero(p.hero.heading ?? 'Our Work', blockText(home.sections.filter((s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText').find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) || null),
+        minimalHero(p.hero.heading ?? 'Our Work', blockText(home.sections.filter((s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText').find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) || null, p.hero.backgroundImage),
         { blockType: 'portfolioGrid', heading: 'Campaign stories', mode: 'recent', limit: 60, showFilters: true, settings: settings() },
         ...(gallery ? sectionToBlocks({ ...gallery, heading: 'Project photographs' }, flags, 1).map((b) => ({ ...b, initialCount: 16 })) : []),
       ],
@@ -699,7 +750,7 @@ async function main() {
   {
     const p = byPath.get('/client')!
     const flags = [...p.editorialFlags]
-    pageDefs.push({ path: '/client', title: p.hero.heading ?? 'Our Clients', slug: 'client', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'Our Clients'), ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j))] })
+    pageDefs.push({ path: '/client', title: p.hero.heading ?? 'Our Clients', slug: 'client', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'Our Clients', null, p.hero.backgroundImage), ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j))] })
   }
   // Contact
   {
@@ -713,7 +764,7 @@ async function main() {
       pageType: 'standard',
       flags,
       layout: [
-        minimalHero(p.hero.heading ?? 'Contact', intro ? blockText([intro]) : null),
+        minimalHero(p.hero.heading ?? 'Contact', intro ? blockText([intro]) : null, p.hero.backgroundImage),
         ...(formId && formId > 0 ? [{ blockType: 'enquiryForm', heading: 'Get in Touch', form: formId, showContactDetails: true, settings: { ...settings('muted'), anchorId: 'enquiry' } }] : []),
         { blockType: 'contactDetails', heading: 'Visit Our Office in Bengaluru', showHours: true, showWhatsApp: true, showMap: true, settings: settings() },
       ],
@@ -728,7 +779,7 @@ async function main() {
       slug: 'blog',
       pageType: 'hub',
       flags: [...p.editorialFlags],
-      layout: [minimalHero(p.hero.heading ?? 'Latest Blogs'), { blockType: 'articleFeed', mode: 'recent', displayType: 'all', limit: 12, paginate: true, settings: settings() }],
+      layout: [minimalHero(p.hero.heading ?? 'Latest Blogs', null, p.hero.backgroundImage), { blockType: 'articleFeed', mode: 'recent', displayType: 'all', limit: 12, paginate: true, settings: settings() }],
     })
   }
   // Legal
@@ -829,6 +880,13 @@ async function main() {
         },
         hours: [{ label: 'Monday – Friday', value: '10 am – 6 pm' }],
         marketsServed: [{ label: 'India' }],
+        // Footer social links from the live site.
+        socialLinks: [
+          { platform: 'facebook', url: 'https://www.facebook.com/share/1QSiDNFHnt' },
+          { platform: 'instagram', url: 'https://www.instagram.com/advanintegrated' },
+          { platform: 'linkedin', url: 'https://www.linkedin.com/company/advan-integrated' },
+        ],
+        defaultBanner: mediaId(byPath.get('/blog')?.hero.backgroundImage) ?? undefined,
         corporateProfile: mediaId('https://advanintegrated.in/images/Corporate-Profile-AD-Vantage-V11.2025.pdf') ?? undefined,
         schemaType: 'LocalBusiness',
         verificationNotes:

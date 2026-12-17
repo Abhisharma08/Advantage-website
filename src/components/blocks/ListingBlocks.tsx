@@ -2,6 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import { PostCard, ServiceRow, WorkCard, workFromCase, workFromPost, type WorkItem } from '@/components/ui/Cards'
+import { Icon } from '@/components/ui/Icon'
 import { isMediaDoc, Media } from '@/components/ui/Media'
 import { RichText } from '@/components/ui/RichText'
 import { Section, SectionHeading } from '@/components/ui/Section'
@@ -103,8 +104,49 @@ async function RouteMap({ heading, intro, settings }: { heading?: string | null;
   )
 }
 
+/** “What we do” cards (live-site style): photo, overlapping green icon badge, green uppercase title. */
+async function GroupCards({ heading, intro, settings }: { heading?: string | null; intro?: string | null; settings: BlockProps<'serviceCards'>['block']['settings'] }) {
+  const groups = (await listServiceGroups()).filter((g) => hubPath(g))
+  if (!groups.length) return null
+  const id = heading ? `h-${slugify(heading).slice(0, 40)}` : undefined
+  return (
+    <Section settings={settings} labelledBy={id}>
+      <div className="container-site">
+        <SectionHeading id={id} heading={heading} intro={intro} />
+        <ul className="grid gap-8 md:grid-cols-3">
+          {groups.map((g) => (
+            <li key={g.id}>
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] bg-white text-center shadow-[0_18px_40px_-24px_rgba(5,7,72,0.35)] ring-1 ring-rule">
+                <div className="relative">
+                  {isMediaDoc(g.image) ? (
+                    <Media media={g.image} sizes="(min-width: 768px) 30vw, 100vw" size="card" imgClassName="aspect-[3/2] h-auto w-full object-cover" alt="" />
+                  ) : (
+                    <div className="aspect-[3/2] bg-signal-tint" />
+                  )}
+                  <span aria-hidden="true" className="absolute -bottom-8 left-1/2 grid h-16 w-16 -translate-x-1/2 place-items-center rounded-2xl bg-route text-white shadow-[0_10px_24px_-10px_rgba(74,188,30,0.9)]">
+                    <Icon name={g.icon} className="h-8 w-8" />
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col px-6 pt-12 pb-8">
+                  <h3 className="text-step-1 font-semibold uppercase tracking-[0.02em] text-signal">
+                    <Link href={encodePathForUrl(hubPath(g)!)} className="after:absolute after:inset-0 hover:underline">
+                      {g.name}
+                    </Link>
+                  </h3>
+                  {g.description ? <p className="mt-3 text-body">{g.description}</p> : null}
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )
+}
+
 export async function ServiceCardsBlock({ block }: BlockProps<'serviceCards'>) {
-  if (block.mode === 'groups') return <RouteMap heading={block.heading} intro={block.intro} settings={block.settings} />
+  if (block.mode === 'groups' && block.variant === 'map') return <RouteMap heading={block.heading} intro={block.intro} settings={block.settings} />
+  if (block.mode === 'groups') return <GroupCards heading={block.heading} intro={block.intro} settings={block.settings} />
   const ids = block.mode === 'manual' ? (block.services ?? []).map(relationId).filter((x): x is number => x !== null) : undefined
   const groupId = block.mode === 'group' ? relationId(block.group) : null
   if (block.mode === 'manual' && !ids?.length) return null

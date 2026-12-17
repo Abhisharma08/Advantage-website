@@ -6,15 +6,17 @@ import { RenderBlocks, layoutHasH1 } from '@/components/blocks/RenderBlocks'
 import { EnquiryFormBlock } from '@/components/blocks/ConversionBlocks'
 import { PortfolioGridBlock } from '@/components/blocks/ListingBlocks'
 import type { LayoutBlock } from '@/components/blocks/types'
-import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs'
+import type { Crumb } from '@/components/ui/Breadcrumbs'
 import { formatDate, PostCard, ServiceRow } from '@/components/ui/Cards'
 import { JsonLd } from '@/components/ui/JsonLd'
 import { Media } from '@/components/ui/Media'
 import { RichText } from '@/components/ui/RichText'
+import { SectionHeading } from '@/components/ui/Section'
 import { getFormByKey, getGlobal, listPosts, listServices, relationId, type RoutedCollection } from '@/lib/cms/queries'
+import { encodePathForUrl } from '@/lib/routing/normalize'
 import { articleJsonLd, breadcrumbJsonLd, organizationJsonLd, serviceJsonLd } from '@/lib/seo/jsonld'
 import type { CaseStudy, Page, Post, Service, ServiceGroup } from '@/payload-types'
-import { PageHeader } from './PageHeader'
+import { PageBanner } from '@/components/ui/PageBanner'
 
 type Ctx = { path: string; pageNumber: number }
 
@@ -54,12 +56,8 @@ export async function PageTemplate({ page, ctx }: { page: Page; ctx: Ctx }) {
     <>
       {page.isHome ? <JsonLd data={organizationJsonLd(site)} /> : <JsonLd data={breadcrumbJsonLd(crumbs)} />}
       {page.path === '/contact' || page.path === '/about' ? <JsonLd data={organizationJsonLd(site)} /> : null}
-      {!layoutHasH1(blocks) ? <PageHeader title={page.title} crumbs={crumbs} /> : !page.isHome ? (
-        <div className="container-site pt-6">
-          <Breadcrumbs items={crumbs} />
-        </div>
-      ) : null}
-      <RenderBlocks blocks={blocks} ctx={{ doc: page, collection: 'pages', path: ctx.path, pageNumber: ctx.pageNumber }} />
+      {!layoutHasH1(blocks) ? <PageBanner title={page.title} media={site.defaultBanner} crumbs={crumbs} /> : null}
+      <RenderBlocks blocks={blocks} ctx={{ doc: page, collection: 'pages', path: ctx.path, pageNumber: ctx.pageNumber, crumbs: page.isHome ? undefined : crumbs }} />
     </>
   )
 }
@@ -75,21 +73,18 @@ export async function ServiceTemplate({ service, ctx }: { service: Service; ctx:
   const hasPortfolio = blocks.some((b) => b.blockType === 'portfolioGrid')
   const hasForm = blocks.some((b) => b.blockType === 'enquiryForm')
   const blockCtx = { doc: service, collection: 'services' as const, path: ctx.path, pageNumber: 1, isFirst: false }
-  // Avoid showing the same photo twice when the first section already uses the cover image.
-  const firstMedia = blocks.find((b) => b.blockType === 'textImage')
-  const duplicateCover = firstMedia?.blockType === 'textImage' && relationId(firstMedia.media) === relationId(service.coverImage)
 
   return (
     <>
       <JsonLd data={[serviceJsonLd(service, site), breadcrumbJsonLd(crumbs)].filter(Boolean) as Array<Record<string, unknown>>} />
       {!layoutHasH1(blocks) ? (
-        <PageHeader title={service.title} intro={service.summary} media={duplicateCover ? null : service.coverImage} crumbs={crumbs}>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#enquiry" className="btn btn-primary" data-cta-location="service-header">
+        <PageBanner title={service.title} subtitle={service.summary} media={service.bannerImage ?? site.defaultBanner} crumbs={crumbs}>
+          <div className="mt-8">
+            <a href="#enquiry" className="btn btn-primary btn-more" data-cta-location="service-header">
               Request a quote
             </a>
           </div>
-        </PageHeader>
+        </PageBanner>
       ) : null}
       {service.formats?.length || service.deliverables?.length ? (
         <section className="bg-paper py-12">
@@ -119,9 +114,7 @@ export async function ServiceTemplate({ service, ctx }: { service: Service; ctx:
       {related.length ? (
         <section aria-labelledby="related-services" className="bg-white py-14 md:py-20">
           <div className="container-site">
-            <h2 id="related-services" className="mb-8 text-step-3">
-              Related services
-            </h2>
+            <SectionHeading id="related-services" heading="Related services" />
             <ul className="grid gap-x-10 md:grid-cols-2">
               {related.map((s) => (
                 <li key={s.id}>
@@ -145,68 +138,69 @@ export async function PostTemplate({ post, ctx }: { post: Post; ctx: Ctx }) {
   ]
   const site = await getGlobal('site-settings')
   const services = (post.relatedServices ?? []).filter((s): s is Service => typeof s === 'object')
-  const more = await listPosts({ limit: 3, excludeId: post.id, displayType: post.displayType ?? 'all' })
+  const [more, recent] = await Promise.all([
+    listPosts({ limit: 3, excludeId: post.id, displayType: post.displayType ?? 'all' }),
+    listPosts({ limit: 8 }),
+  ])
   const author = typeof post.author === 'object' && post.author ? post.author : null
   return (
     <>
       <JsonLd data={[articleJsonLd(post, site), breadcrumbJsonLd(crumbs)].filter(Boolean) as Array<Record<string, unknown>>} />
       {post.displayType === 'campaign' ? <TrackView event="view_case_study" params={{ project: post.path ?? undefined, type: 'campaign_story' }} /> : null}
       <article>
-        <header className="bg-white">
-          <div className="container-site pt-8">
-            <Breadcrumbs items={crumbs} />
-          </div>
-          <div className="container-site pt-8 pb-10">
-            <div className="max-w-4xl">
-              <span aria-hidden="true" className="mb-6 block h-1.5 w-16 bg-route" />
-              <h1 className="text-step-4">{post.title}</h1>
-              <p className="mt-5 flex flex-wrap gap-x-4 text-stone">
+        <PageBanner title={post.title} media={post.bannerImage ?? site.defaultBanner} crumbs={crumbs} />
+        <div className="container-site grid gap-12 py-12 md:py-16 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="flex flex-wrap gap-x-4 font-medium text-signal">
+              <span>
+                Posted on <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              </span>
+              {post.contentUpdatedAt ? (
                 <span>
-                  Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                  Updated <time dateTime={post.contentUpdatedAt}>{formatDate(post.contentUpdatedAt)}</time>
                 </span>
-                {post.contentUpdatedAt ? (
-                  <span>
-                    Updated <time dateTime={post.contentUpdatedAt}>{formatDate(post.contentUpdatedAt)}</time>
-                  </span>
-                ) : null}
-                {author ? <span>By {author.name}</span> : null}
-                {post.displayType === 'campaign' ? <span className="font-semibold text-signal-dark">Campaign story</span> : null}
-              </p>
+              ) : null}
+              {author ? <span className="text-stone">By {author.name}</span> : null}
+              {post.displayType === 'campaign' ? <span className="text-stone">Campaign story</span> : null}
+            </p>
+            <Media media={post.coverImage} priority sizes="(min-width: 1024px) 760px, 100vw" size="feature" imgClassName="mt-6 h-auto w-full rounded-[var(--radius-md)]" />
+            <RichText data={post.body} className="mt-10 text-[1.0625rem] leading-[1.75]" />
+          </div>
+          <aside className="space-y-8 lg:col-span-4" aria-label="More from the blog">
+            <div className="overflow-hidden rounded-[var(--radius-md)] ring-1 ring-signal/40 lg:sticky lg:top-24">
+              <h2 className="bg-signal px-5 py-3 text-step-0 font-medium text-white">Recent posts</h2>
+              <ul className="divide-y divide-rule bg-white">
+                {recent.docs.map((p) => (
+                  <li key={p.id}>
+                    <Link href={encodePathForUrl(p.path ?? '/')} className="block px-5 py-3.5 text-ink hover:bg-signal-tint hover:text-signal" aria-current={p.id === post.id ? 'page' : undefined}>
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {services.length ? (
+                <div className="border-t border-rule bg-signal-tint/60 px-5 py-4">
+                  <h2 className="text-step-0 font-semibold text-ink">Related services</h2>
+                  <ul className="mt-2 space-y-1.5">
+                    {services.map((sv) => (
+                      <li key={sv.id}>
+                        <Link href={encodePathForUrl(sv.path ?? '/')} className="link-text">
+                          {sv.navigationLabel || sv.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
-          </div>
-          <div className="container-site">
-            <Media media={post.coverImage} priority sizes="(min-width: 1280px) 1200px, 100vw" size="hero" imgClassName="aspect-[16/8] h-auto w-full rounded-[var(--radius-sm)] object-cover" />
-          </div>
-        </header>
-        <div className="container-site grid gap-12 py-12 lg:grid-cols-12 md:py-16">
-          <RichText data={post.body} className="measure text-[1.0625rem] leading-[1.7] lg:col-span-8" />
-          {services.length ? (
-            <aside className="lg:col-span-3 lg:col-start-10" aria-labelledby="post-services">
-              <div className="border-t-4 border-route pt-5 lg:sticky lg:top-28">
-                <h2 id="post-services" className="text-step-1">
-                  Related services
-                </h2>
-                <ul className="mt-3 space-y-2">
-                  {services.map((s) => (
-                    <li key={s.id}>
-                      <Link href={s.path ?? '/'} className="link-text">
-                        {s.navigationLabel || s.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          ) : null}
+          </aside>
         </div>
       </article>
       <RenderBlocks blocks={(post.layout ?? []) as LayoutBlock[]} ctx={{ doc: post, collection: 'posts', path: ctx.path, pageNumber: 1 }} />
       {more.docs.length ? (
         <section aria-labelledby="more-articles" className="bg-paper py-14 md:py-20">
           <div className="container-site">
-            <h2 id="more-articles" className="mb-8 text-step-3">
-              {post.displayType === 'campaign' ? 'More campaign stories' : 'More articles'}
-            </h2>
+            <SectionHeading id="more-articles" heading={post.displayType === 'campaign' ? 'More campaign stories' : 'More articles'} />
             <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {more.docs.map((p) => (
                 <li key={p.id}>
@@ -231,16 +225,14 @@ export async function CaseStudyTemplate({ cs, ctx }: { cs: CaseStudy; ctx: Ctx }
   const client = typeof cs.client === 'object' ? cs.client : null
   const metrics = (cs.metrics ?? []).filter((m) => m.approved && m.measurementNote)
   const services = (cs.relatedServices ?? []).filter((s): s is Service => typeof s === 'object')
+  const site = await getGlobal('site-settings')
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <TrackView event="view_case_study" params={{ project: cs.path ?? undefined, type: 'case_study' }} />
-      <PageHeader
-        title={cs.title}
-        intro={cs.summary}
-        media={cs.coverImage}
-        crumbs={crumbs}
-        meta={
+      <PageBanner title={cs.title} subtitle={cs.summary} media={cs.bannerImage ?? cs.coverImage ?? site.defaultBanner} crumbs={crumbs} />
+      {client || cs.location ? (
+        <div className="container-site pt-10">
           <dl className="flex flex-wrap gap-x-8 gap-y-2">
             {client ? (
               <div>
@@ -255,9 +247,9 @@ export async function CaseStudyTemplate({ cs, ctx }: { cs: CaseStudy; ctx: Ctx }
               </div>
             ) : null}
           </dl>
-        }
-      />
-      <section className="bg-white pb-14">
+        </div>
+      ) : null}
+      <section className="bg-white py-14">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
             {cs.objective ? (

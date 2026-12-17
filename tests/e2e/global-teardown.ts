@@ -15,4 +15,9 @@ export default async function globalTeardown() {
     await payload.delete({ collection: 'form-submissions', id: l.id, overrideAccess: true })
   }
   await payload.delete({ collection: 'users', where: { email: { in: Object.values(E2E_USERS) } }, overrideAccess: true })
+  // Teardown runs outside Next.js: ask the site under test to drop cached routes/sitemap.
+  const base = process.env.E2E_BASE_URL ?? 'http://localhost:3000'
+  if (process.env.REVALIDATE_SECRET) {
+    await fetch(`${base}/next/revalidate`, { method: 'POST', headers: { 'x-revalidate-secret': process.env.REVALIDATE_SECRET } }).catch(() => undefined)
+  }
 }

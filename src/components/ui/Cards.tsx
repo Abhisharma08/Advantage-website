@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 
-import type { CaseStudy, Category, Client, Post, Service } from '@/payload-types'
+import type { CaseStudy, Client, Post, Service } from '@/payload-types'
 import { encodePathForUrl } from '@/lib/routing/normalize'
 import { Media } from './Media'
 
@@ -12,22 +12,29 @@ export function formatDate(iso?: string | null) {
 
 export function PostCard({ post, headingLevel = 3 }: { post: Pick<Post, 'title' | 'path' | 'excerpt' | 'coverImage' | 'publishedAt' | 'displayType' | 'categories' | 'client'>; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? 'h2' : 'h3'
-  const cats = (post.categories ?? []).filter((c): c is Category => typeof c === 'object')
+  const href = encodePathForUrl(post.path ?? '/')
   return (
-    <article className="group relative flex flex-col">
-      <div className="overflow-hidden rounded-[var(--radius-md)] bg-rule">
-        <Media media={post.coverImage} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+    // Live-site blog card: image, navy title, green “Posted on” date, excerpt, Read More pill.
+    <article className="flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] bg-white shadow-[0_14px_36px_-22px_rgba(5,7,72,0.45)] ring-1 ring-rule">
+      <Media media={post.coverImage} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full object-cover" />
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-6">
+        <H className="text-step-1 font-semibold leading-snug">
+          <Link href={href} className="hover:text-signal hover:underline">
+            {post.title}
+          </Link>
+        </H>
+        {post.publishedAt ? (
+          <p className="mt-2 text-step--1 font-medium text-signal">
+            Posted on <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          </p>
+        ) : null}
+        {post.excerpt ? <p className="mt-2 line-clamp-3 text-body">{post.excerpt}</p> : null}
+        <div className="mt-auto pt-5">
+          <Link href={href} className="btn btn-primary btn-more min-h-10 px-5 py-2 text-step--1" aria-label={`Read more: ${post.title}`}>
+            Read More
+          </Link>
+        </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-3 text-step--1 text-stone">
-        {post.publishedAt ? <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time> : null}
-        {post.displayType === 'campaign' ? <span className="font-semibold text-signal-dark">Campaign story</span> : cats[0] ? <span>{cats[0].title}</span> : null}
-      </div>
-      <H className="mt-2 text-step-1">
-        <Link href={encodePathForUrl(post.path ?? '/')} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
-          {post.title}
-        </Link>
-      </H>
-      {post.excerpt ? <p className="mt-2 line-clamp-3 text-stone">{post.excerpt}</p> : null}
     </article>
   )
 }
@@ -92,13 +99,13 @@ export function WorkCard({ item, headingLevel = 3 }: { item: WorkItem; headingLe
       <div className="overflow-hidden rounded-[var(--radius-md)] bg-rule">
         <Media media={item.cover as never} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
       </div>
-      {item.clientName ? <p className="mt-4 text-step--1 font-semibold text-signal-dark">{item.clientName}</p> : null}
+      {item.clientName ? <p className="mt-4 text-step--1 font-semibold text-signal [.on-dark_&]:text-route">{item.clientName}</p> : null}
       <H className="mt-1 text-step-1">
         <Link href={encodePathForUrl(item.path)} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4" data-track="view_case_study">
           {item.title}
         </Link>
       </H>
-      {item.summary ? <p className="mt-2 line-clamp-2 text-stone">{item.summary}</p> : null}
+      {item.summary ? <p className="mt-2 line-clamp-2 text-stone [.on-dark_&]:text-white/80">{item.summary}</p> : null}
     </article>
   )
 }

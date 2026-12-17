@@ -6,7 +6,7 @@ const BG: Record<string, string> = {
   default: 'bg-white',
   muted: 'bg-paper',
   brand: 'bg-signal-tint',
-  dark: 'bg-ink text-white on-dark',
+  dark: 'bg-[#161d2b] text-white on-dark',
 }
 const SPACE: Record<string, string> = {
   compact: 'py-10 md:py-12',
@@ -36,17 +36,28 @@ export function Section({
   )
 }
 
-export function SectionHeading({ id, heading, intro, className }: { id?: string; heading?: string | null; intro?: string | null; className?: string }) {
+export function SectionHeading({
+  id,
+  heading,
+  intro,
+  className,
+  align = 'center',
+  eyebrow,
+}: {
+  id?: string
+  heading?: string | null
+  intro?: string | null
+  className?: string
+  align?: 'center' | 'left'
+  eyebrow?: string | null
+}) {
   if (!heading && !intro) return null
   return (
-    <div className={['mb-10 max-w-3xl md:mb-12', className].filter(Boolean).join(' ')}>
-      {heading ? (
-        <>
-          <span aria-hidden="true" className="route-rule" />
-          <h2 id={id}>{heading}</h2>
-        </>
-      ) : null}
-      {intro ? <p className="section-intro measure">{intro}</p> : null}
+    // Live-site style: centred navy heading with an optional green label and intro.
+    <div className={['mb-10 md:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className].filter(Boolean).join(' ')}>
+      {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
+      {heading ? <h2 id={id}>{heading}</h2> : null}
+      {intro ? <p className={['section-intro', align === 'center' ? 'mx-auto' : ''].join(' ')}>{intro}</p> : null}
     </div>
   )
 }

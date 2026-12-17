@@ -93,7 +93,7 @@ async function main() {
       const rel = localName(url)
       const file = path.join(OUT, rel)
       const prev = previous[url]
-      if (prev?.status === 'ok' && prev.file && existsSync(path.join(DATA, prev.file))) {
+      if ((prev?.status === 'ok' && prev.file && existsSync(path.join(DATA, prev.file))) || prev?.status === 'rejected') {
         entries[url] = { ...prev, alt: alts.get(url) ?? prev.alt }
         done++
         continue
@@ -106,6 +106,12 @@ async function main() {
             entry.error = `HTTP ${res.status}`
             if (res.status === 404) break
             continue
+          }
+          const declared = Number(res.headers.get('content-length') ?? 0)
+          if (declared > MAX_BYTES) {
+            await res.body?.cancel()
+            entry = { ...entry, status: 'rejected', error: 'Too large' }
+            break
           }
           const buf = Buffer.from(await res.arrayBuffer())
           if (buf.length > MAX_BYTES) {

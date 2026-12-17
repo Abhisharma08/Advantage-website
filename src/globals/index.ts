@@ -158,6 +158,7 @@ export const SiteSettings: GlobalConfig = {
               ],
             },
             { name: 'favicon', type: 'upload', relationTo: 'media', admin: { description: 'Square PNG, at least 64×64.' } },
+            { name: 'defaultBanner', type: 'upload', relationTo: 'media', admin: { description: 'Photo behind page titles when a page has no banner of its own.' } },
             { name: 'foundingYear', type: 'number', admin: { description: 'Only if verified.' } },
           ],
         },

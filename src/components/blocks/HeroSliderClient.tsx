@@ -96,8 +96,8 @@ export function HeroSliderClient({ slides, autoplay, intervalSeconds, label }: {
       </div>
 
       {count > 1 ? (
-        <div className="z-20 bg-ink sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-transparent">
-          <div className="flex w-full items-center gap-2 px-5 py-3 sm:mx-auto sm:max-w-[82rem] sm:justify-end sm:px-[clamp(1.25rem,4vw,3rem)] sm:pb-6">
+        <div className="absolute inset-x-0 bottom-0 z-20">
+          <div className="mx-auto flex w-full max-w-[82rem] items-center justify-center gap-2 px-[clamp(1.25rem,4vw,3rem)] pb-5 sm:justify-end sm:pb-6">
             {autoplay && !reducedMotion ? (
               <button
                 type="button"

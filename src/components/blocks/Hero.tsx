@@ -4,6 +4,7 @@ import { CMSLink } from '@/components/ui/CMSLink'
 import { isMediaDoc, Media } from '@/components/ui/Media'
 import { mediaSrc } from '@/lib/url'
 import type { HeroBlock as HeroBlockType } from '@/payload-types'
+import { PageBanner } from '@/components/ui/PageBanner'
 import { HeroSliderClient } from './HeroSliderClient'
 import type { BlockProps } from './types'
 
@@ -22,16 +23,16 @@ type SlideProps = {
   reserveControls?: boolean
 }
 
+
 /**
- * Full-bleed slide: the headline sits on a solid signal-green placard — a nod to a hoarding
- * panel — over real campaign photography. On small screens the photo stacks above the placard.
+ * Full-bleed slide (live-site style): campaign photo under a dark overlay, white headline and
+ * a green pill call to action. Left-aligned by default; centred when the block asks for it.
  */
-function FullBleedSlide({ eyebrow, heading, headingTag: Heading, intro, media, video, primaryCta, secondaryCta, priority, reserveControls }: SlideProps) {
+function FullBleedSlide({ eyebrow, heading, headingTag: Heading, intro, media, video, primaryCta, secondaryCta, priority, reserveControls, centred }: SlideProps & { centred?: boolean }) {
   const videoDoc = isMediaDoc(video) && video.mimeType?.startsWith('video/') ? video : null
   return (
-    // h-full + flex column: every slide fills the shared grid cell (no gaps under shorter slides).
-    <div className="relative isolate flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[4/3] w-full shrink-0 sm:absolute sm:inset-0 sm:-z-10 sm:aspect-auto">
+    <div className="on-dark relative isolate flex h-full min-h-[34rem] flex-col overflow-hidden bg-night text-white sm:min-h-[min(88vh,48rem)]">
+      <div className="absolute inset-0 -z-20">
         {videoDoc ? (
           <video
             className="h-full w-full object-cover motion-reduce:hidden"
@@ -49,22 +50,22 @@ function FullBleedSlide({ eyebrow, heading, headingTag: Heading, intro, media, v
         {isMediaDoc(media) ? (
           <Media media={media} fill priority={priority} sizes="100vw" size="hero" className={['h-full w-full', videoDoc ? 'hidden motion-reduce:block' : ''].join(' ')} />
         ) : null}
-        <div className="absolute inset-0 hidden bg-gradient-to-t from-ink/70 via-ink/20 to-transparent sm:block" />
       </div>
+      <div aria-hidden="true" className="photo-band-overlay absolute inset-0 -z-10" />
       <div
         className={[
-          'flex w-full flex-1 items-stretch sm:mx-auto sm:min-h-[min(78vh,46rem)] sm:max-w-[82rem] sm:items-end sm:px-[clamp(1.25rem,4vw,3rem)] sm:pt-36',
-          reserveControls ? 'sm:pb-24' : 'sm:pb-12 md:pb-16',
+          'container-site flex flex-1 flex-col justify-center pt-[calc(4.5rem+2.5rem)]',
+          reserveControls ? 'pb-24' : 'pb-16',
+          centred ? 'items-center text-center' : 'items-start',
         ].join(' ')}
       >
-        <div className="w-full bg-signal px-5 pt-7 pb-8 text-white sm:max-w-2xl sm:p-10">
-          <span aria-hidden="true" className="mb-6 block h-1.5 w-16 bg-route" />
-          {eyebrow ? <p className="mb-3 font-semibold text-white">{eyebrow}</p> : null}
-          <Heading className="text-white">{heading}</Heading>
-          {intro ? <p className="mt-5 text-step-1 text-white">{intro}</p> : null}
-          <div className="mt-8 flex flex-wrap gap-3 [&_.btn-secondary]:text-white">
-            <CMSLink link={primaryCta} appearance="primary" className="!bg-white !text-signal-dark hover:!bg-paper" data-cta-location="hero" />
-            <CMSLink link={secondaryCta} appearance="secondary" data-cta-location="hero" />
+        <div className={centred ? 'max-w-4xl' : 'max-w-3xl'}>
+          {eyebrow ? <p className="mb-4 inline-block rounded-full bg-white/10 px-4 py-1.5 text-step--1 font-medium text-white ring-1 ring-white/25">{eyebrow}</p> : null}
+          <Heading className="text-[clamp(2.4rem,1.6rem+3.4vw,4.25rem)] leading-[1.1] text-white">{heading}</Heading>
+          {intro ? <p className="mt-5 text-step-1 font-medium text-white">{intro}</p> : null}
+          <div className={['mt-8 flex flex-wrap gap-3', centred ? 'justify-center' : ''].join(' ')}>
+            <CMSLink link={primaryCta} appearance="primary" className="btn-more" data-cta-location="hero" />
+            <CMSLink link={secondaryCta} appearance="secondary" className="text-white" data-cta-location="hero" />
           </div>
         </div>
       </div>
@@ -76,6 +77,10 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
   const Heading = block.useAsPageHeading ? 'h1' : 'h2'
   const hasImage = isMediaDoc(block.media)
   const hasVideo = isMediaDoc(block.video)
+
+  if (block.variant === 'banner') {
+    return <PageBanner title={block.heading} subtitle={block.intro} media={block.media} as={Heading} crumbs={ctx.crumbs} anchorId={block.settings?.anchorId || undefined} />
+  }
 
   if (block.variant === 'minimal' || (!hasImage && !hasVideo)) {
     return (
@@ -114,6 +119,7 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
             secondaryCta={block.secondaryCta}
             priority={ctx.isFirst}
             reserveControls
+            centred={block.alignment === 'center'}
           />
         ),
       },
@@ -130,20 +136,22 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
             secondaryCta={s.secondaryCta}
             priority={false}
             reserveControls
+            centred={block.alignment === 'center'}
           />
         ),
       })),
     ]
     return (
-      <header id={block.settings?.anchorId || undefined}>
+      <header id={block.settings?.anchorId || undefined} data-dark-hero>
         <HeroSliderClient slides={slides} autoplay={block.autoplay !== false} intervalSeconds={Math.min(20, Math.max(4, block.interval ?? 7))} label="Featured work" />
       </header>
     )
   }
 
   return (
-    <header id={block.settings?.anchorId || undefined} className="bg-ink">
+    <header id={block.settings?.anchorId || undefined} data-dark-hero className="bg-night">
       <FullBleedSlide
+        centred={block.alignment === 'center'}
         eyebrow={block.eyebrow}
         heading={block.heading}
         headingTag={Heading}

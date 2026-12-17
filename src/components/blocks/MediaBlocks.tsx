@@ -48,9 +48,9 @@ export async function LogoCloudBlock({ block }: BlockProps<'logoCloud'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
         <SectionHeading id={id} heading={block.heading} intro={block.intro} />
-        <ul className="grid grid-cols-3 gap-px overflow-hidden rounded-[var(--radius-sm)] border border-rule bg-rule sm:grid-cols-4 lg:grid-cols-6">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {withLogos.map((c) => (
-            <li key={c.id} className="flex items-center justify-center bg-white p-5">
+            <li key={c.id} className="flex h-28 items-center justify-center border border-dashed border-ink/20 bg-white p-5">
               <Media media={c.logo} sizes="160px" size="thumbnail" alt={c.name} imgClassName="h-12 w-auto max-w-full object-contain" />
             </li>
           ))}

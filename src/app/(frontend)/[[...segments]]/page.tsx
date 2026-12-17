@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import React from 'react'
 
 import { CaseStudyTemplate, PageTemplate, PostTemplate, ServiceTemplate } from '@/components/templates/Templates'
-import { getGlobal, isDraftMode, listPublishedRoutes } from '@/lib/cms/queries'
+import { getGlobal, isDraftMode } from '@/lib/cms/queries'
 import { encodePathForUrl } from '@/lib/routing/normalize'
 import { resolvePath } from '@/lib/routing/resolve'
 import { buildMetadata } from '@/lib/seo/metadata'
@@ -11,18 +11,14 @@ import type { CaseStudy, Page as PageDoc, Post, Service } from '@/payload-types'
 
 type Props = { params: Promise<{ segments?: string[] }> }
 
-export const dynamicParams = true
-
-/** Pre-render every published route at build time (requires DB access during build). */
-export async function generateStaticParams() {
-  if (process.env.SKIP_BUILD_STATIC_GENERATION === 'true') return []
-  try {
-    const routes = await listPublishedRoutes()
-    return routes.map((r) => ({ segments: r.path === '/' ? [] : r.path.slice(1).split('/') }))
-  } catch {
-    return []
-  }
-}
+/**
+ * Rendered per request. All CMS reads go through the tagged data cache (unstable_cache), so
+ * pages stay fast, while publish/unpublish/rename hooks expire those tags immediately
+ * (revalidateTag(tag, { expire: 0 })). A pre-rendered page cache would instead serve the old
+ * page once after publishing (stale-while-revalidate) — the master prompt requires the first
+ * public request after publishing to be fresh.
+ */
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { segments } = await params

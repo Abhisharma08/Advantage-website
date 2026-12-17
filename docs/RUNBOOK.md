@@ -38,7 +38,8 @@ Verified locally: `docker build` with DB secrets, container health `healthy`, us
 
 ## 4. Caching
 
-- Published pages are pre-rendered (SSG) and cached; CMS hooks call `revalidateTag(…, { expire: 0 })` on publish/unpublish/rename/delete and on global changes, so the first request after publishing is fresh.
+- Public pages render per request; every CMS read goes through the tagged data cache (`unstable_cache`), so database load stays low. CMS hooks call `revalidateTag(…, { expire: 0 })` on publish/unpublish/rename/delete and on global changes, which makes the next read a blocking cache miss — the first request after publishing is always fresh (verified by e2e). A pre-rendered page cache was removed because it served the previous version once after each publish (stale-while-revalidate).
+- For CDN caching of HTML, use a short `s-maxage` with purge-on-publish only if you can call the CDN purge API from the same hooks; otherwise let HTML pass through and cache only static assets and media.
 - Drafts/preview: `/next/preview` (editor session required) sets draft mode; responses are `no-store` and `noindex`.
 - CDN: cache `/_next/static/*` and media long-term; respect origin `Cache-Control` for HTML; never cache `/admin`, `/api`, `/next/*`.
 - After out-of-band writes (imports), call `POST /next/revalidate` with `x-revalidate-secret`.

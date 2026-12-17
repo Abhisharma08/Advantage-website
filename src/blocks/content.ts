@@ -32,6 +32,7 @@ export const HeroBlock: Block = {
             { label: 'Split (text + image)', value: 'split' },
             { label: 'Full-bleed image', value: 'fullBleed' },
             { label: 'Slider (full-bleed, multiple slides)', value: 'slider' },
+            { label: 'Banner (photo background, centred title)', value: 'banner' },
             { label: 'Text only', value: 'minimal' },
           ],
           admin: { width: '50%' },

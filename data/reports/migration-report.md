@@ -1,6 +1,6 @@
 # Migration validation report
 
-Generated: 2026-12-17T07:21:54.679Z · HTTP checks against http://localhost:3000
+Generated: 2026-12-17T13:45:10.175Z · HTTP checks against http://localhost:3000
 
 ## Reconciliation
 
@@ -16,7 +16,7 @@ Generated: 2026-12-17T07:21:54.679Z · HTTP checks against http://localhost:3000
 | reviewNeeded | 130 |
 | editorModifiedSkipped | 0 |
 | errors | 0 |
-| mediaDownloaded | 306 |
+| mediaDownloaded | 307 |
 | mediaFailed | 4 |
 
 Unresolved source URLs: /index/Details (404)
@@ -42,18 +42,18 @@ Articles without cover image: none
 
 ## Media
 
-- referenced: 310
-- ok: 306
+- referenced: 311
+- ok: 307
 - rejected: 1
 - errors: 3
-- uniqueHashes: 306
-- bytes: 18527415
+- uniqueHashes: 307
+- bytes: 53364483
 
 Failed source files:
+- https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4 — Too large
 - https://advanintegrated.in/images/blog/apollo_fos.jpg — HTTP 404
 - https://advanintegrated.in/images/client/jbm.jbm — HTTP 404
 - https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810262.webp — HTTP 404
-- https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4 — Too large
 
 ## HTTP: published pages (89)
 
@@ -83,7 +83,7 @@ All 89 published pages return 200 with exactly one H1, a title, a meta descripti
 - **pages:/client** (pages): Generic source <title> ("Advan Integrated"); new SEO title needs approval. · Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title.
 - **pages:/our-work** (pages): Generic source <title> ("Advan Integrated"); new SEO title needs approval. · Portfolio photos are 400×284 thumbnails on the source; request high-resolution originals. · Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title.
 - **pages:/about** (pages): Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval. · Team section excluded (spare-parts biographies / external emails) pending client approval.
-- **pages:/** (pages): Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval. · Home composed from source sections; section headings/ordering need approval. · Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage. · Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero. · Home “About Us” now pairs the source copy with the About page “Our story” photo; CTA label “More about AD Vantage” is new. · Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new. · “From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case.
+- **pages:/** (pages): Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval. · Home composed from source sections; section headings/ordering need approval. · Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage. · Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero. · Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new. · Home follows the live-site section order (hero, creative-spark band, What we do, About, Our Work, logos, contact form).
 - **forms:form:enquiry** (forms): Confirmation and consent wording are new interface copy — approve with privacy policy.
 - **posts:/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends** (posts): Related services assigned by keyword — review.
 - **posts:/blog/when-beauty-meets-purpose-framing-a-retail-branding-strategy-that-works** (posts): Related services assigned by keyword — review.

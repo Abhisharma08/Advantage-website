@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo } from 'next/font/google'
+import { Roboto } from 'next/font/google'
 import React from 'react'
 
 import { Analytics } from '@/components/analytics/Analytics'
@@ -11,7 +11,7 @@ import { indexingAllowed } from '@/lib/seo/metadata'
 import { getServerSideURL, mediaSrc } from '@/lib/url'
 import './globals.css'
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
+const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-roboto', display: 'swap' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const [seo, site] = await Promise.all([getGlobal('seo-settings'), getGlobal('site-settings')])
@@ -26,18 +26,18 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export const viewport: Viewport = { themeColor: '#23803a', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#050748', width: 'device-width', initialScale: 1 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const [seo, draft] = await Promise.all([getGlobal('seo-settings'), isDraftMode()])
   return (
-    <html lang="en-IN" className={archivo.variable}>
+    <html lang="en-IN" className={roboto.variable}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[var(--radius-sm)] focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-ink">
           Skip to content
         </a>
         {draft ? (
-          <div className="bg-signal-tint px-4 py-2 text-center text-step--1 font-semibold text-ink">
+          <div className="fixed inset-x-0 bottom-0 z-[70] bg-signal-tint px-4 py-2 text-center text-step--1 font-semibold text-ink shadow">
             Preview mode — you are viewing unpublished changes.{' '}
             {/* Route handler (clears the draft cookie), so a full navigation is required. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -48,7 +48,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           </div>
         ) : null}
         <Header />
-        <main id="main" tabIndex={-1} className="outline-none">
+        <main id="main" tabIndex={-1} className="site-main outline-none">
           {children}
         </main>
         <Footer />

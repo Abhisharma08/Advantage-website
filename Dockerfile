@@ -1,13 +1,11 @@
 # syntax=docker/dockerfile:1.10
 # Multi-stage production image for the AD Vantage website (Next.js + Payload).
 # Build:  docker build -t advantage-web .
-# The build pre-renders published pages and the layout, so it needs read access to the target
+# The build renders the shared layout / 404 page, so it needs read access to the target
 # database, passed as BuildKit secrets (never as build args):
 #   DATABASE_URL=... PAYLOAD_SECRET=... docker build \
 #     --secret id=database_url,env=DATABASE_URL --secret id=payload_secret,env=PAYLOAD_SECRET \
 #     --build-arg NEXT_PUBLIC_SERVER_URL=https://advanintegrated.in -t advantage-web .
-# SKIP_BUILD_STATIC_GENERATION=true defers per-page pre-rendering to the first request
-# (the database is still required for the shared layout).
 
 ARG NODE_VERSION=24.24.0
 

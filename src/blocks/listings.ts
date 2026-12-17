@@ -30,6 +30,7 @@ export const ServiceCardsBlock: Block = {
       options: [
         { label: 'Cards with images', value: 'cards' },
         { label: 'Compact list', value: 'list' },
+        { label: 'Route map (service groups only)', value: 'map' },
       ],
     },
     sectionSettings,

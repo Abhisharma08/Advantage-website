@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T05:38:26.281Z",
+  "generatedAt": "2026-12-17T13:34:22.097Z",
   "totals": {
-    "referenced": 310,
-    "ok": 306,
+    "referenced": 311,
+    "ok": 307,
     "rejected": 1,
     "errors": 3,
-    "uniqueHashes": 306,
-    "bytes": 18527415
+    "uniqueHashes": 307,
+    "bytes": 53364483
   },
   "entries": {
     "https://advanintegrated.in/images/Corporate-Profile-AD-Vantage-V11.2025.pdf": {
@@ -35,6 +35,16 @@
       "mime": "image/webp",
       "status": "ok",
       "alt": ""
+    },
+    "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4": {
+      "url": "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4",
+      "file": null,
+      "sha256": null,
+      "bytes": 0,
+      "mime": null,
+      "status": "rejected",
+      "alt": "",
+      "error": "Too large"
     },
     "https://advanintegrated.in/images/advanintegrated.webp": {
       "url": "https://advanintegrated.in/images/advanintegrated.webp",
@@ -575,16 +585,6 @@
       "mime": "image/webp",
       "status": "ok",
       "alt": "jbl-logo"
-    },
-    "https://advanintegrated.in/images/blog/apollo_fos.jpg": {
-      "url": "https://advanintegrated.in/images/blog/apollo_fos.jpg",
-      "file": null,
-      "sha256": null,
-      "bytes": 0,
-      "mime": null,
-      "status": "error",
-      "alt": "Apollo Tyres Saarthi campaign",
-      "error": "HTTP 404"
     },
     "https://advanintegrated.in/images/client/jbm.webp": {
       "url": "https://advanintegrated.in/images/client/jbm.webp",
@@ -1945,6 +1945,16 @@
       "status": "ok",
       "alt": ""
     },
+    "https://advanintegrated.in/images/blog/apollo_fos.jpg": {
+      "url": "https://advanintegrated.in/images/blog/apollo_fos.jpg",
+      "file": null,
+      "sha256": null,
+      "bytes": 0,
+      "mime": null,
+      "status": "error",
+      "alt": "Apollo Tyres Saarthi campaign",
+      "error": "HTTP 404"
+    },
     "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-2-e1697690808624.webp": {
       "url": "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-2-e1697690808624.webp",
       "file": "media/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-2-e1697690808624.webp",
@@ -2793,15 +2803,14 @@
       "alt": "",
       "error": "HTTP 404"
     },
-    "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4": {
-      "url": "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4",
-      "file": null,
-      "sha256": null,
-      "bytes": 0,
-      "mime": null,
-      "status": "rejected",
-      "alt": "",
-      "error": "Too large"
+    "https://advanintegrated.in/images/service/3D-OOH-done-for-Ray-Ban-by-Advantage-Integrated-Marketing-2-1.mp4": {
+      "url": "https://advanintegrated.in/images/service/3D-OOH-done-for-Ray-Ban-by-Advantage-Integrated-Marketing-2-1.mp4",
+      "file": "media/images/service/3D-OOH-done-for-Ray-Ban-by-Advantage-Integrated-Marketing-2-1.mp4",
+      "sha256": "d6479f15acae55de50dfb2ef22bb6fef168e289446c2d7f168d62eba959e9457",
+      "bytes": 34837068,
+      "mime": "video/mp4",
+      "status": "ok",
+      "alt": ""
     }
   }
 }

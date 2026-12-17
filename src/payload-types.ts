@@ -303,7 +303,7 @@ export interface HeroBlock {
    */
   useAsPageHeading?: boolean | null;
   intro?: string | null;
-  variant?: ('split' | 'fullBleed' | 'slider' | 'minimal') | null;
+  variant?: ('split' | 'fullBleed' | 'slider' | 'banner' | 'minimal') | null;
   alignment?: ('left' | 'center') | null;
   /**
    * Image (focal point is set on the media item). Ignored for text-only heroes.
@@ -540,6 +540,10 @@ export interface Service {
     ogTitle?: string | null;
     ogDescription?: string | null;
   };
+  /**
+   * Wide photo behind the page title. Falls back to the default banner in Site settings.
+   */
+  bannerImage?: (number | null) | Media;
   group?: (number | null) | ServiceGroup;
   /**
    * Lower numbers appear first.
@@ -712,7 +716,7 @@ export interface ServiceCardsBlock {
   group?: (number | null) | ServiceGroup;
   services?: (number | Service)[] | null;
   limit?: number | null;
-  variant?: ('cards' | 'list') | null;
+  variant?: ('cards' | 'list' | 'map') | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
@@ -937,6 +941,10 @@ export interface CaseStudy {
     ogTitle?: string | null;
     ogDescription?: string | null;
   };
+  /**
+   * Wide photo behind the page title. Falls back to the default banner in Site settings.
+   */
+  bannerImage?: (number | null) | Media;
   /**
    * URL: /our-work/<slug>.
    */
@@ -1326,6 +1334,10 @@ export interface Post {
     ogDescription?: string | null;
   };
   displayType: 'insight' | 'campaign';
+  /**
+   * Wide photo behind the page title. Falls back to the default banner in Site settings.
+   */
+  bannerImage?: (number | null) | Media;
   /**
    * Approved team profile (optional).
    */
@@ -2742,6 +2754,7 @@ export interface ServicesSelect<T extends boolean = true> {
         ogTitle?: T;
         ogDescription?: T;
       };
+  bannerImage?: T;
   group?: T;
   order?: T;
   slug?: T;
@@ -2834,6 +2847,7 @@ export interface PostsSelect<T extends boolean = true> {
         ogDescription?: T;
       };
   displayType?: T;
+  bannerImage?: T;
   author?: T;
   publishedAt?: T;
   contentUpdatedAt?: T;
@@ -2935,6 +2949,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         ogTitle?: T;
         ogDescription?: T;
       };
+  bannerImage?: T;
   slug?: T;
   path?: T;
   pathKey?: T;
@@ -3461,6 +3476,10 @@ export interface SiteSetting {
    */
   favicon?: (number | null) | Media;
   /**
+   * Photo behind page titles when a page has no banner of its own.
+   */
+  defaultBanner?: (number | null) | Media;
+  /**
    * Only if verified.
    */
   foundingYear?: number | null;
@@ -3646,6 +3665,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   logo?: T;
   logoOnDark?: T;
   favicon?: T;
+  defaultBanner?: T;
   foundingYear?: T;
   phone?: T;
   phoneDisplay?: T;

@@ -212,6 +212,11 @@ function sectionDrafts($: CheerioAPI, section: Cheerio<AnyNode>): SectionDraft[]
         .map((i, c) => {
           const $c = $(c)
           const imgs = $c.find('img').map((__, im) => imageFrom($, $(im))).get().filter((r): r is ImageRef => !!r && !isIcon(r.src))
+          // In-row campaign videos (e.g. 3D OOH clips) are kept as the row's media.
+          $c.find('video source[src], video[src]').each((__, v) => {
+            const src = resolveSrc($(v).attr('src'))
+            if (src && /\.mp4($|\?)/i.test(src)) imgs.unshift({ src, alt: '' })
+          })
           const text = cleanText($c.clone().find('img').remove().end().text())
           return { i, $c, imgs, text }
         })

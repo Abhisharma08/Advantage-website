@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T07:15:31.985Z",
+  "generatedAt": "2026-12-17T13:34:37.075Z",
   "mode": "write",
   "media": {
-    "created": 0,
-    "existing": 265,
+    "created": 1,
+    "existing": 306,
     "failed": 0,
     "skippedMissingFile": 0
   },
@@ -18,7 +18,8 @@
       "unchanged": 3
     },
     "services": {
-      "unchanged": 40
+      "updated": 1,
+      "unchanged": 39
     },
     "posts": {
       "unchanged": 40
@@ -27,8 +28,7 @@
       "updated": 1
     },
     "pages": {
-      "updated": 1,
-      "unchanged": 8
+      "unchanged": 9
     },
     "redirects": {
       "updated": 1
@@ -414,7 +414,7 @@
     {
       "sourceKey": "/3d-hoardings-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Contains marketing superlatives (best/top/leading) — approve or soften.",
@@ -1067,15 +1067,14 @@
     {
       "sourceKey": "/",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval.",
         "Home composed from source sections; section headings/ordering need approval.",
         "Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage.",
         "Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero.",
-        "Home “About Us” now pairs the source copy with the About page “Our story” photo; CTA label “More about AD Vantage” is new.",
         "Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new.",
-        "“From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case."
+        "Home follows the live-site section order (hero, creative-spark band, What we do, About, Our Work, logos, contact form)."
       ]
     },
     {

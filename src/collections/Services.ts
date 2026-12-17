@@ -64,6 +64,12 @@ export const Services: CollectionConfig = {
         seoTab,
       ],
     },
+    {
+      name: 'bannerImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { position: 'sidebar', description: 'Wide photo behind the page title. Falls back to the default banner in Site settings.' },
+    },
     { name: 'group', type: 'relationship', relationTo: 'service-groups', index: true, admin: { position: 'sidebar' } },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar', description: 'Lower numbers appear first.' } },
     ...routeFields('root'),

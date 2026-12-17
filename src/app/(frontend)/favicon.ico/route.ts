@@ -8,3 +8,6 @@ export async function GET() {
   if (!url) return new Response(null, { status: 404 })
   return Response.redirect(new URL(url, getServerSideURL()), 308)
 }
+
+// Rendered per request from tagged, cached CMS data (always reflects the latest publish).
+export const dynamic = 'force-dynamic'

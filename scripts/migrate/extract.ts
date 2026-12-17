@@ -426,6 +426,23 @@ async function main() {
     pages.set(page.sourceKey, page)
   }
 
+  // Source services menu (group → links), recorded so imports don't need the raw HTML.
+  const navigation: Array<{ group: string; href: string; label: string }> = []
+  const homeRec = manifest.records.find((r) => r.requestedPath === '/' && r.rawFile)
+  if (homeRec?.rawFile) {
+    const $ = cheerio.load(await readFile(path.join(DATA_DIR, homeRec.rawFile), 'utf8'))
+    $('.custom-nav .sub-menu-column > ul > li').each((_, li) => {
+      const $li = $(li)
+      const group = cleanText($li.children('a').first().text())
+      const direct = $li.children('a').attr('href')
+      if (direct && direct !== '#') navigation.push({ group, href: canonicalizePath(direct), label: group })
+      $li.find('ul li a').each((__, a) => {
+        const href = $(a).attr('href')
+        if (href) navigation.push({ group, href: canonicalizePath(href), label: cleanText($(a).text()) })
+      })
+    })
+  }
+
   const list = [...pages.values()].sort((a, b) => a.path.localeCompare(b.path))
   const byType = list.reduce<Record<string, number>>((acc, p) => {
     acc[p.type] = (acc[p.type] ?? 0) + 1
@@ -436,6 +453,7 @@ async function main() {
     extractedAt: new Date().toISOString(),
     totals: { pages: list.length, byType, variants: variants.length, uniqueImages: allImages.size },
     variants,
+    navigation,
     pages: list,
   }
   await writeFile(path.join(DATA_DIR, 'extracted.json'), JSON.stringify(out, null, 2))

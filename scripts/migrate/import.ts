@@ -11,14 +11,14 @@
  *   migration record; internal links re-pointed to documents in a final relink pass.
  */
 import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import config from '@payload-config'
-import * as cheerio from 'cheerio'
 import { getPayload, type CollectionSlug, type Payload, type PayloadRequest } from 'payload'
 
-import { canonicalizePath, normalizedKey } from '../../src/lib/routing/normalize'
+import { normalizedKey } from '../../src/lib/routing/normalize'
 import type { BlockNode, SectionDraft } from './lib/ast'
 import { blockText } from './lib/ast'
 import { blocksToLexical, plainParagraphs, relinkLexical, type LexicalDoc } from './lib/lexical'
@@ -64,10 +64,15 @@ function isDecorativeIcon(url: string) {
 async function importMedia() {
   const manifest = JSON.parse(await readFile(path.join(DATA, 'media-manifest.json'), 'utf8')) as { entries: Record<string, MediaManifestEntry> }
   Object.assign(mediaManifest, manifest.entries)
-  const stats = { created: 0, existing: 0, failed: 0 }
+  const stats = { created: 0, existing: 0, failed: 0, skippedMissingFile: 0 }
   for (const entry of Object.values(manifest.entries)) {
     if (entry.status !== 'ok' || !entry.file || !entry.sha256) continue
     if (/\/images\/hero\//.test(entry.url)) continue // decorative banner backgrounds; not used in the new design
+    if (!existsSync(path.join(DATA, entry.file))) {
+      // Binary not present in this checkout (e.g. CI). Content imports without it; re-run after downloading media.
+      stats.skippedMissingFile++
+      continue
+    }
     const existing = await payload.find({ collection: 'media', where: { sha256: { equals: entry.sha256 } }, limit: 1, depth: 0, overrideAccess: true })
     if (existing.docs[0]) {
       mediaBySrc.set(entry.url, existing.docs[0].id)
@@ -306,7 +311,11 @@ function seoFrom(page: ExtractedPage, flags: string[]) {
 async function main() {
   payload = await getPayload({ config })
   console.log(`[import] mode: ${DRY ? 'DRY RUN (no writes)' : 'WRITE'}${FORCE ? ' + FORCE' : ''}`)
-  const extracted = JSON.parse(await readFile(path.join(DATA, 'extracted.json'), 'utf8')) as { pages: ExtractedPage[]; variants: Array<{ requested: string; canonical: string }> }
+  const extracted = JSON.parse(await readFile(path.join(DATA, 'extracted.json'), 'utf8')) as {
+    pages: ExtractedPage[]
+    variants: Array<{ requested: string; canonical: string }>
+    navigation: Array<{ group: string; href: string; label: string }>
+  }
   const pages = extracted.pages
   const byPath = new Map(pages.map((p) => [p.path, p]))
 
@@ -318,27 +327,14 @@ async function main() {
 
   /* ---- navigation structure from the source header (services menu) ---- */
   const home = byPath.get('/')!
-  const homeRaw = JSON.parse(await readFile(path.join(DATA, 'crawl-manifest.json'), 'utf8')).records.find((r: { requestedPath: string }) => r.requestedPath === '/').rawFile
-  const $ = cheerio.load(await readFile(path.join(DATA, homeRaw), 'utf8'))
   const navLabel = new Map<string, string>()
   const navGroup = new Map<string, string>()
-  $('.custom-nav .sub-menu-column > ul > li').each((_, li) => {
-    const $li = $(li)
-    const groupLabel = $li.children('a').first().text().trim()
-    const group = SERVICE_GROUPS.find((g) => g.sourceMenuLabel.toLowerCase() === groupLabel.toLowerCase())
-    const direct = $li.children('a').attr('href')
-    if (direct && direct !== '#' && group) {
-      navLabel.set(canonicalizePath(direct), groupLabel)
-      navGroup.set(canonicalizePath(direct), group.key)
-    }
-    $li.find('ul li a').each((__, a) => {
-      const href = $(a).attr('href')
-      if (!href || !group) return
-      const p = canonicalizePath(href)
-      navLabel.set(p, $(a).text().trim())
-      navGroup.set(p, group.key)
-    })
-  })
+  for (const item of extracted.navigation ?? []) {
+    const group = SERVICE_GROUPS.find((g) => g.sourceMenuLabel.toLowerCase() === item.group.toLowerCase())
+    if (!group) continue
+    navLabel.set(item.href, item.label)
+    navGroup.set(item.href, group.key)
+  }
   for (const g of SERVICE_GROUPS) navGroup.set(g.hubPath, g.key)
 
   /* ---- service groups ---- */

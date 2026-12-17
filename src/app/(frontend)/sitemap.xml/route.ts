@@ -1,5 +1,5 @@
 import { getGlobal, listPublishedRoutes } from '@/lib/cms/queries'
-import { absoluteUrl, indexingAllowed } from '@/lib/seo/metadata'
+import { absoluteUrl } from '@/lib/seo/metadata'
 import { getServerSideURL } from '@/lib/url'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -16,6 +16,8 @@ export async function GET() {
     urls.push(`<url><loc>${esc(loc)}</loc>${profile.updatedAt ? `<lastmod>${new Date(profile.updatedAt).toISOString()}</lastmod>` : ''}</url>`)
   }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
-  void indexingAllowed
   return new Response(xml, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600' } })
 }
+
+// Rendered per request from tagged, cached CMS data (always reflects the latest publish).
+export const dynamic = 'force-dynamic'

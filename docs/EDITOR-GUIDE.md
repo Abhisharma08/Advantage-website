@@ -1,0 +1,88 @@
+# Editor & administrator guide
+
+Sign in at **/admin**. What you can do depends on your role:
+
+| Role | Can |
+|---|---|
+| Administrator | Everything, including users/roles, SEO & analytics settings, redirects, migration records |
+| Editor | Create, edit and **publish** pages, services, articles, case studies; media; navigation, footer, site settings |
+| Author | Create and edit **their own drafts**; cannot publish or unpublish |
+| Sales | Read leads and update their status/notes only |
+
+![Dashboard](images/admin-dashboard.png)
+
+The dashboard shows drafts awaiting review, recently updated articles and (for admin/sales) new leads.
+
+---
+
+## Create a new page
+
+1. **Pages → Create new**. Enter a **Title** and a **Slug** in the sidebar (e.g. `retail-audits` → `/retail-audits`). Optional **Parent** nests it (`/parent/retail-audits`). The computed **Path** shows the public URL; if it is already used anywhere on the site you get an error.
+2. **Content → Page sections → Add**. Start with a **Hero** (tick *Use as the page H1*). Then add sections such as *Rich text*, *Text & image*, *Feature list*, *Service cards*, *Gallery*, *FAQ*, *Banner / call to action*, *Contact / enquiry form*.
+3. Reorder with the drag handle, and use the **⋯** menu on a section to **duplicate** or **remove** it. Each section has *Section settings* (background, spacing, anchor ID).
+4. **SEO tab**: title (50–60 characters), description (120–160), share image. The preview shows how it will look in search. Leave *noindex* off for normal pages.
+5. **Preview**: click the eye icon for **Live Preview** at mobile/tablet/desktop widths. Changes refresh as you save. The preview shows a “Preview mode” banner and is never public or indexed.
+6. Click **Publish changes**. (Authors: click *Save draft* and ask an editor to publish.)
+
+![Page sections in the home page](images/admin-home-sections.png)
+
+![Live preview](images/admin-live-preview.png)
+
+## Create a service
+
+1. **Services → Create new**. Fill **Title** (page H1, e.g. “Metro Branding in India”), **Navigation label** (short name used in menus, e.g. “Metro Branding”) and a 1–2 sentence **Summary** (used on cards).
+2. In the sidebar pick the **Group** (Retail Branding, Brand Activation, Outdoor Ads). Services appear automatically on the services route map and on their group’s hub.
+3. Add **Formats** and **Deliverables** only if they are factual.
+4. **Page sections**: add Text & image sections with real campaign photos.
+5. **Relations**: link related services and the case studies or campaign articles that show this work; they appear as “Related work”.
+6. Set SEO, preview and publish. Add it to **Header & navigation → Services menu** if it should appear in the menu.
+
+![Service editor](images/admin-service-edit.png)
+
+New services get a root-level URL (`/<slug>`). Do not create a second copy under `/services/<slug>`.
+
+## Publish a blog article
+
+1. **Blog articles → Create new**. Title, **Slug** (becomes `/blog/<slug>`), **Excerpt**, **Cover image**, then write the **Body** using headings (H2/H3), lists and links. Insert images from the media library with alt text.
+2. Sidebar: **Display type** — *Insight article* or *Campaign story* (campaign stories are also listed under Our Work). Set **Published at**; for real updates set **Content updated at**.
+3. **Relations**: categories, client, related services, related case studies.
+4. Preview, then publish.
+5. **Do not change the slug of a published article** unless necessary. If you do, the old URL is automatically redirected to the new one.
+
+## Create a case study
+
+**Case studies → Create new** (URL `/our-work/<slug>`). Choose an **approved client**, add the real campaign information (challenge, planning, execution), deliverables and a captioned gallery. Under **Results**, enter only verified metrics with a measurement note and tick *approved* — unapproved metrics are never shown.
+
+## Clients, testimonials and team
+
+Records start as **Pending approval** and are hidden from the public site. An editor sets **Approved for publication** once the client has given permission (record the evidence in the notes field). Logo clouds, testimonial lists and team grids show only approved records.
+
+## Navigation, footer and contact details
+
+- **Website Settings → Header & navigation**: top-level items, the Services menu (groups with links), the quote button. Pick pages with the relation picker so links follow URL changes.
+- **Footer**: headline, link columns, legal links.
+- **Site settings**: business name, phone, WhatsApp, email, address, hours, markets served, logos, favicon, corporate profile PDF. **Update contact details once here** — header, footer, contact page and structured data all update.
+
+![Site settings](images/admin-site-settings.png) ![Navigation](images/admin-header-navigation.png)
+
+After saving, check the change on desktop and mobile.
+
+## Handle leads (admin / sales)
+
+**Lead Management → Leads** lists enquiries (newest first). Open a lead to see the details, the page it came from and UTM attribution. Update **Status** (new → contacted → qualified → won/lost/spam) and add **internal notes**; submitted details cannot be edited. **Delivery state** shows whether email/CRM delivery succeeded; problems are listed under *Lead delivery jobs*. Export only if you are authorised, and follow the retention policy.
+
+![Leads](images/admin-leads.png)
+
+## Correct a published page safely
+
+Work in a draft (*Save draft*): the public page keeps showing the published version until you publish. Use **Versions** to compare and restore earlier versions — restoring creates a draft; publish it to make it live.
+
+## Redirects
+
+**SEO & Redirects → Redirects**. Renamed pages get redirects automatically. To add one manually, choose the old path and the target document (preferred) or an internal path. Loops and chains are rejected. Keep redirects at least a year — preferably indefinitely. Never delete a search-relevant page without a redirect review.
+
+![Redirects](images/admin-redirects.png)
+
+## Media
+
+Upload JPEG/PNG/WebP/AVIF/GIF, PDF or MP4 (SVG is not accepted). Always write **alt text** that describes the image, or tick *Decorative*. Set the **focal point** so crops keep the subject. Record rights/consent under *Rights & provenance*; migrated images are marked *unverified* until confirmed.

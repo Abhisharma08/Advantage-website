@@ -1,0 +1,75 @@
+# Pull-request validation. Deployment is intentionally NOT part of this workflow
+# (production releases need human approval — see docs/RELEASE-CHECKLIST.md).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: advantage
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: advantage
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U advantage" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://advantage:ci-only-password@localhost:5432/advantage
+      TEST_DATABASE_URL: postgres://advantage:ci-only-password@localhost:5432/advantage_test
+      PAYLOAD_SECRET: ci-only-secret-0123456789abcdef0123456789abcdef
+      REVALIDATE_SECRET: ci-only-revalidate
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      PAYLOAD_DB_PUSH: 'false'
+      JOBS_AUTORUN: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Create test database
+        run: PGPASSWORD=ci-only-password psql -h localhost -U advantage -c "CREATE DATABASE advantage_test;"
+      - name: Generated types are up to date
+        run: pnpm generate:types && git diff --exit-code src/payload-types.ts
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - name: Apply migrations (both databases)
+        run: |
+          pnpm migration:run
+          DATABASE_URL=$TEST_DATABASE_URL pnpm migration:run
+      - name: Unit + integration tests (PostgreSQL)
+        run: pnpm test:int
+      - name: Seed migrated content (text; media binaries are not in git)
+        run: pnpm seed:bootstrap
+      - name: Build
+        run: pnpm build
+      - name: Playwright smoke tests (production server)
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          (pnpm start > server.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/healthz && break; sleep 2; done
+          E2E_BASE_URL=http://localhost:3000 pnpm exec playwright test tests/e2e/smoke.e2e.spec.ts --project=desktop
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            server.log

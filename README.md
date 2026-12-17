@@ -1,67 +1,87 @@
-# Payload Blank Template
+# AD Vantage Integrated Marketing — website & CMS
 
-This template comes configured with the bare minimum to get started on anything you need.
+A CMS-driven rebuild of https://advanintegrated.in/ on **Next.js 16 (App Router) + Payload CMS 3 + PostgreSQL**, with the existing content, URLs, services and articles migrated.
 
-## Quick start
+Every page, section, navigation item, contact detail, form and article is editable in the CMS at `/admin`. Pages are built from 24 reusable sections that editors can add, reorder, duplicate and remove.
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+| | |
+|---|---|
+| Stack | Next.js 16.4.6, React 19.2.9, Payload 3.96.0 (all `@payloadcms/*` pinned to the same version), PostgreSQL 17, Tailwind CSS 4, TypeScript strict |
+| Runtime | Node.js 24.24.0 (`.nvmrc`), pnpm 10 |
+| Docs | [Architecture](docs/01-discovery-and-architecture.md) · [Editor guide](docs/EDITOR-GUIDE.md) · [Runbook](docs/RUNBOOK.md) · [Release checklist](docs/RELEASE-CHECKLIST.md) · [Leads & analytics](docs/LEADS-AND-ANALYTICS.md) · [Security](docs/SECURITY.md) · [Test evidence](docs/TEST-EVIDENCE.md) · [Open questions](docs/OPEN-QUESTIONS.md) |
+| Reports | [Migration report](data/reports/migration-report.md) · [Lighthouse](data/reports/lighthouse.md) |
 
-## Quick Start - local setup
+## Local setup (macOS / Linux)
 
-To spin up this template locally, follow these steps:
+Prerequisites: Node 24.24.0 (`nvm install`), pnpm 10 (`corepack enable`), Docker.
 
-### Clone
+```bash
+nvm use
+pnpm install
+cp .env.example .env            # then set POSTGRES_PASSWORD, DATABASE_URL, PAYLOAD_SECRET, REVALIDATE_SECRET
+docker compose up -d postgres   # PostgreSQL on 127.0.0.1:5442 (+ advantage_test database for tests)
+pnpm dev                        # http://localhost:3000  ·  admin: http://localhost:3000/admin
+```
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+In development Payload pushes the schema automatically. To mirror production, set `PAYLOAD_DB_PUSH=false` and run `pnpm migration:run`.
 
-### Development
+### First administrator
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+Open `/admin` on an empty database and create the first user — it automatically becomes an **administrator**. After that, only administrators can create users or change roles (Users → create, choose role: admin / editor / author / sales).
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+### Load the migrated content
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+```bash
+pnpm migrate:crawl                 # 1. re-crawl the live site (robots-aware, conservative)
+pnpm migrate:extract               # 2. raw HTML → data/source/extracted.json (structured, no raw HTML in the CMS)
+pnpm migrate:media:download        # 3. download authorised media (validated, hashed)
+pnpm migrate:content:dry-run       # 4. plan only — writes data/reports/import-dry-run.json
+pnpm migrate:content               # 5. idempotent import (upsert by source key; editor-modified records are skipped)
+pnpm migrate:validate -- --base-url=http://localhost:3000   # 6. reconciliation + live HTTP checks → data/reports/migration-report.md
+```
 
-#### Docker (Optional)
+Steps 1–3 are only needed to refresh the source capture; the committed `data/source/extracted.json` is enough for `pnpm seed:bootstrap` (content without media binaries). If your network cannot resolve `advanintegrated.in`, set `SOURCE_RESOLVE_IP` for the download step.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+## Commands
 
-To do so, follow these steps:
+| Command | What it does |
+|---|---|
+| `pnpm dev` / `build` / `start` | Next.js dev server, production build (pre-renders all published routes — needs DB access), production server |
+| `pnpm lint` / `typecheck` / `format` | ESLint (next core-web-vitals + TS), `tsc --noEmit`, Prettier |
+| `pnpm test:int` | Unit + integration tests against the real PostgreSQL **test** database (`TEST_DATABASE_URL`) |
+| `pnpm test:e2e` | Playwright (desktop + mobile) incl. axe accessibility scans; set `E2E_BASE_URL` to test a running build |
+| `pnpm test` | Both of the above |
+| `pnpm test:lighthouse [url]` | Lighthouse lab runs (mobile + desktop) per template → `data/reports/lighthouse.md` |
+| `pnpm generate:types` / `generate:importmap` | Regenerate `src/payload-types.ts` / admin import map after schema changes |
+| `pnpm migration:create <name>` / `migration:run` / `migration:status` | Payload database migrations (`src/migrations`, committed) |
+| `pnpm migrate:*` | Content migration pipeline (see above) |
+| `pnpm seed:bootstrap` | Import the committed migrated content into a fresh environment |
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+## Project structure
 
-## How it works
+```
+src/app/(frontend)/        public site: [[...segments]] resolver, preview, sitemap.xml, robots.txt, healthz, favicon
+src/app/(payload)/         Payload admin + REST/GraphQL (framework-generated)
+src/proxy.ts               single-hop canonical case/trailing-slash redirects
+src/collections/ globals/  CMS schema;  src/blocks/ block schemas;  src/fields/ shared field groups
+src/access/ hooks/         access policies, publish guard, route registry & redirects, revalidation
+src/components/            blocks/ (one renderer per block), templates/, layout/, forms/, ui/, analytics/
+src/lib/                   cms queries & cache tags, routing normalisation, SEO metadata/JSON-LD, leads
+src/migrations/            reviewed database migrations
+scripts/migrate/           crawl, extract, media download, import, validate (+ mapping.ts for reviewed classification)
+tests/unit|int|e2e/        Vitest (PostgreSQL) and Playwright suites
+data/source/ data/reports/ crawl manifest, extracted content, media manifest; generated reports
+docs/                      architecture, editor guide, runbook, release checklist, security, open questions
+```
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+## Troubleshooting
 
-### Collections
+- **Schema push asks "created or renamed?"** — development push detected a rename. Answer in the prompt, or reset the dev database. Production never pushes; it uses migrations.
+- **`Invalid src prop … hostname "localhost"`** — media URLs must go through `mediaSrc()`; external media hosts need `S3_PUBLIC_URL`.
+- **Changes from scripts don't appear** — scripts run outside Next.js. The importer calls `POST /next/revalidate` when `REVALIDATE_SECRET` is set and the site is reachable; otherwise call it yourself.
+- **Builds show stale content** — `next build` reuses `.next/cache`; CI/Docker builds start clean. Locally `rm -rf .next` before building after bulk imports.
+- **Login locked** — 5 failed attempts lock an account for 15 minutes; an administrator can unlock it under Users.
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+## Licence & assets
 
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+Source code: proprietary to the client (UNLICENSED). Migrated text, photographs and logos come from advanintegrated.in and are used on the client's instruction; every migrated media item is marked *rights: unverified* until confirmed (see `docs/OPEN-QUESTIONS.md`). Typeface: Archivo (SIL Open Font License) via `next/font`.

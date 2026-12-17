@@ -1,67 +1,330 @@
 {
-  "generatedAt": "2026-12-17T06:07:42.265Z",
+  "generatedAt": "2026-12-17T06:26:23.636Z",
   "mode": "write",
   "media": {
     "created": 0,
-    "existing": 265,
-    "failed": 0
+    "existing": 0,
+    "failed": 0,
+    "skippedMissingFile": 265
   },
   "counts": {
     "service-groups": {
-      "updated": 3
+      "imported": 3
     },
     "clients": {
-      "unchanged": 41
+      "imported": 41
     },
     "testimonials": {
-      "unchanged": 3
+      "imported": 3
     },
     "services": {
-      "unchanged": 40
+      "imported": 40
     },
     "posts": {
-      "unchanged": 40
+      "imported": 40
     },
     "forms": {
-      "updated": 1
+      "imported": 1
     },
     "pages": {
-      "updated": 2,
-      "unchanged": 7
+      "imported": 9
     },
     "redirects": {
-      "updated": 1
+      "imported": 1
     }
   },
-  "relinkedDocuments": 0,
+  "relinkedDocuments": 4,
   "missingMedia": [
+    "https://advanintegrated.in/images/Corporate-Profile-AD-Vantage-V11.2025.pdf",
+    "https://advanintegrated.in/images/about/advantage-clients-locations.webp",
+    "https://advanintegrated.in/images/about/our-story.webp",
     "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4",
+    "https://advanintegrated.in/images/advanintegrated.webp",
+    "https://advanintegrated.in/images/blog/3m-car-care-brand-visibility-through-in-shop-branding.webp",
+    "https://advanintegrated.in/images/blog/AD-Vantage-Powers-Heros-Mechanic-PGM-Meeting.webp",
+    "https://advanintegrated.in/images/blog/Here-is-How-AD-Vantage-Brought-Brand-Cohesion-to-Dr.-Mohans.webp",
+    "https://advanintegrated.in/images/blog/IDFC-FIRST-Bharat-Medical-Pouches-Advertisement-4.webp",
+    "https://advanintegrated.in/images/blog/Mistakes-to-Avoid-When-Hiring-Outdoor-Advertising-Companies.webp",
+    "https://advanintegrated.in/images/blog/News-TOTO.webp",
+    "https://advanintegrated.in/images/blog/Our-RWA-Digital-Display-Ad-Success-for-Glampies.webp",
+    "https://advanintegrated.in/images/blog/a-to-z-execution-ad-vantage-nailed-the-flangee-boards-for-sip-abacus-67b43806e15af.webp",
+    "https://advanintegrated.in/images/blog/ad-vantage-drives-a-fruitful-sampling-campaign-for-british-biologicals-680740509a391.webp",
+    "https://advanintegrated.in/images/blog/ad-vantages-milestone-slurrp-farms-successful-wet-sampling-activity.webp",
+    "https://advanintegrated.in/images/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation.webp",
     "https://advanintegrated.in/images/blog/apollo_fos.jpg",
-    "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810262.webp"
+    "https://advanintegrated.in/images/blog/bengaluru_metro_1.webp",
+    "https://advanintegrated.in/images/blog/bengaluru_metro_2.webp",
+    "https://advanintegrated.in/images/blog/best-fost-agency-in-india.webp",
+    "https://advanintegrated.in/images/blog/brand-a-vs-brand-b-with-in-store-retail-branding.webp",
+    "https://advanintegrated.in/images/blog/brand-activation-agency-in-bengalore.webp",
+    "https://advanintegrated.in/images/blog/branding-agency-in-bengalore.webp",
+    "https://advanintegrated.in/images/blog/buddy-guru-brand-presence-in-bangalore.webp",
+    "https://advanintegrated.in/images/blog/case-study-for-tvs-credit.webp",
+    "https://advanintegrated.in/images/blog/customer-expectations-what-they-really-want-from-showroom-experiences.webp",
+    "https://advanintegrated.in/images/blog/decoration_branding.webp",
+    "https://advanintegrated.in/images/blog/fashion-retail-branding-secrets.webp",
+    "https://advanintegrated.in/images/blog/heromotocorp_fos.webp",
+    "https://advanintegrated.in/images/blog/heromotocorpblog.webp",
+    "https://advanintegrated.in/images/blog/how-ad-vantage-delivers-results-with-taxi-wrap-advertising.webp",
+    "https://advanintegrated.in/images/blog/how-smart-retail-branding-can-drive-festive-footfall-for-your-brand-6879f532560b4-1.webp",
+    "https://advanintegrated.in/images/blog/investing-in-retail-design-companies.webp",
+    "https://advanintegrated.in/images/blog/jioevent.webp",
+    "https://advanintegrated.in/images/blog/jiomarat.webp",
+    "https://advanintegrated.in/images/blog/metro-branding-bengaluru.webp",
+    "https://advanintegrated.in/images/blog/outdoor-hoardings-for-karunya-university.webp",
+    "https://advanintegrated.in/images/blog/retail-activation-engagement.webp",
+    "https://advanintegrated.in/images/blog/retail-branding-agencies-in-india-what-to-look-for-before-hiring-1.webp",
+    "https://advanintegrated.in/images/blog/retail-branding-for-gen-z.webp",
+    "https://advanintegrated.in/images/blog/retail-branding-lessons-for-tier-2-3-markets-687095196b640-3.webp",
+    "https://advanintegrated.in/images/blog/retail-experience-design-agencies.webp",
+    "https://advanintegrated.in/images/blog/retail_activation_.webp",
+    "https://advanintegrated.in/images/blog/retail_activation_1.webp",
+    "https://advanintegrated.in/images/blog/retail_activation_2.webp",
+    "https://advanintegrated.in/images/blog/retail_activation_3.webp",
+    "https://advanintegrated.in/images/blog/springfit-dealer-branding-campaign-685913dd4072b.webp",
+    "https://advanintegrated.in/images/blog/the_foolfall_trap.webp",
+    "https://advanintegrated.in/images/blog/top-six-retail-branding-strategies-pep-up-your-brand-with-it.webp",
+    "https://advanintegrated.in/images/blog/tvs_with_on_ground_activation.webp",
+    "https://advanintegrated.in/images/blog/what-is-brand-activation-importance-benefits-growth.webp",
+    "https://advanintegrated.in/images/blog/what-is-retail-branding-benefits-customer-engagement.webp",
+    "https://advanintegrated.in/images/blog/where_activation_work.webp",
+    "https://advanintegrated.in/images/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends.webp",
+    "https://advanintegrated.in/images/campaign.png",
+    "https://advanintegrated.in/images/client/agrimlogo.webp",
+    "https://advanintegrated.in/images/client/ariseNshine.webp",
+    "https://advanintegrated.in/images/client/continental.webp",
+    "https://advanintegrated.in/images/client/ei.webp",
+    "https://advanintegrated.in/images/client/examroom.webp",
+    "https://advanintegrated.in/images/client/hearzap.webp",
+    "https://advanintegrated.in/images/client/hewlet.webp",
+    "https://advanintegrated.in/images/client/hikoki.webp",
+    "https://advanintegrated.in/images/client/hul.webp",
+    "https://advanintegrated.in/images/client/jbl-logo.webp",
+    "https://advanintegrated.in/images/client/jbm.webp",
+    "https://advanintegrated.in/images/client/nbc.webp",
+    "https://advanintegrated.in/images/client/plumgood.webp",
+    "https://advanintegrated.in/images/client/raymond.webp",
+    "https://advanintegrated.in/images/client/revolt.webp",
+    "https://advanintegrated.in/images/client/ss.webp",
+    "https://advanintegrated.in/images/client/taggd.webp",
+    "https://advanintegrated.in/images/client/timken.webp",
+    "https://advanintegrated.in/images/client/tvs.webp",
+    "https://advanintegrated.in/images/client/vegacity.webp",
+    "https://advanintegrated.in/images/client/virgo_logo.webp",
+    "https://advanintegrated.in/images/client/wildbean.webp",
+    "https://advanintegrated.in/images/client/wipro.webp",
+    "https://advanintegrated.in/images/client/woodzon.webp",
+    "https://advanintegrated.in/images/client/wowmomo.webp",
+    "https://advanintegrated.in/images/database.png",
+    "https://advanintegrated.in/images/digital-card.png",
+    "https://advanintegrated.in/images/event.png",
+    "https://advanintegrated.in/images/eye.png",
+    "https://advanintegrated.in/images/fabrication.png",
+    "https://advanintegrated.in/images/favicon.png",
+    "https://advanintegrated.in/images/interior-design.png",
+    "https://advanintegrated.in/images/kiosk.png",
+    "https://advanintegrated.in/images/logo.png",
+    "https://advanintegrated.in/images/mall.png",
+    "https://advanintegrated.in/images/merchandise.png",
+    "https://advanintegrated.in/images/multiuser.png",
+    "https://advanintegrated.in/images/navigation.png",
+    "https://advanintegrated.in/images/office.png",
+    "https://advanintegrated.in/images/phone.png",
+    "https://advanintegrated.in/images/portfolio/1-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/10-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/11-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/2-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/3-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/3-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/3m-car-care-2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/4-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/4-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/5-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/6-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/7-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/9-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Bus-branding-Service-done-by-AD-Vantage-Integrated-Marketing-for-SARADA-KRISHNA-HOMEOPATHIC-MEDICAL-COLLEGE-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Digital-display-in-apartments-service-done-by-advantage-integrated-marketing-for-glampies-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/GK-Shampoo_display-ads-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Harman_Store-Launch-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Harman_Store-Launch2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Hear_Zap-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/India-Woods_Outdoor-Ads-Transit-Advertisement-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/JBL_Lit-Flange-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Outdoor-advertising-for-Hikoki-done-by-ad-vantage-integrated-marketing-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Promotional-campaign-service-done-by-advantage-integrated-marketing-for-Parimatch-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Raymond_Corporate-Event-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Raymond__Corporate-event-Store-Launch1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Raymond_store-launch-in-mall-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Revolt_indoor-display-ads-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Seagate_Dealers-Meet-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Seagate_Event-Management-2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/Seagate_MICE-Event-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/citi-bank-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/corporate-conference-seagate-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/corporate-event-management-done-by-advantage-integrated-marketing-for-ntt-security-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/godrej-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/hewlett-packard-enterprise-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/hoarding-outdoor-advertising-done-for-karunya-university-by-ad-vantage-integrated-marketing-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/hogar-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/hogar-2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/home-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/indoor-ad-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/indoor-ad-revolt-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/indoor-ads-standee-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/jbl-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/jbl-2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/jbl-3-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/jbl-4-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-10-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-11-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-13-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-3-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-6-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-8-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/mitutoyo-9-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/outdoor-ad-raymond-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/outdoor-hoarding-service-done-by-advantage-integrated-marketing-for-indexplus-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/personalized-corporate-gifts-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/seagate-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/seagate-2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/seagate-4-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/seagate-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/soch-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/virgo-acp-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/yuva-1-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/yuva-2-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/yuva-4-400x284.webp",
+    "https://advanintegrated.in/images/portfolio/yuva-400x284.webp",
+    "https://advanintegrated.in/images/product-positioning.png",
+    "https://advanintegrated.in/images/roadshow.png",
+    "https://advanintegrated.in/images/run.png",
+    "https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now-3.webp",
+    "https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp",
+    "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-2-e1697690808624.webp",
+    "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-3-e1697690914757.webp",
+    "https://advanintegrated.in/images/service/Ground-Activation-Services.webp",
+    "https://advanintegrated.in/images/service/Land-2@4x.webp",
+    "https://advanintegrated.in/images/service/Retail-Branding-Web.webp",
+    "https://advanintegrated.in/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services-4.webp",
+    "https://advanintegrated.in/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services.webp",
+    "https://advanintegrated.in/images/service/ad-vantage-retail-branding-agency-india.webp",
+    "https://advanintegrated.in/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer-1.webp",
+    "https://advanintegrated.in/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer.webp",
+    "https://advanintegrated.in/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore-3.webp",
+    "https://advanintegrated.in/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore.webp",
+    "https://advanintegrated.in/images/service/ad_contnet.png",
+    "https://advanintegrated.in/images/service/advan-retail-branding-agency.webp",
+    "https://advanintegrated.in/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-2.webp",
+    "https://advanintegrated.in/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-3.webp",
+    "https://advanintegrated.in/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage-1.webp",
+    "https://advanintegrated.in/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage.webp",
+    "https://advanintegrated.in/images/service/airportad.png",
+    "https://advanintegrated.in/images/service/auto-rickshaw-advertising-agency-with-all-india-services.webp",
+    "https://advanintegrated.in/images/service/auto-rickshaw-advertising-agency-with-all-india-services1.webp",
+    "https://advanintegrated.in/images/service/best-feet-on-street-marketing-services-in-india-1.webp",
+    "https://advanintegrated.in/images/service/best-feet-on-street-marketing-services-in-india.webp",
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-1.webp",
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-2.webp",
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-4.webp",
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-5.webp",
+    "https://advanintegrated.in/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage-1.webp",
+    "https://advanintegrated.in/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage.webp",
+    "https://advanintegrated.in/images/service/busshelter.png",
+    "https://advanintegrated.in/images/service/cab-advertising-services-anywhere-in-india-connect-with-us-2.webp",
+    "https://advanintegrated.in/images/service/cab-advertising-services-anywhere-in-india-connect-with-us.webp",
+    "https://advanintegrated.in/images/service/captivate-client-engagement-with-the-best-digital-activations-1.webp",
+    "https://advanintegrated.in/images/service/captivate-client-engagement-with-the-best-digital-activations-2.webp",
+    "https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india-6.webp",
+    "https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp",
+    "https://advanintegrated.in/images/service/creative-experimental-marketing-events-to-boost-your-sales-1.webp",
+    "https://advanintegrated.in/images/service/creative-experimental-marketing-events-to-boost-your-sales.webp",
+    "https://advanintegrated.in/images/service/digiooh.png",
+    "https://advanintegrated.in/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-1.webp",
+    "https://advanintegrated.in/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-4.webp",
+    "https://advanintegrated.in/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10258.webp",
+    "https://advanintegrated.in/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10259.webp",
+    "https://advanintegrated.in/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-1.webp",
+    "https://advanintegrated.in/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-3.webp",
+    "https://advanintegrated.in/images/service/expand-your-sales-with-the-best-shop-to-shop-activities-1.webp",
+    "https://advanintegrated.in/images/service/expand-your-sales-with-the-best-shop-to-shop-activities.webp",
+    "https://advanintegrated.in/images/service/expert-app-launches-and-app-promotion-that-stands-out-1.webp",
+    "https://advanintegrated.in/images/service/expert-app-launches-and-app-promotion-that-stands-out-3.webp",
+    "https://advanintegrated.in/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage-3.webp",
+    "https://advanintegrated.in/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage.webp",
+    "https://advanintegrated.in/images/service/ground-activation-4.webp",
+    "https://advanintegrated.in/images/service/high-impact-bus-advertising-services-in-india-1.jpg",
+    "https://advanintegrated.in/images/service/high-impact-bus-advertising-services-in-india.jpg",
+    "https://advanintegrated.in/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-2.webp",
+    "https://advanintegrated.in/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-4.webp",
+    "https://advanintegrated.in/images/service/hoards.png",
+    "https://advanintegrated.in/images/service/hypermarket-advertising-with-reach-contact-ad-vantage-1.webp",
+    "https://advanintegrated.in/images/service/hypermarket-advertising-with-reach-contact-ad-vantage.webp",
+    "https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services-2.webp",
+    "https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp",
+    "https://advanintegrated.in/images/service/mobilevan.png",
+    "https://advanintegrated.in/images/service/mtech.png",
+    "https://advanintegrated.in/images/service/no1-in-pan-india-school-and-college-activations-4.webp",
+    "https://advanintegrated.in/images/service/no1-in-pan-india-school-and-college-activations-5.webp",
+    "https://advanintegrated.in/images/service/no1-it-park-activations-bangalore-india-2.webp",
+    "https://advanintegrated.in/images/service/no1-it-park-activations-bangalore-india-3.webp",
+    "https://advanintegrated.in/images/service/no1-roadshows-advertising-agency-to-boost-your-brand-1.webp",
+    "https://advanintegrated.in/images/service/no1-roadshows-advertising-agency-to-boost-your-brand.webp",
+    "https://advanintegrated.in/images/service/otad.png",
+    "https://advanintegrated.in/images/service/outdoor-ad-raymond.webp",
+    "https://advanintegrated.in/images/service/outdoor-advertisements-10.webp",
+    "https://advanintegrated.in/images/service/outdoor-advertisements-2.webp",
+    "https://advanintegrated.in/images/service/outdoorTeam.png",
+    "https://advanintegrated.in/images/service/pan-india-advertisements-on-trains-at-the-best-rates-2.webp",
+    "https://advanintegrated.in/images/service/pan-india-advertisements-on-trains-at-the-best-rates.webp",
+    "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding-1.jpg",
+    "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding-3.webp",
+    "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding.webp",
+    "https://advanintegrated.in/images/service/quality-apartments-advertising-at-affordable-rates-for-you-2.webp",
+    "https://advanintegrated.in/images/service/quality-apartments-advertising-at-affordable-rates-for-you-3.webp",
+    "https://advanintegrated.in/images/service/skywalk.png",
+    "https://advanintegrated.in/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities-1.webp",
+    "https://advanintegrated.in/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities.webp",
+    "https://advanintegrated.in/images/service/targeted-direct-mail-marketing-services-all-over-india-3.webp",
+    "https://advanintegrated.in/images/service/targeted-direct-mail-marketing-services-all-over-india.webp",
+    "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810259.webp",
+    "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810262.webp",
+    "https://advanintegrated.in/images/trade.png",
+    "https://advanintegrated.in/images/tradeactivation.png",
+    "https://advanintegrated.in/images/white-logo.png"
   ],
   "rows": [
     {
       "sourceKey": "retail-branding",
       "collection": "service-groups",
-      "outcome": "updated",
+      "outcome": "imported",
       "flags": []
     },
     {
       "sourceKey": "brand-activation",
       "collection": "service-groups",
-      "outcome": "updated",
+      "outcome": "imported",
       "flags": []
     },
     {
       "sourceKey": "outdoor-ads",
       "collection": "service-groups",
-      "outcome": "updated",
+      "outcome": "imported",
       "flags": []
     },
     {
       "sourceKey": "client:vegacity",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -69,7 +332,7 @@
     {
       "sourceKey": "client:virgo_logo",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -77,7 +340,7 @@
     {
       "sourceKey": "client:agrimlogo",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -85,7 +348,7 @@
     {
       "sourceKey": "client:ariseNshine",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -93,7 +356,7 @@
     {
       "sourceKey": "client:continental",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -101,7 +364,7 @@
     {
       "sourceKey": "client:ei",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -109,7 +372,7 @@
     {
       "sourceKey": "client:hearzap",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -117,7 +380,7 @@
     {
       "sourceKey": "client:hewlet",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -125,7 +388,7 @@
     {
       "sourceKey": "client:hikoki",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -133,7 +396,7 @@
     {
       "sourceKey": "client:hul",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -141,7 +404,7 @@
     {
       "sourceKey": "client:jbl-logo",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -149,7 +412,7 @@
     {
       "sourceKey": "client:nbc",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -157,7 +420,7 @@
     {
       "sourceKey": "client:plumgood",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -165,7 +428,7 @@
     {
       "sourceKey": "client:raymond",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -173,7 +436,7 @@
     {
       "sourceKey": "client:revolt",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -181,7 +444,7 @@
     {
       "sourceKey": "client:taggd",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -189,7 +452,7 @@
     {
       "sourceKey": "client:timken",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -197,7 +460,7 @@
     {
       "sourceKey": "client:tvs",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -205,7 +468,7 @@
     {
       "sourceKey": "client:wildbean",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -213,7 +476,7 @@
     {
       "sourceKey": "client:wipro",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -221,7 +484,7 @@
     {
       "sourceKey": "client:woodzon",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -229,7 +492,7 @@
     {
       "sourceKey": "client:wowmomo",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -237,7 +500,7 @@
     {
       "sourceKey": "client:jbm",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -245,7 +508,7 @@
     {
       "sourceKey": "client:ss",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -253,7 +516,7 @@
     {
       "sourceKey": "client:examroom",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client logo/name needs usage approval."
       ]
@@ -261,7 +524,7 @@
     {
       "sourceKey": "client:story:Karunya University",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -269,7 +532,7 @@
     {
       "sourceKey": "client:story:Slurrp Farm",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -277,7 +540,7 @@
     {
       "sourceKey": "client:story:3M Car Care",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -285,7 +548,7 @@
     {
       "sourceKey": "client:story:Glampies",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -293,7 +556,7 @@
     {
       "sourceKey": "client:story:Going to School",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -301,7 +564,7 @@
     {
       "sourceKey": "client:story:British Biologicals",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -309,7 +572,7 @@
     {
       "sourceKey": "client:story:Hero MotoCorp",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -317,7 +580,7 @@
     {
       "sourceKey": "client:story:JioMart",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -325,7 +588,7 @@
     {
       "sourceKey": "client:story:TVS Credit",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -333,7 +596,7 @@
     {
       "sourceKey": "client:story:IDFC FIRST Bharat",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -341,7 +604,7 @@
     {
       "sourceKey": "client:story:SIP Abacus",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -349,7 +612,7 @@
     {
       "sourceKey": "client:story:TVS Motor Company",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -357,7 +620,7 @@
     {
       "sourceKey": "client:story:Buddy Guru",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -365,7 +628,7 @@
     {
       "sourceKey": "client:story:Springfit",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -373,7 +636,7 @@
     {
       "sourceKey": "client:story:TOTO",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -381,7 +644,7 @@
     {
       "sourceKey": "client:story:Dr. Mohan’s Diabetes Specialities Centre",
       "collection": "clients",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Client named in campaign article; confirm permission for public case-study use."
       ]
@@ -389,7 +652,7 @@
     {
       "sourceKey": "testimonial:/amar-mishra",
       "collection": "testimonials",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Testimonial lacks verifiable company/role; hidden until approved."
       ]
@@ -397,7 +660,7 @@
     {
       "sourceKey": "testimonial:/jyothi-jain",
       "collection": "testimonials",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Testimonial lacks verifiable company/role; hidden until approved."
       ]
@@ -405,7 +668,7 @@
     {
       "sourceKey": "testimonial:/aadesh-rawal",
       "collection": "testimonials",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Testimonial lacks verifiable company/role; hidden until approved."
       ]
@@ -413,7 +676,7 @@
     {
       "sourceKey": "/3d-hoardings-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Contains marketing superlatives (best/top/leading) — approve or soften.",
@@ -423,7 +686,7 @@
     {
       "sourceKey": "/airline-branding-airport-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -431,7 +694,7 @@
     {
       "sourceKey": "/apartments-advertising-in-india",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -439,7 +702,7 @@
     {
       "sourceKey": "/app-marketing-agency-in-india",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -447,7 +710,7 @@
     {
       "sourceKey": "/auto-rickshaw-hood-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -455,13 +718,13 @@
     {
       "sourceKey": "/banking-activation-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": []
     },
     {
       "sourceKey": "/brand-activation-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften.",
         "Card summary derived from the first paragraph — shorten/approve."
@@ -470,7 +733,7 @@
     {
       "sourceKey": "/bus-advertising-agency",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -478,7 +741,7 @@
     {
       "sourceKey": "/bus-shelter-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -486,7 +749,7 @@
     {
       "sourceKey": "/cab-advertising-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -494,7 +757,7 @@
     {
       "sourceKey": "/canopy-kiosk-activities-marketing",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -502,7 +765,7 @@
     {
       "sourceKey": "/dealer-activation-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -510,7 +773,7 @@
     {
       "sourceKey": "/digital-brand-activation-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -518,7 +781,7 @@
     {
       "sourceKey": "/digital-ooh-advertising-agency",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -526,7 +789,7 @@
     {
       "sourceKey": "/digital-signage-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -534,13 +797,13 @@
     {
       "sourceKey": "/direct-mail-marketing-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": []
     },
     {
       "sourceKey": "/exhibition-venue-branding-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -548,7 +811,7 @@
     {
       "sourceKey": "/experimental-marketing-agency-in-india",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -556,7 +819,7 @@
     {
       "sourceKey": "/feet-on-street-marketing-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -564,7 +827,7 @@
     {
       "sourceKey": "/flyer-pamphlet-distribution-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -572,7 +835,7 @@
     {
       "sourceKey": "/guerilla-marketing-agency-india",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -580,7 +843,7 @@
     {
       "sourceKey": "/hypermarket-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -588,7 +851,7 @@
     {
       "sourceKey": "/inshop-branding-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -596,7 +859,7 @@
     {
       "sourceKey": "/it-park-corporate-activations-bangalore",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -604,7 +867,7 @@
     {
       "sourceKey": "/mall-activation-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -612,7 +875,7 @@
     {
       "sourceKey": "/metro-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -620,7 +883,7 @@
     {
       "sourceKey": "/newspaper-inserts-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -628,7 +891,7 @@
     {
       "sourceKey": "/no-parking-boards-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -636,7 +899,7 @@
     {
       "sourceKey": "/outdoor-advertising-agency-bangalore",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -644,7 +907,7 @@
     {
       "sourceKey": "/outdoor-hoarding-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -652,7 +915,7 @@
     {
       "sourceKey": "/petrol-bunk-hoardings",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -660,7 +923,7 @@
     {
       "sourceKey": "/product-sampling-agency",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -668,7 +931,7 @@
     {
       "sourceKey": "/retail-branding-agency-in-india",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Contains marketing superlatives (best/top/leading) — approve or soften.",
@@ -679,7 +942,7 @@
     {
       "sourceKey": "/roadshow-advertising-agency",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -687,7 +950,7 @@
     {
       "sourceKey": "/school-and-college-activations",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -695,7 +958,7 @@
     {
       "sourceKey": "/shop-to-shop-activity-marketing",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -703,7 +966,7 @@
     {
       "sourceKey": "/skywalk-advertising-services",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -711,7 +974,7 @@
     {
       "sourceKey": "/society-activations-rwa-branding",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -719,7 +982,7 @@
     {
       "sourceKey": "/train-advertising-agency",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -727,7 +990,7 @@
     {
       "sourceKey": "/tricycle-advertising",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -735,7 +998,7 @@
     {
       "sourceKey": "/blog/ad-vantage-blueprint-for-karunya-university-brand-transformation",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Karunya University: confirm client approval before promoting under Our Work."
       ]
@@ -743,7 +1006,7 @@
     {
       "sourceKey": "/blog/advantage-boosts-slurrp-farms-reach-with-targeted-wet-sampling-campaign",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Slurrp Farm: confirm client approval before promoting under Our Work."
       ]
@@ -751,7 +1014,7 @@
     {
       "sourceKey": "/blog/advantage-elevates-3m-car-care-brand-visibility-through-in-shop-branding",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for 3M Car Care: confirm client approval before promoting under Our Work."
       ]
@@ -759,7 +1022,7 @@
     {
       "sourceKey": "/blog/advantage-elevates-glampies-brand-awareness-through-targeted-rwa-digital-display-advertising",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Glampies: confirm client approval before promoting under Our Work."
       ]
@@ -767,7 +1030,7 @@
     {
       "sourceKey": "/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Going to School: confirm client approval before promoting under Our Work."
       ]
@@ -775,7 +1038,7 @@
     {
       "sourceKey": "/blog/advantage-executes-a-high-impact-sampling-campaign-for-british-biologicals",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for British Biologicals: confirm client approval before promoting under Our Work."
       ]
@@ -783,7 +1046,7 @@
     {
       "sourceKey": "/blog/advantage-hero-motocorp-powering-the-asli-hero-movement",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Hero MotoCorp: confirm client approval before promoting under Our Work."
       ]
@@ -791,7 +1054,7 @@
     {
       "sourceKey": "/blog/advantage-jio-mart-driving-digital-commerce-through-whatsapp-shopping",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for JioMart: confirm client approval before promoting under Our Work."
       ]
@@ -799,7 +1062,7 @@
     {
       "sourceKey": "/blog/advantage-strengthens-tvs-credits-neighbourhood-presence-in-chennai-through-hyperlocal-brand-activation",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for TVS Credit: confirm client approval before promoting under Our Work."
       ]
@@ -807,7 +1070,7 @@
     {
       "sourceKey": "/blog/amplifying-idfc-first-bharat-limited-reach-through-innovative-medical-pouch-advertising",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for IDFC FIRST Bharat: confirm client approval before promoting under Our Work."
       ]
@@ -815,7 +1078,7 @@
     {
       "sourceKey": "/blog/atoz-execution-ad-vantage-lights-up-sip-abacus-with-nationwide-flangee-board-branding",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for SIP Abacus: confirm client approval before promoting under Our Work."
       ]
@@ -823,7 +1086,7 @@
     {
       "sourceKey": "/blog/best-fos-agency-in-india",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -831,7 +1094,7 @@
     {
       "sourceKey": "/blog/beyond-a-makeover-what-really-happens-when-retail-store-branding-drives-footfall",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -839,7 +1102,7 @@
     {
       "sourceKey": "/blog/brand-activation-bangalore",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -847,7 +1110,7 @@
     {
       "sourceKey": "/blog/branding-agency-bangalore",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -855,7 +1118,7 @@
     {
       "sourceKey": "/blog/customer-expectations-unveiled-what-they-really-want-from-modern-showroom-experiences",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -863,7 +1126,7 @@
     {
       "sourceKey": "/blog/driving-buzz-ad-vantage-fuels-excitement-for-tvs-with-a-dynamic-on-ground-activation",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for TVS Motor Company: confirm client approval before promoting under Our Work."
       ]
@@ -871,7 +1134,7 @@
     {
       "sourceKey": "/blog/empowering-learning-how-advantage-amplified-buddy-guru-brand-presence-in-bangalore",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Buddy Guru: confirm client approval before promoting under Our Work."
       ]
@@ -879,7 +1142,7 @@
     {
       "sourceKey": "/blog/empowering-spring-fit-a-nationwide-dealer-branding-transformation-by-advantage",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Springfit: confirm client approval before promoting under Our Work."
       ]
@@ -887,7 +1150,7 @@
     {
       "sourceKey": "/blog/flushing-the-competition-ad-vantage-elevates-toto-retail-presence-with-premium-branding",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for TOTO: confirm client approval before promoting under Our Work."
       ]
@@ -895,7 +1158,7 @@
     {
       "sourceKey": "/blog/how-advantage-drives-real-results-with-taxi-wrap-advertising-in-india",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -903,7 +1166,7 @@
     {
       "sourceKey": "/blog/how-advantage-strengthened-brand-identity-for-dr-mohans-diabetes-specialities-centre",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Dr. Mohan’s Diabetes Specialities Centre: confirm client approval before promoting under Our Work."
       ]
@@ -911,7 +1174,7 @@
     {
       "sourceKey": "/blog/how-retail-experience-design-agencies-use-psychology-to-drive-sales",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -919,7 +1182,7 @@
     {
       "sourceKey": "/blog/how-sustainable-retail-branding-attracts-and-retains-customers",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -927,7 +1190,7 @@
     {
       "sourceKey": "/blog/how-to-choose-the-right-retail-branding-agency-in-india-a-complete-guide",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -935,7 +1198,7 @@
     {
       "sourceKey": "/blog/karunya-university-strengthens-its-brand-footprint-in-coimbatore-with-advantage",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Karunya University: confirm client approval before promoting under Our Work."
       ]
@@ -943,7 +1206,7 @@
     {
       "sourceKey": "/blog/metro-branding-bengaluru",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -951,7 +1214,7 @@
     {
       "sourceKey": "/blog/mistakes-to-avoid-when-hiring-outdoor-advertising-companies",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -959,7 +1222,7 @@
     {
       "sourceKey": "/blog/retail-activation-engagement",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -967,7 +1230,7 @@
     {
       "sourceKey": "/blog/retail-branding-for-gen-z-what-modern-consumers-expect",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -975,7 +1238,7 @@
     {
       "sourceKey": "/blog/retail-branding-in-tier2n3indian-cities-common-mistakes-and-smarter-strategies",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -983,7 +1246,7 @@
     {
       "sourceKey": "/blog/retail-design-expense-or-investment-in-brand-growth",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review.",
         "Title spacing corrected (“ ?” → “?”)."
@@ -992,7 +1255,7 @@
     {
       "sourceKey": "/blog/strengthening-hero-motocorps-bond-with-mechanics-he-mechanic-pgm-meeting-campaign",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Campaign story for Hero MotoCorp: confirm client approval before promoting under Our Work."
       ]
@@ -1000,7 +1263,7 @@
     {
       "sourceKey": "/blog/top-fashion-retail-branding-secrets-every-store-should-know",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -1008,7 +1271,7 @@
     {
       "sourceKey": "/blog/turning-festive-season-into-footfall-season-how-smart-retail-branding-wins-big-in-india",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -1016,7 +1279,7 @@
     {
       "sourceKey": "/blog/two-brands-two-strategies-how-in-store-branding-can-make—or-break—your-retail-success",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -1024,7 +1287,7 @@
     {
       "sourceKey": "/blog/what-is-brand-activation-importance-benefits-growth",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -1032,7 +1295,7 @@
     {
       "sourceKey": "/blog/what-is-retail-branding-benefits-customer-engagement",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -1040,7 +1303,7 @@
     {
       "sourceKey": "/blog/when-beauty-meets-purpose-framing-a-retail-branding-strategy-that-works",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -1048,7 +1311,7 @@
     {
       "sourceKey": "/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends",
       "collection": "posts",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Related services assigned by keyword — review."
       ]
@@ -1056,7 +1319,7 @@
     {
       "sourceKey": "form:enquiry",
       "collection": "forms",
-      "outcome": "updated",
+      "outcome": "imported",
       "flags": [
         "Confirmation and consent wording are new interface copy — approve with privacy policy."
       ]
@@ -1064,7 +1327,7 @@
     {
       "sourceKey": "/",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "imported",
       "flags": [
         "Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval.",
         "Home composed from source sections; section headings/ordering need approval.",
@@ -1076,13 +1339,13 @@
     {
       "sourceKey": "/services",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": []
     },
     {
       "sourceKey": "/about",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "imported",
       "flags": [
         "Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval.",
         "Team section excluded (spare-parts biographies / external emails) pending client approval."
@@ -1091,7 +1354,7 @@
     {
       "sourceKey": "/our-work",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Portfolio photos are 400×284 thumbnails on the source; request high-resolution originals.",
@@ -1101,7 +1364,7 @@
     {
       "sourceKey": "/client",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."
@@ -1110,7 +1373,7 @@
     {
       "sourceKey": "/contact",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Business hours conflict on source (9–6 vs 10–6); contact-page hours used pending confirmation."
       ]
@@ -1118,13 +1381,13 @@
     {
       "sourceKey": "/blog",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": []
     },
     {
       "sourceKey": "/privacy-policy",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
       ]
@@ -1132,7 +1395,7 @@
     {
       "sourceKey": "/terms-conditions",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "imported",
       "flags": [
         "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
       ]
@@ -1140,7 +1403,7 @@
     {
       "sourceKey": "redirect:/index",
       "collection": "redirects",
-      "outcome": "updated",
+      "outcome": "imported",
       "flags": []
     }
   ]

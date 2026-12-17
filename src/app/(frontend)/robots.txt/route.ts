@@ -10,3 +10,6 @@ export async function GET() {
     : `# Non-production or indexing disabled in SEO settings\nUser-agent: *\nDisallow: /\n`
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600' } })
 }
+
+// Rendered per request from tagged, cached CMS data (always reflects the latest publish).
+export const dynamic = 'force-dynamic'

@@ -1,0 +1,44 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 67ms
+- Experiments (use with caution):
+  ⨯ turbopackServerFastRefresh
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 10.7s
+  Running TypeScript ...
+  Finished TypeScript in 5.2s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/96) ...
+  Generating static pages using 9 workers (24/96) 
+  Generating static pages using 9 workers (48/96) 
+  Generating static pages using 9 workers (72/96) 
+✓ Generating static pages using 9 workers (96/96) in 4.5s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├   /[[...segments]]
+│ ├ ● /
+│ ├ ● /3d-hoardings-advertising
+│ ├ ● /about
+│ └ ● [+86 more paths]
+├ ƒ /admin/[[...segments]]
+├ ƒ /api/[...slug]
+├ ƒ /api/graphql
+├ ƒ /api/graphql-playground
+├ ƒ /healthz
+├ ƒ /next/exit-preview
+├ ƒ /next/preview
+├ ƒ /next/revalidate
+├ ƒ /next/route-lookup
+├ ƒ /robots.txt
+└ ƒ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

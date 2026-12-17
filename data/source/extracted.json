@@ -1,5 +1,5 @@
 {
-  "extractedAt": "2026-12-17T05:36:01.646Z",
+  "extractedAt": "2026-12-17T06:25:23.293Z",
   "totals": {
     "pages": 89,
     "byType": {
@@ -47,6 +47,198 @@
       "requested": "/privacy-policy/",
       "canonical": "/privacy-policy",
       "via": "source 301 redirect"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Retail Branding",
+      "href": "/retail-branding-agency-in-india",
+      "label": "Retail Branding"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/feet-on-street-marketing-services",
+      "label": "Feet on Street Marketing"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/it-park-corporate-activations-bangalore",
+      "label": "Corporate Activation"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/society-activations-rwa-branding",
+      "label": "Society Activation"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/mall-activation-services",
+      "label": "Mall Activation"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/school-and-college-activations",
+      "label": "Campus Activation"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/banking-activation-services",
+      "label": "Banking Activation"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/experimental-marketing-agency-in-india",
+      "label": "Experimental Marketing"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/product-sampling-agency",
+      "label": "Product Sampling"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/dealer-activation-services",
+      "label": "Dealer Activation"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/app-marketing-agency-in-india",
+      "label": "App Launches"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/digital-brand-activation-services",
+      "label": "Digital Activation"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/shop-to-shop-activity-marketing",
+      "label": "Shop To Shop Activity"
+    },
+    {
+      "group": "Brand Activation",
+      "href": "/canopy-kiosk-activities-marketing",
+      "label": "Canopy / Kiosk Activity"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/roadshow-advertising-agency",
+      "label": "Roadshows"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/digital-signage-advertising",
+      "label": "Digital Signages"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/exhibition-venue-branding-services",
+      "label": "Exhibition Venue Branding"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/direct-mail-marketing-services",
+      "label": "Direct Mail"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/apartments-advertising-in-india",
+      "label": "Digital Display in Apartments"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/3d-hoardings-advertising",
+      "label": "3D OOH"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/auto-rickshaw-hood-advertising",
+      "label": "Autohood Advertising"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/no-parking-boards-advertising",
+      "label": "No Parking Boards"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/cab-advertising-services",
+      "label": "Cab Branding"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/newspaper-inserts-advertising",
+      "label": "Newspaper Inserts"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/hypermarket-advertising",
+      "label": "Hypermarket Branding"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/flyer-pamphlet-distribution-services",
+      "label": "Flyer Distribution"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/petrol-bunk-hoardings",
+      "label": "Petrol Bunk Hoarding"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/tricycle-advertising",
+      "label": "Tricycle Branding"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/guerilla-marketing-agency-india",
+      "label": "Guerilla Advertising"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/train-advertising-agency",
+      "label": "Train Advertising"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/inshop-branding-services",
+      "label": "Inshop Branding"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/outdoor-hoarding-advertising",
+      "label": "Outdoor Hoardings"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/bus-shelter-advertising",
+      "label": "Bus Shelter Advertising"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/skywalk-advertising-services",
+      "label": "Skywalks Advertising"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/digital-ooh-advertising-agency",
+      "label": "Digital OOH"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/airline-branding-airport-advertising",
+      "label": "Airport Advertising"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/metro-advertising",
+      "label": "Metro Branding"
+    },
+    {
+      "group": "Outdoor Ads",
+      "href": "/bus-advertising-agency",
+      "label": "Bus Advertisements"
     }
   ],
   "pages": [

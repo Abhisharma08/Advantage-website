@@ -465,12 +465,13 @@ async function main() {
       data: {
         name,
         logo: mediaId(logoEntry?.url) ?? undefined,
-        approvalStatus: 'pending',
+        // Logo display approved by the client on 2026-12-17.
+        approvalStatus: 'approved',
         featured: true,
         order: (order += 10),
-        usageNotes: 'Logo displayed on the previous website. Confirm permission to display and the correct client name.',
+        usageNotes: 'Logo displayed on the previous website. Display approved by AD Vantage on 2026-12-17.',
       },
-      flags: ['Client logo/name needs usage approval.', ...(logoEntry?.status === 'ok' ? [] : ['Logo file missing on source site.'])],
+      flags: logoEntry?.status === 'ok' ? [] : ['Logo file missing on source site.'],
       contentType: 'client',
     })
     if (id && id > 0) clientIds.set(name, id)

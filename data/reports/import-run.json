@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T13:54:30.684Z",
+  "generatedAt": "2026-12-17T14:02:50.834Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -12,14 +12,14 @@
       "updated": 3
     },
     "clients": {
-      "unchanged": 41
+      "updated": 25,
+      "unchanged": 16
     },
     "testimonials": {
       "unchanged": 3
     },
     "services": {
-      "unchanged": 37,
-      "updated": 3
+      "unchanged": 40
     },
     "posts": {
       "unchanged": 40
@@ -28,8 +28,7 @@
       "updated": 1
     },
     "pages": {
-      "unchanged": 6,
-      "updated": 3
+      "unchanged": 9
     },
     "redirects": {
       "updated": 1
@@ -63,202 +62,152 @@
     {
       "sourceKey": "client:vegacity",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:virgo_logo",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:agrimlogo",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:ariseNshine",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:continental",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:ei",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:hearzap",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:hewlet",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:hikoki",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:hul",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:jbl-logo",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:nbc",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:plumgood",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:raymond",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:revolt",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:taggd",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:timken",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:tvs",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:wildbean",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:wipro",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:woodzon",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:wowmomo",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:jbm",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:ss",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:examroom",
       "collection": "clients",
-      "outcome": "unchanged",
-      "flags": [
-        "Client logo/name needs usage approval."
-      ]
+      "outcome": "updated",
+      "flags": []
     },
     {
       "sourceKey": "client:story:Karunya University",
@@ -463,7 +412,7 @@
     {
       "sourceKey": "/brand-activation-services",
       "collection": "services",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Heading case normalised: “For impressions that are THE BEST” → sentence case.",
         "Heading case normalised: “OUR BRAND ACTIVATION STRATEGIES” → sentence case.",
@@ -640,7 +589,7 @@
     {
       "sourceKey": "/outdoor-advertising-agency-bangalore",
       "collection": "services",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -672,7 +621,7 @@
     {
       "sourceKey": "/retail-branding-agency-in-india",
       "collection": "services",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Contains marketing superlatives (best/top/leading) — approve or soften.",
@@ -1087,7 +1036,7 @@
     {
       "sourceKey": "/about",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval.",
         "Team section excluded pending client approval of names/photos."
@@ -1106,7 +1055,7 @@
     {
       "sourceKey": "/client",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."
@@ -1115,7 +1064,7 @@
     {
       "sourceKey": "/contact",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Business hours conflict on source (9–6 vs 10–6); contact-page hours used pending confirmation."
       ]

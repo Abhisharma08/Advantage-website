@@ -9,7 +9,12 @@ export type NavItem =
   | { kind: 'link'; label: string; href: string }
   | { kind: 'menu'; label: string; groups: Array<{ heading: string; href?: string | null; links: NavLink[] }> }
 
-function A({ link, className, onClick }: { link: NavLink; className?: string; onClick?: () => void }) {
+function isActive(pathname: string, href: string) {
+  if (href === '/') return pathname === '/'
+  return pathname.toLowerCase() === href.toLowerCase() || pathname.toLowerCase().startsWith(`${href.toLowerCase()}/`)
+}
+
+function A({ link, className, onClick, current }: { link: NavLink; className?: string; onClick?: () => void; current?: boolean }) {
   const external = /^https?:/.test(link.href)
   if (external) {
     return (
@@ -19,7 +24,7 @@ function A({ link, className, onClick }: { link: NavLink; className?: string; on
     )
   }
   return (
-    <Link href={link.href} className={className} onClick={onClick}>
+    <Link href={link.href} className={className} onClick={onClick} aria-current={current ? 'page' : undefined}>
       {link.label}
     </Link>
   )
@@ -55,7 +60,18 @@ function DesktopMenu({ item }: { item: Extract<NavItem, { kind: 'menu' }> }) {
   }, [open])
   return (
     <li ref={ref} className="relative">
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className="flex min-h-11 items-center gap-1.5 px-3 font-semibold hover:text-signal-dark">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={[
+          'relative flex min-h-11 items-center gap-1.5 px-3 font-semibold hover:text-signal-dark',
+          item.groups.some((g) => (g.href && isActive(pathname, g.href)) || g.links.some((l) => isActive(pathname, l.href)))
+            ? 'after:absolute after:inset-x-3 after:-bottom-[0.95rem] after:h-1 after:rounded-full after:bg-route'
+            : '',
+        ].join(' ')}
+      >
         {item.label}
         <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`}>
           <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -77,7 +93,7 @@ function DesktopMenu({ item }: { item: Extract<NavItem, { kind: 'menu' }> }) {
               <ul className={g.links.length > 12 ? 'columns-2 gap-6' : ''}>
                 {g.links.map((l) => (
                   <li key={l.href} className="break-inside-avoid">
-                    <A link={l} className="block py-1 text-step--1 hover:text-signal-dark hover:underline" />
+                    <A link={l} current={isActive(pathname, l.href)} className="block py-1 text-step--1 hover:text-signal-dark hover:underline aria-[current=page]:font-bold aria-[current=page]:text-signal-dark" />
                   </li>
                 ))}
               </ul>
@@ -90,6 +106,7 @@ function DesktopMenu({ item }: { item: Extract<NavItem, { kind: 'menu' }> }) {
 }
 
 export function DesktopNav({ items }: { items: NavItem[] }) {
+  const pathname = usePathname()
   return (
     <nav aria-label="Main" className="hidden lg:block">
       <ul className="flex items-center">
@@ -98,7 +115,11 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
             <DesktopMenu key={item.label} item={item} />
           ) : (
             <li key={item.label}>
-              <A link={item} className="flex min-h-11 items-center px-3 font-semibold hover:text-signal-dark" />
+              <A
+                link={item}
+                current={isActive(pathname, item.href)}
+                className="relative flex min-h-11 items-center px-3 font-semibold hover:text-signal-dark aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-[0.95rem] aria-[current=page]:after:h-1 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-route"
+              />
             </li>
           ),
         )}
@@ -160,7 +181,7 @@ export function MobileNav({ items, cta, phone }: { items: NavItem[]; cta?: NavLi
                 </li>
               ) : (
                 <li key={item.label}>
-                  <A link={item} className="flex min-h-12 items-center text-step-1 font-bold" />
+                  <A link={item} current={isActive(pathname, item.href)} className="flex min-h-12 items-center text-step-1 font-bold aria-[current=page]:text-signal-dark" />
                 </li>
               ),
             )}

@@ -38,3 +38,7 @@ Additional verification performed during development:
 - Lighthouse **SEO = 69** is caused only by the intentional `noindex` in non-production.
 - E2E runs against the local dev database with migrated content; editor workflow uses the authenticated REST API for content changes plus an admin-UI login/navigation check (Payload's own block editor UI is not scripted click-by-click).
 - Email/CRM delivery tested with injected adapters; no live sends (by design).
+
+## Visual design pass (2026-12-17)
+
+Audited every template at 1440 px and 390 px (`scripts/qa/visual-audit.ts`) and fixed: display/prose type hierarchy, route-map balance (line rows + multi-column stations), invisible white feature icons (dark tiles), orphan and ALL-CAPS source headings, 16:9 cards, footer grid, active navigation state, stacked mobile hero, and one AA contrast failure found by axe (hero intro on brand green, 4.35:1 → white). Re-verified on a clean production build: lint/types clean, 39/39 integration, 30/30 e2e (axe 0 serious/critical), migration validation PASS, Lighthouse perf 98–100 / a11y 100 / best practices 100 / CLS 0.

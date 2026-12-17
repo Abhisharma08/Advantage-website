@@ -248,7 +248,7 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
       return [
         {
           blockType: 'textImage',
-          heading: s.heading,
+          heading: deShout(s.heading, flags),
           body: lex(s.body.map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)), false),
           media,
           imagePosition: s.imagePosition,
@@ -258,15 +258,17 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
       ]
     }
     case 'richText':
-      return blockText(s.body).trim() ? [{ blockType: 'richText', content: lex(s.body), width: 'prose', settings: settings(bg) }] : []
+      return blockText(s.body).trim()
+        ? [{ blockType: 'richText', content: lex(s.body.map((b) => (b.type === 'heading' ? { ...b, children: b.children.map((c) => (c.type === 'text' ? { ...c, text: deShout(c.text, flags) ?? c.text } : c)) } : b))), width: 'prose', settings: settings(bg) }]
+        : []
     case 'features':
       return [
         {
           blockType: 'featureList',
-          heading: s.heading,
+          heading: deShout(s.heading, flags),
           intro: s.intro.length ? lex(s.intro, false) : undefined,
           columns: s.items.length % 4 === 0 ? '4' : '3',
-          items: s.items.map((it) => ({ title: it.title, text: it.text, image: mediaId(it.icon?.src) ?? undefined })),
+          items: s.items.map((it) => ({ title: deShout(it.title) ?? it.title, text: it.text, image: mediaId(it.icon?.src) ?? undefined })),
           sideImage: mediaId(s.image?.src) ?? undefined,
           settings: settings(bg),
         },
@@ -288,6 +290,42 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
     case 'video':
       return []
   }
+}
+
+const ACRONYMS = new Set(['OOH', 'DOOH', 'FOS', 'RWA', 'BTL', 'ATL', 'TVS', 'JBL', 'HUL', 'IT', '3D', 'AD', 'MICE', 'NGO', 'UTM', 'PGM', 'SIP', 'TOTO', 'IDFC', 'HP'])
+
+/** Source headings in shouting caps ("OUR BRAND ACTIVATION STRATEGIES", "…THE BEST") → sentence case. */
+export function deShout(text: string | null | undefined, flags?: string[]): string | null {
+  if (!text) return text ?? null
+  let changed = false
+  const words = text.split(/(\s+)/).map((w) => {
+    const letters = w.replace(/[^A-Za-z]/g, '')
+    if (letters.length >= 3 && letters === letters.toUpperCase() && !ACRONYMS.has(letters)) {
+      changed = true
+      return w.toLowerCase()
+    }
+    return w
+  })
+  if (!changed) return text
+  const out = words.join('')
+  flags?.push(`Heading case normalised: “${text}” → sentence case.`)
+  return out.charAt(0).toUpperCase() + out.slice(1)
+}
+
+/** Attaches a section that is only a heading to the next heading-less section (layout clean-up). */
+function attachOrphanHeadings(layout: Array<Record<string, unknown>>): Array<Record<string, unknown>> {
+  const out: Array<Record<string, unknown>> = []
+  for (let i = 0; i < layout.length; i++) {
+    const b = layout[i]!
+    const next = layout[i + 1]
+    const children = (b.content as { root?: { children?: Array<{ type: string; children?: Array<{ text?: string }> }> } } | undefined)?.root?.children
+    if (b.blockType === 'richText' && children?.length === 1 && children[0]!.type === 'heading' && next && !next.heading && ['featureList', 'gallery', 'portfolioGrid'].includes(String(next.blockType))) {
+      next.heading = (children[0]!.children ?? []).map((c) => c.text ?? '').join('')
+      continue
+    }
+    out.push(b)
+  }
+  return out
 }
 
 function summaryFrom(page: ExtractedPage, flags: string[]): string {
@@ -409,7 +447,8 @@ async function main() {
     const groupKey = navGroup.get(page.path)
     if (!groupKey) flags.push('Service not in the source navigation; group not assigned.')
     const override = TITLE_OVERRIDES[page.path] ?? {}
-    const layout = page.sections.flatMap((s, j) => sectionToBlocks(s, flags, j))
+    const layout = attachOrphanHeadings(page.sections.flatMap((s, j) => sectionToBlocks(s, flags, j)))
+    const hubGroup = SERVICE_GROUPS.find((g) => g.hubPath === page.path)
     const firstImage = page.sections.find((s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage')?.image
     if (/best|top|leading|no\.?\s?1|#1|unbeatable/i.test(JSON.stringify(page.sections))) flags.push('Contains marketing superlatives (best/top/leading) — approve or soften.')
     const id = await upsert({
@@ -422,7 +461,7 @@ async function main() {
       flags,
       data: {
         title: override.title ?? page.hero.heading ?? page.meta.title ?? page.path,
-        navigationLabel: override.navigationLabel ?? navLabel.get(page.path) ?? undefined,
+        navigationLabel: override.navigationLabel ?? navLabel.get(page.path) ?? hubGroup?.name ?? undefined,
         summary: summaryFrom(page, flags),
         coverImage: mediaId(firstImage?.src) ?? undefined,
         layout,
@@ -550,7 +589,20 @@ async function main() {
       },
     ]
     if (projects) layout.push({ blockType: 'portfolioGrid', heading: 'Our work', intro: blockText(richs.find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) || undefined, mode: 'recent', limit: 6, viewAllLabel: 'Explore all work', settings: settings('muted') })
-    if (aboutIntro) layout.push({ blockType: 'richText', content: lex(aboutIntro.body), width: 'prose', settings: settings() })
+    const storyImage = mediaId('https://advanintegrated.in/images/about/our-story.webp')
+    if (aboutIntro && storyImage) {
+      const aboutHeading = aboutIntro.body.find((b) => b.type === 'heading')
+      layout.push({
+        blockType: 'textImage',
+        heading: aboutHeading ? blockText([aboutHeading]) : 'About us',
+        body: lex(aboutIntro.body.filter((b) => b !== aboutHeading).map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)), false),
+        media: storyImage,
+        imagePosition: 'left',
+        cta: internalLink('/about', 'More about AD Vantage'),
+        settings: settings(),
+      })
+      flags.push('Home “About Us” now pairs the source copy with the About page “Our story” photo; CTA label “More about AD Vantage” is new.')
+    } else if (aboutIntro) layout.push({ blockType: 'richText', content: lex(aboutIntro.body), width: 'prose', settings: settings() })
     if (testimonialsSection && testimonialIds.length) layout.push({ blockType: 'testimonials', heading: testimonialsSection.heading, testimonials: testimonialIds, variant: 'grid', settings: settings('brand') })
     if (logos) layout.push({ blockType: 'logoCloud', heading: logos.heading, mode: 'featured', limit: 30, settings: settings() })
     layout.push({ blockType: 'articleFeed', heading: 'From the blog', mode: 'recent', displayType: 'insight', limit: 3, settings: settings('muted') })
@@ -568,7 +620,7 @@ async function main() {
       slug: 'services',
       pageType: 'hub',
       flags,
-      layout: [minimalHero(p.hero.heading ?? 'Services', p.hero.subheading), { blockType: 'serviceCards', mode: 'groups', settings: settings('muted') }, ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j + 1))],
+      layout: [minimalHero(p.hero.heading ?? 'Services', p.hero.subheading), { blockType: 'serviceCards', mode: 'groups', settings: settings('default') }, ...attachOrphanHeadings(p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j + 1)))],
     })
   }
   // About

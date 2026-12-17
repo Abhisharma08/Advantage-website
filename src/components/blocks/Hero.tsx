@@ -40,7 +40,8 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
 
   return (
     <header id={block.settings?.anchorId || undefined} className="relative isolate overflow-hidden bg-ink">
-      <div className="absolute inset-0 -z-10">
+      {/* Small screens: photo stacked above the placard so the campaign image stays visible. */}
+      <div className="relative aspect-[4/3] w-full sm:absolute sm:inset-0 sm:-z-10 sm:aspect-auto">
         {video ? (
           <video
             className="h-full w-full object-cover motion-reduce:hidden"
@@ -58,14 +59,14 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
         {hasImage ? (
           <Media media={block.media} fill priority={ctx.isFirst} sizes="100vw" size="hero" className={['h-full w-full', video ? 'hidden motion-reduce:block' : ''].join(' ')} />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent" />
+        <div className="absolute inset-0 hidden bg-gradient-to-t from-ink/70 via-ink/20 to-transparent sm:block" />
       </div>
-      <div className="container-site flex min-h-[min(78vh,46rem)] items-end pt-36 pb-10 md:pb-16">
-        <div className="max-w-2xl bg-signal p-7 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.08)] md:p-10">
+      <div className="flex w-full items-end sm:mx-auto sm:max-w-[82rem] sm:px-[clamp(1.25rem,4vw,3rem)] sm:min-h-[min(78vh,46rem)] sm:pt-36 sm:pb-12 md:pb-16">
+        <div className="w-full bg-signal px-5 pt-7 pb-8 text-white sm:max-w-2xl sm:p-10">
           <span aria-hidden="true" className="mb-6 block h-1.5 w-16 bg-route" />
           {block.eyebrow ? <p className="mb-3 font-semibold text-white/85">{block.eyebrow}</p> : null}
           <Heading className="text-white">{block.heading}</Heading>
-          {block.intro ? <p className="mt-5 text-step-1 text-white/90">{block.intro}</p> : null}
+          {block.intro ? <p className="mt-5 text-step-1 text-white">{block.intro}</p> : null}
           <div className="[&_.btn-secondary]:text-white">{ctas}</div>
         </div>
       </div>

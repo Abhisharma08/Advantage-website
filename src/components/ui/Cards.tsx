@@ -15,7 +15,9 @@ export function PostCard({ post, headingLevel = 3 }: { post: Pick<Post, 'title' 
   const cats = (post.categories ?? []).filter((c): c is Category => typeof c === 'object')
   return (
     <article className="group relative flex flex-col">
-      <Media media={post.coverImage} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full rounded-[var(--radius-sm)] object-cover" />
+      <div className="overflow-hidden rounded-[var(--radius-md)] bg-rule">
+        <Media media={post.coverImage} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+      </div>
       <div className="mt-4 flex flex-wrap gap-x-3 text-step--1 text-stone">
         {post.publishedAt ? <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time> : null}
         {post.displayType === 'campaign' ? <span className="font-semibold text-signal-dark">Campaign story</span> : cats[0] ? <span>{cats[0].title}</span> : null}
@@ -87,7 +89,9 @@ export function WorkCard({ item, headingLevel = 3 }: { item: WorkItem; headingLe
   const H = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <article className="group relative">
-      <Media media={item.cover as never} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-[4/3] h-auto w-full rounded-[var(--radius-sm)] object-cover" />
+      <div className="overflow-hidden rounded-[var(--radius-md)] bg-rule">
+        <Media media={item.cover as never} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+      </div>
       {item.clientName ? <p className="mt-4 text-step--1 font-semibold text-signal-dark">{item.clientName}</p> : null}
       <H className="mt-1 text-step-1">
         <Link href={encodePathForUrl(item.path)} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4" data-track="view_case_study">

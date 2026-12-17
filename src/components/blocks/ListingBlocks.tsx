@@ -30,7 +30,8 @@ function hubPath(group: ServiceGroup): string | null {
 
 /**
  * Service route map — the services index drawn as transit lines. Each service group is a
- * line; each service is a stop. It is also the site's service finder.
+ * line (colour band + identity on the left), each service a station (right). It doubles as
+ * the site's service finder.
  */
 async function RouteMap({ heading, intro, settings }: { heading?: string | null; intro?: string | null; settings: BlockProps<'serviceCards'>['block']['settings'] }) {
   const [groups, services] = await Promise.all([listServiceGroups(), listServices({ limit: 200 })])
@@ -42,25 +43,26 @@ async function RouteMap({ heading, intro, settings }: { heading?: string | null;
   }
   const lines = groups.filter((g) => byGroup.get(g.id)?.length)
   const id = heading ? `h-${slugify(heading).slice(0, 40)}` : undefined
+  const LineHeading = heading ? 'h3' : 'h2'
   return (
     <Section settings={settings} labelledBy={id}>
       <div className="container-site">
         <SectionHeading id={id} heading={heading} intro={intro} />
-        <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">
+        <div className="border-t border-rule">
           {lines.map((group, gi) => {
             const hub = hubPath(group)
             const groupServices = byGroup.get(group.id) ?? []
-            // The hub is the first stop (terminus) on its line, followed by the other services.
             const hubService = groupServices.find((s) => s.path === hub)
-            const stops = [...(hubService ? [hubService] : []), ...groupServices.filter((s) => s.path !== hub)]
+            const others = groupServices.filter((s) => s.path !== hub)
+            const stations = others.length ? others : hubService ? [hubService] : []
             const line = LINE_COLOURS[gi % LINE_COLOURS.length]
             const ring = STOP_RING[gi % STOP_RING.length]
-            const LineHeading = heading ? 'h3' : 'h2'
+            const columns = stations.length > 14 ? 'grid-cols-2 xl:grid-cols-3' : stations.length > 5 ? 'grid-cols-2' : ''
             return (
-              <nav key={group.id} aria-label={`${group.name} services`}>
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className={`h-4 w-10 rounded-full ${line}`} />
-                  <LineHeading className="text-step-2">
+              <nav key={group.id} aria-label={`${group.name} services`} className="grid gap-8 border-b border-rule py-10 lg:grid-cols-12 lg:gap-12 lg:py-12">
+                <div className="relative pl-6 lg:col-span-4">
+                  <span aria-hidden="true" className={`absolute top-1 bottom-1 left-0 w-1.5 rounded-full ${line}`} />
+                  <LineHeading className="text-step-2 [font-variation-settings:'wdth'_110]">
                     {hub ? (
                       <Link href={encodePathForUrl(hub)} className="underline-offset-4 hover:underline">
                         {group.name}
@@ -69,24 +71,25 @@ async function RouteMap({ heading, intro, settings }: { heading?: string | null;
                       group.name
                     )}
                   </LineHeading>
+                  <p className="mt-2 text-step--1 font-semibold text-stone">
+                    {groupServices.length} {groupServices.length === 1 ? 'service' : 'services'}
+                  </p>
+                  {hubService?.summary ? <p className="mt-4 text-stone">{hubService.summary}</p> : null}
+                  {hub ? (
+                    <Link href={encodePathForUrl(hub)} className="link-text mt-5 inline-block">
+                      Explore {group.name.toLowerCase()}
+                    </Link>
+                  ) : null}
                 </div>
-                {group.description ? <p className="mt-3 text-stone">{group.description}</p> : null}
-                <ol className="relative mt-6 ml-[0.55rem] border-l-0">
-                  <span aria-hidden="true" className={`absolute top-2 bottom-2 left-0 w-1.5 -translate-x-1/2 rounded-full ${line}`} />
-                  {stops.map((s) => (
-                    <li key={s.id} className="relative pl-7">
-                      <span
-                        aria-hidden="true"
-                        className={[
-                          'absolute left-0 -translate-x-1/2 rounded-full border-[3px] bg-white',
-                          s === hubService ? `top-[0.55rem] h-5 w-5 border-ink` : `top-[0.8rem] h-3.5 w-3.5 ${ring}`,
-                        ].join(' ')}
-                      />
+                <ol className={['grid gap-x-4 sm:gap-x-8 lg:col-span-8', columns].join(' ')}>
+                  {stations.map((s) => (
+                    <li key={s.id} className="relative border-b border-rule/70">
                       <Link
                         href={encodePathForUrl(s.path ?? '/')}
-                        className={['block py-1.5 underline-offset-4 hover:text-signal-dark hover:underline', s === hubService ? 'font-extrabold' : 'font-semibold'].join(' ')}
+                        className="group flex min-h-12 items-center gap-2.5 py-2 text-step--1 font-semibold underline-offset-4 hover:text-signal-dark sm:gap-3 sm:text-step-0"
                       >
-                        {s === hubService ? `All ${group.name.toLowerCase()} services` : s.navigationLabel || s.title}
+                        <span aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 rounded-full border-[3px] bg-white transition-colors group-hover:bg-current ${ring}`} />
+                        <span className="group-hover:underline">{s.navigationLabel || s.title}</span>
                       </Link>
                     </li>
                   ))}
@@ -185,10 +188,10 @@ export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGr
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading id={id} heading={block.heading} intro={block.intro} className="mb-10" />
+        <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
+          <SectionHeading id={id} heading={block.heading} intro={block.intro} className="mb-0 md:mb-0" />
           {block.viewAllLabel ? (
-            <Link href="/our-work" className="link-text mb-10">
+            <Link href="/our-work" className="link-text shrink-0">
               {block.viewAllLabel}
             </Link>
           ) : null}

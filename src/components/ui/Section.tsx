@@ -39,9 +39,14 @@ export function Section({
 export function SectionHeading({ id, heading, intro, className }: { id?: string; heading?: string | null; intro?: string | null; className?: string }) {
   if (!heading && !intro) return null
   return (
-    <div className={['measure mb-10', className].filter(Boolean).join(' ')}>
-      {heading ? <h2 id={id}>{heading}</h2> : null}
-      {intro ? <p className="mt-4 text-step-1 text-stone [.on-dark_&]:text-white/80">{intro}</p> : null}
+    <div className={['mb-10 max-w-3xl md:mb-12', className].filter(Boolean).join(' ')}>
+      {heading ? (
+        <>
+          <span aria-hidden="true" className="route-rule" />
+          <h2 id={id}>{heading}</h2>
+        </>
+      ) : null}
+      {intro ? <p className="section-intro measure">{intro}</p> : null}
     </div>
   )
 }

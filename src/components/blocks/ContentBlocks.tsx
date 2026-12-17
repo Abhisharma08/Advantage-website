@@ -27,17 +27,17 @@ export function TextImageBlock({ block }: BlockProps<'textImage'>) {
         <div className={['md:col-span-6', imageLeft ? 'md:order-2' : ''].join(' ')}>
           {block.eyebrow ? <p className="mb-3 font-semibold text-signal-dark">{block.eyebrow}</p> : null}
           {block.heading ? (
-            <h2 id={id} className="text-step-3">
+            <h2 id={id} className="text-step-3 [font-variation-settings:'wdth'_108]">
               {block.heading}
             </h2>
           ) : null}
-          <RichText data={block.body} className="mt-5 measure text-ink/90 [.on-dark_&]:text-white/90" />
+          <RichText data={block.body} className="mt-5 measure [.on-dark_&]:text-white/90" />
           <div className="mt-6">
             <CMSLink link={block.cta} appearance="text" data-cta-location="text-image" />
           </div>
         </div>
         <div className={['md:col-span-6', imageLeft ? 'md:order-1' : ''].join(' ')}>
-          <Media media={block.media} sizes="(min-width: 768px) 50vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-sm)]" />
+          <Media media={block.media} sizes="(min-width: 768px) 50vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
           {isMediaDoc(block.media) && block.media.caption ? <p className="mt-2 text-step--1 text-stone">{block.media.caption}</p> : null}
         </div>
       </div>
@@ -54,19 +54,20 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className={['container-site', hasSide ? 'grid gap-12 lg:grid-cols-12' : ''].join(' ')}>
         <div className={hasSide ? 'lg:col-span-7' : ''}>
-          {block.heading ? (
-            <h2 id={id} className="measure text-step-3">
-              {block.heading}
-            </h2>
-          ) : null}
+          <SectionHeading id={id} heading={block.heading} className="mb-0 md:mb-0" />
           <RichText data={block.intro} className="mt-4 measure text-stone" />
-          <ul className={['mt-10 grid gap-x-10 gap-y-9', hasSide ? 'md:grid-cols-2' : (COLS[block.columns ?? '3'] ?? COLS['3'])].join(' ')}>
+          <ul className={['mt-10 grid gap-x-10 gap-y-10', hasSide ? 'md:grid-cols-2' : (COLS[block.columns ?? '3'] ?? COLS['3'])].join(' ')}>
             {(block.items ?? []).map((item, i) => (
-              <li key={item.id ?? i} className="border-t-2 border-ink/80 pt-5 [.on-dark_&]:border-white/70">
-                {isMediaDoc(item.image) ? (
-                  <Media media={item.image} sizes="96px" size="thumbnail" imgClassName="mb-4 h-12 w-12 object-contain" alt="" />
+              <li key={item.id ?? i} className="border-t border-rule pt-6 [.on-dark_&]:border-white/25">
+                {isMediaDoc(item.image) && (item.image.width ?? 999) <= 256 ? (
+                  // Small icon artwork (often white-on-transparent): shown on a dark tile so it is always visible.
+                  <span className="mb-5 grid h-14 w-14 place-items-center rounded-[var(--radius-md)] bg-ink">
+                    <Media media={item.image} sizes="40px" imgClassName="h-8 w-8 object-contain" alt="" />
+                  </span>
+                ) : isMediaDoc(item.image) ? (
+                  <Media media={item.image} sizes="(min-width: 1024px) 30vw, 100vw" size="card" imgClassName="mb-5 aspect-[4/3] h-auto w-full rounded-[var(--radius-sm)] object-cover" alt="" />
                 ) : item.icon ? (
-                  <span className="mb-4 inline-flex text-signal [.on-dark_&]:text-route">
+                  <span className="mb-5 grid h-14 w-14 place-items-center rounded-[var(--radius-md)] bg-signal-tint text-signal-dark [.on-dark_&]:bg-white/10 [.on-dark_&]:text-route">
                     <Icon name={item.icon} className="h-7 w-7" />
                   </span>
                 ) : null}
@@ -81,7 +82,9 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
         </div>
         {hasSide ? (
           <div className="lg:col-span-5">
-            <Media media={block.sideImage} sizes="(min-width: 1024px) 40vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-sm)]" />
+            <div className="lg:sticky lg:top-28">
+              <Media media={block.sideImage} sizes="(min-width: 1024px) 40vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
+            </div>
           </div>
         ) : null}
       </div>
@@ -117,7 +120,7 @@ export function FaqBlock({ block }: BlockProps<'faq'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
         <div className="measure">
-          {block.heading ? <h2 id={id} className="mb-8 text-step-3">{block.heading}</h2> : null}
+          <SectionHeading id={id} heading={block.heading} className="mb-8 md:mb-8" />
           <div className="divide-y divide-rule border-y border-rule">
             {(block.items ?? []).map((item, i) => (
               <details key={item.id ?? i} className="group py-5">
@@ -144,7 +147,7 @@ export function StatsBlock({ block }: BlockProps<'stats'>) {
   return (
     <Section settings={block.settings}>
       <div className="container-site">
-        {block.heading ? <h2 className="mb-10 text-step-3">{block.heading}</h2> : null}
+        <SectionHeading heading={block.heading} />
         <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((s, i) => (
             <div key={s.id ?? i}>
@@ -167,7 +170,7 @@ export function ComparisonTableBlock({ block }: BlockProps<'comparisonTable'>) {
   return (
     <Section settings={block.settings}>
       <div className="container-site">
-        {block.heading ? <h2 className="mb-8 text-step-3">{block.heading}</h2> : null}
+        <SectionHeading heading={block.heading} className="mb-8 md:mb-8" />
         <div className="overflow-x-auto" role="region" aria-label={block.caption} tabIndex={0}>
           <table className="w-full min-w-[36rem] border-collapse text-left">
             <caption className="sr-only">{block.caption}</caption>

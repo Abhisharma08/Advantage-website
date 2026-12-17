@@ -1,0 +1,351 @@
+import Link from 'next/link'
+import React from 'react'
+
+import { PostCard, ServiceRow, WorkCard, workFromCase, workFromPost, type WorkItem } from '@/components/ui/Cards'
+import { isMediaDoc, Media } from '@/components/ui/Media'
+import { RichText } from '@/components/ui/RichText'
+import { Section, SectionHeading } from '@/components/ui/Section'
+import {
+  listCaseStudies,
+  listPosts,
+  listServiceGroups,
+  listServices,
+  listTeam,
+  listTestimonials,
+  relationId,
+} from '@/lib/cms/queries'
+import { encodePathForUrl, slugify } from '@/lib/routing/normalize'
+import type { CaseStudy, Post, Service, ServiceGroup } from '@/payload-types'
+import type { BlockProps } from './types'
+import { WorkFilterClient } from './WorkFilterClient'
+
+const LINE_COLOURS = ['bg-signal', 'bg-route', 'bg-stone'] as const
+const STOP_RING = ['border-signal', 'border-route', 'border-stone'] as const
+
+function hubPath(group: ServiceGroup): string | null {
+  const hub = group.hub
+  if (!hub || typeof hub.value !== 'object' || !hub.value) return null
+  return (hub.value as { path?: string | null }).path ?? null
+}
+
+/**
+ * Service route map — the services index drawn as transit lines. Each service group is a
+ * line; each service is a stop. It is also the site's service finder.
+ */
+async function RouteMap({ heading, intro, settings }: { heading?: string | null; intro?: string | null; settings: BlockProps<'serviceCards'>['block']['settings'] }) {
+  const [groups, services] = await Promise.all([listServiceGroups(), listServices({ limit: 200 })])
+  const byGroup = new Map<number, Service[]>()
+  for (const s of services) {
+    const gid = relationId(s.group)
+    if (!gid) continue
+    byGroup.set(gid, [...(byGroup.get(gid) ?? []), s])
+  }
+  const lines = groups.filter((g) => byGroup.get(g.id)?.length)
+  const id = heading ? `h-${slugify(heading).slice(0, 40)}` : undefined
+  return (
+    <Section settings={settings} labelledBy={id}>
+      <div className="container-site">
+        <SectionHeading id={id} heading={heading} intro={intro} />
+        <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">
+          {lines.map((group, gi) => {
+            const hub = hubPath(group)
+            const groupServices = byGroup.get(group.id) ?? []
+            // The hub is the first stop (terminus) on its line, followed by the other services.
+            const hubService = groupServices.find((s) => s.path === hub)
+            const stops = [...(hubService ? [hubService] : []), ...groupServices.filter((s) => s.path !== hub)]
+            const line = LINE_COLOURS[gi % LINE_COLOURS.length]
+            const ring = STOP_RING[gi % STOP_RING.length]
+            return (
+              <nav key={group.id} aria-label={`${group.name} services`}>
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className={`h-4 w-10 rounded-full ${line}`} />
+                  <h3 className="text-step-2">
+                    {hub ? (
+                      <Link href={encodePathForUrl(hub)} className="underline-offset-4 hover:underline">
+                        {group.name}
+                      </Link>
+                    ) : (
+                      group.name
+                    )}
+                  </h3>
+                </div>
+                {group.description ? <p className="mt-3 text-stone">{group.description}</p> : null}
+                <ol className="relative mt-6 ml-[0.55rem] border-l-0">
+                  <span aria-hidden="true" className={`absolute top-2 bottom-2 left-0 w-1.5 -translate-x-1/2 rounded-full ${line}`} />
+                  {stops.map((s) => (
+                    <li key={s.id} className="relative pl-7">
+                      <span
+                        aria-hidden="true"
+                        className={[
+                          'absolute left-0 -translate-x-1/2 rounded-full border-[3px] bg-white',
+                          s === hubService ? `top-[0.55rem] h-5 w-5 border-ink` : `top-[0.8rem] h-3.5 w-3.5 ${ring}`,
+                        ].join(' ')}
+                      />
+                      <Link
+                        href={encodePathForUrl(s.path ?? '/')}
+                        className={['block py-1.5 underline-offset-4 hover:text-signal-dark hover:underline', s === hubService ? 'font-extrabold' : 'font-semibold'].join(' ')}
+                      >
+                        {s === hubService ? `All ${group.name.toLowerCase()} services` : s.navigationLabel || s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )
+          })}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+export async function ServiceCardsBlock({ block }: BlockProps<'serviceCards'>) {
+  if (block.mode === 'groups') return <RouteMap heading={block.heading} intro={block.intro} settings={block.settings} />
+  const ids = block.mode === 'manual' ? (block.services ?? []).map(relationId).filter((x): x is number => x !== null) : undefined
+  const groupId = block.mode === 'group' ? relationId(block.group) : null
+  if (block.mode === 'manual' && !ids?.length) return null
+  const services = await listServices({ ids, groupId, limit: block.limit ?? 24 })
+  if (!services.length) return null
+  const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
+  return (
+    <Section settings={block.settings} labelledBy={id}>
+      <div className="container-site">
+        <SectionHeading id={id} heading={block.heading} intro={block.intro} />
+        {block.variant === 'list' ? (
+          <ul className="columns-1 gap-10 sm:columns-2 lg:columns-3">
+            {services.map((s) => (
+              <li key={s.id} className="break-inside-avoid border-t border-rule py-3">
+                <Link href={encodePathForUrl(s.path ?? '/')} className="font-semibold underline-offset-4 hover:underline">
+                  {s.navigationLabel || s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="grid gap-x-10 md:grid-cols-2">
+            {services.map((s) => (
+              <li key={s.id}>
+                <ServiceRow service={s} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Section>
+  )
+}
+
+async function collectWork(block: BlockProps<'portfolioGrid'>['block'], ctx: BlockProps<'portfolioGrid'>['ctx']): Promise<WorkItem[]> {
+  const limit = block.limit ?? 6
+  if (block.mode === 'manual') {
+    const postIds: number[] = []
+    const caseIds: number[] = []
+    for (const it of block.items ?? []) {
+      const id = relationId(it.value)
+      if (!id) continue
+      ;(it.relationTo === 'posts' ? postIds : caseIds).push(id)
+    }
+    const [posts, cases] = await Promise.all([
+      postIds.length ? listPosts({ ids: postIds, limit: postIds.length }) : null,
+      caseIds.length ? listCaseStudies({ ids: caseIds, limit: caseIds.length }) : null,
+    ])
+    const map = new Map<string, WorkItem>()
+    for (const p of posts?.docs ?? []) map.set(`posts:${p.id}`, workFromPost(p as Post))
+    for (const c of cases?.docs ?? []) map.set(`case-studies:${c.id}`, workFromCase(c as CaseStudy))
+    return (block.items ?? []).map((it) => map.get(`${it.relationTo}:${relationId(it.value)}`)).filter((x): x is WorkItem => !!x)
+  }
+  if (block.mode === 'related' && ctx.collection === 'services') {
+    const related = ((ctx.doc as Service).relatedWork ?? []).map((r) => ({ relationTo: r.relationTo, value: r.value }))
+    const fromService = await listPosts({ serviceId: ctx.doc.id, displayType: 'campaign', limit })
+    const items: WorkItem[] = []
+    for (const r of related) {
+      if (typeof r.value !== 'object') continue
+      items.push(r.relationTo === 'posts' ? workFromPost(r.value as Post) : workFromCase(r.value as CaseStudy))
+    }
+    for (const p of fromService.docs) if (!items.some((i) => i.key === `posts:${p.id}`)) items.push(workFromPost(p as Post))
+    return items.slice(0, limit)
+  }
+  const [cases, posts] = await Promise.all([listCaseStudies({ limit }), listPosts({ displayType: 'campaign', limit })])
+  return [...cases.docs.map((c) => workFromCase(c as CaseStudy)), ...posts.docs.map((p) => workFromPost(p as Post))]
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+    .slice(0, limit)
+}
+
+export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGrid'>) {
+  const items = await collectWork(block, ctx)
+  if (!items.length) return null
+  const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
+  let filters: Array<{ id: number; label: string }> = []
+  if (block.showFilters) {
+    const serviceIds = [...new Set(items.flatMap((i) => i.serviceIds))]
+    const services = serviceIds.length ? await listServices({ ids: serviceIds, limit: serviceIds.length }) : []
+    filters = services.map((s) => ({ id: s.id, label: s.navigationLabel || s.title }))
+  }
+  return (
+    <Section settings={block.settings} labelledBy={id}>
+      <div className="container-site">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading id={id} heading={block.heading} intro={block.intro} className="mb-10" />
+          {block.viewAllLabel ? (
+            <Link href="/our-work" className="link-text mb-10">
+              {block.viewAllLabel}
+            </Link>
+          ) : null}
+        </div>
+        <WorkFilterClient filters={filters} items={items.map((i) => ({ key: i.key, serviceIds: i.serviceIds, node: <WorkCard item={i} /> }))} />
+      </div>
+    </Section>
+  )
+}
+
+export async function ArticleFeedBlock({ block, ctx }: BlockProps<'articleFeed'>) {
+  const limit = block.limit ?? 3
+  const page = block.paginate ? ctx.pageNumber : 1
+  const result = await listPosts({
+    page,
+    limit,
+    displayType: block.displayType ?? 'all',
+    categoryId: block.mode === 'category' ? relationId(block.category) : null,
+    serviceId: block.mode === 'service' ? relationId(block.service) : null,
+    ids: block.mode === 'manual' ? (block.posts ?? []).map(relationId).filter((x): x is number => x !== null) : undefined,
+  })
+  if (!result.docs.length) return null
+  const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
+  const base = ctx.path === '/' ? '' : ctx.path
+  const pageHref = (n: number) => encodePathForUrl(n === 1 ? ctx.path : `${base}/page/${n}`)
+  return (
+    <Section settings={block.settings} labelledBy={id}>
+      <div className="container-site">
+        <SectionHeading id={id} heading={block.heading} intro={block.intro} />
+        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {result.docs.map((p) => (
+            <li key={p.id}>
+              <PostCard post={p as Post} />
+            </li>
+          ))}
+        </ul>
+        {block.paginate && result.totalPages > 1 ? (
+          <nav aria-label="Article pages" className="mt-14 flex flex-wrap items-center gap-2">
+            {result.hasPrevPage && result.prevPage ? (
+              <Link className="btn btn-secondary" href={pageHref(result.prevPage)} rel="prev">
+                Newer articles
+              </Link>
+            ) : null}
+            <ol className="flex flex-wrap gap-1">
+              {Array.from({ length: result.totalPages }, (_, i) => i + 1).map((n) => (
+                <li key={n}>
+                  <Link
+                    href={pageHref(n)}
+                    aria-current={n === page ? 'page' : undefined}
+                    className={['grid h-11 min-w-11 place-items-center rounded-[var(--radius-sm)] px-3 font-semibold', n === page ? 'bg-ink text-white' : 'hover:bg-rule'].join(' ')}
+                  >
+                    <span className="sr-only">Page </span>
+                    {n}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            {result.hasNextPage && result.nextPage ? (
+              <Link className="btn btn-secondary" href={pageHref(result.nextPage)} rel="next">
+                Older articles
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
+      </div>
+    </Section>
+  )
+}
+
+export async function TestimonialsBlock({ block }: BlockProps<'testimonials'>) {
+  const ids = (block.testimonials ?? []).map(relationId).filter((x): x is number => x !== null)
+  if (!ids.length) return null
+  const items = await listTestimonials(ids) // approved only (access control)
+  if (!items.length) return null
+  const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
+  return (
+    <Section settings={block.settings} labelledBy={id}>
+      <div className="container-site">
+        <SectionHeading id={id} heading={block.heading} />
+        <ul className={block.variant === 'list' ? 'space-y-10' : 'grid gap-10 md:grid-cols-2 lg:grid-cols-3'}>
+          {items.map((t) => (
+            <li key={t.id}>
+              <figure className="border-l-4 border-route pl-6">
+                <blockquote className="text-step-1">{t.quote}</blockquote>
+                <figcaption className="mt-4 text-stone">
+                  <span className="font-semibold text-ink [.on-dark_&]:text-white">{t.attributionName}</span>
+                  {t.role || t.company ? `, ${[t.role, t.company].filter(Boolean).join(', ')}` : ''}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )
+}
+
+export async function TeamGridBlock({ block }: BlockProps<'teamGrid'>) {
+  const ids = (block.members ?? []).map(relationId).filter((x): x is number => x !== null)
+  const members = await listTeam(ids) // approved only
+  if (!members.length) return null
+  const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
+  return (
+    <Section settings={block.settings} labelledBy={id}>
+      <div className="container-site">
+        <SectionHeading id={id} heading={block.heading} />
+        <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {members.map((m) => (
+            <li key={m.id}>
+              {isMediaDoc(m.headshot) ? <Media media={m.headshot} sizes="(min-width: 1024px) 30vw, 50vw" size="card" imgClassName="aspect-[4/5] h-auto w-full object-cover" /> : null}
+              <h3 className="mt-4 text-step-1">{m.name}</h3>
+              {m.position ? <p className="text-stone">{m.position}</p> : null}
+              <RichText data={m.bio} className="mt-3 text-step--1" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )
+}
+
+export async function RelatedContentBlock({ block, ctx }: BlockProps<'relatedContent'>) {
+  type Item = { key: string; title: string; path: string; summary?: string | null; cover?: unknown }
+  const items: Item[] = []
+  const push = (relationTo: string, value: unknown) => {
+    if (!value || typeof value !== 'object') return
+    const v = value as { id: number; title?: string; path?: string | null; summary?: string | null; excerpt?: string | null; coverImage?: unknown }
+    if (!v.path || !v.title) return
+    items.push({ key: `${relationTo}:${v.id}`, title: v.title, path: v.path, summary: v.summary ?? v.excerpt, cover: v.coverImage })
+  }
+  if (block.mode === 'manual') {
+    for (const r of block.items ?? []) push(r.relationTo, r.value)
+  } else {
+    const d = ctx.doc as unknown as Record<string, unknown>
+    const rel = (d.relatedContent ?? []) as Array<{ relationTo: string; value: unknown }>
+    for (const r of rel) push(r.relationTo, r.value)
+    for (const s of (d.relatedServices ?? []) as unknown[]) push('services', s)
+    for (const c of (d.relatedCaseStudies ?? []) as unknown[]) push('case-studies', c)
+  }
+  const unique = items.filter((it, i) => items.findIndex((x) => x.key === it.key) === i).slice(0, block.limit ?? 3)
+  if (!unique.length) return null
+  return (
+    <Section settings={block.settings}>
+      <div className="container-site">
+        {block.heading ? <h2 className="mb-8 text-step-3">{block.heading}</h2> : null}
+        <ul className="grid gap-8 md:grid-cols-3">
+          {unique.map((it) => (
+            <li key={it.key} className="group relative border-t-2 border-ink pt-4">
+              <h3 className="text-step-1">
+                <Link href={encodePathForUrl(it.path)} className="after:absolute after:inset-0 group-hover:underline">
+                  {it.title}
+                </Link>
+              </h3>
+              {it.summary ? <p className="mt-2 line-clamp-3 text-stone">{it.summary}</p> : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  )
+}

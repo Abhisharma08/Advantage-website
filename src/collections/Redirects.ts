@@ -63,9 +63,9 @@ export const Redirects: CollectionConfig = {
   admin: {
     group: ADMIN_GROUPS.seo,
     useAsTitle: 'from',
-    defaultColumns: ['from', 'toType', 'toPath', 'statusCode', 'reason', 'active'],
+    defaultColumns: ['from', 'toType', 'toPath', 'reason', 'active'],
     listSearchableFields: ['from', 'toPath'],
-    description: 'Permanent redirects. Content routes always take precedence over redirects. Keep redirects at least one year (preferably indefinitely).',
+    description: 'Permanent redirects (served as HTTP 308, which search engines treat like 301). Content routes always take precedence over redirects. Keep redirects at least one year (preferably indefinitely).',
   },
   access: { read: publishers, create: publishers, update: publishers, delete: publishers },
   hooks: {
@@ -96,16 +96,6 @@ export const Redirects: CollectionConfig = {
       type: 'row',
       fields: [
         {
-          name: 'statusCode',
-          type: 'select',
-          defaultValue: '301',
-          options: [
-            { label: '301 Moved Permanently', value: '301' },
-            { label: '308 Permanent Redirect', value: '308' },
-          ],
-          admin: { width: '33%' },
-        },
-        {
           name: 'reason',
           type: 'select',
           defaultValue: 'manual',
@@ -115,9 +105,9 @@ export const Redirects: CollectionConfig = {
             { label: 'Path changed', value: 'pathChange' },
             { label: 'Manual', value: 'manual' },
           ],
-          admin: { width: '33%' },
+          admin: { width: '50%' },
         },
-        { name: 'active', type: 'checkbox', defaultValue: true, admin: { width: '33%' } },
+        { name: 'active', type: 'checkbox', defaultValue: true, admin: { width: '50%' } },
       ],
     },
     { name: 'notes', type: 'textarea' },

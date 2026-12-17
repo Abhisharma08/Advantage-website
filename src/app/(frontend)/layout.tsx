@@ -1,18 +1,56 @@
+import type { Metadata, Viewport } from 'next'
+import { Archivo } from 'next/font/google'
 import React from 'react'
-import './styles.css'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+import { Analytics } from '@/components/analytics/Analytics'
+import { Footer } from '@/components/layout/Footer'
+import { Header } from '@/components/layout/Header'
+import { LivePreviewListener } from '@/components/preview/LivePreviewListener'
+import { getGlobal, isDraftMode } from '@/lib/cms/queries'
+import { indexingAllowed } from '@/lib/seo/metadata'
+import { getServerSideURL } from '@/lib/url'
+import './globals.css'
+
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [seo, site] = await Promise.all([getGlobal('seo-settings'), getGlobal('site-settings')])
+  const favicon = typeof site.logo === 'object' && site.logo?.sizes?.thumbnail?.url ? site.logo.sizes.thumbnail.url : undefined
+  return {
+    metadataBase: new URL(getServerSideURL()),
+    title: { default: seo.defaultTitle || site.siteName, template: `%s` },
+    description: seo.defaultDescription || undefined,
+    robots: indexingAllowed(seo) ? undefined : { index: false, follow: false },
+    verification: seo.googleSiteVerification ? { google: seo.googleSiteVerification } : undefined,
+    icons: favicon ? { icon: favicon } : undefined,
+  }
 }
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
+export const viewport: Viewport = { themeColor: '#23803a', width: 'device-width', initialScale: 1 }
 
+export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
+  const [seo, draft] = await Promise.all([getGlobal('seo-settings'), isDraftMode()])
   return (
-    <html lang="en">
+    <html lang="en-IN" className={archivo.variable}>
       <body>
-        <main>{children}</main>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[var(--radius-sm)] focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-ink">
+          Skip to content
+        </a>
+        {draft ? (
+          <div className="bg-signal-tint px-4 py-2 text-center text-step--1 font-semibold text-ink">
+            Preview mode — you are viewing unpublished changes.{' '}
+            <a href="/next/exit-preview" className="underline">
+              Exit preview
+            </a>
+            <LivePreviewListener serverURL={getServerSideURL()} />
+          </div>
+        ) : null}
+        <Header />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
+        {!draft ? <Analytics mode={(seo.analyticsMode ?? 'none') as 'none' | 'gtm' | 'ga4'} gtmId={seo.gtmId} ga4Id={seo.ga4Id} requireConsent={seo.requireConsent !== false} /> : null}
       </body>
     </html>
   )

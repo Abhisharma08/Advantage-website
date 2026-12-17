@@ -33,7 +33,7 @@ export type SectionDraft =
   | { kind: 'logos'; heading: string | null; intro: string | null; logos: ImageRef[] }
   | { kind: 'testimonials'; heading: string | null; items: Array<{ quote: string; name: string; role: string | null }> }
   | { kind: 'cta'; heading: string | null; text: string | null; buttons: Array<{ label: string; href: string }> }
-  | { kind: 'projects'; heading: string | null; cta?: { label: string; href: string } }
+  | { kind: 'projects'; heading: string | null; cta?: { label: string; href: string }; images: ImageRef[] }
   | {
       kind: 'team'
       heading: string | null

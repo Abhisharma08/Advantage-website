@@ -1,0 +1,2807 @@
+{
+  "generatedAt": "2026-12-17T05:38:26.281Z",
+  "totals": {
+    "referenced": 310,
+    "ok": 306,
+    "rejected": 1,
+    "errors": 3,
+    "uniqueHashes": 306,
+    "bytes": 18527415
+  },
+  "entries": {
+    "https://advanintegrated.in/images/Corporate-Profile-AD-Vantage-V11.2025.pdf": {
+      "url": "https://advanintegrated.in/images/Corporate-Profile-AD-Vantage-V11.2025.pdf",
+      "file": "media/images/Corporate-Profile-AD-Vantage-V11.2025.pdf",
+      "sha256": "7a7814748f6585706bd0eee75f822ee010202453c7aa1fab1b3cbcb3c1c3fa26",
+      "bytes": 3234078,
+      "mime": "application/pdf",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/about/advantage-clients-locations.webp": {
+      "url": "https://advanintegrated.in/images/about/advantage-clients-locations.webp",
+      "file": "media/images/about/advantage-clients-locations.webp",
+      "sha256": "2dacc4a43c6a3f7b10317f41e58c475ef4bd4721fc1c561395c6568ccd0bac8e",
+      "bytes": 11188,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/about/our-story.webp": {
+      "url": "https://advanintegrated.in/images/about/our-story.webp",
+      "file": "media/images/about/our-story.webp",
+      "sha256": "cdd0343bae3f623161034ae833eabfa526ac79d371d5558546fd1fd4ed3965e5",
+      "bytes": 38348,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/advanintegrated.webp": {
+      "url": "https://advanintegrated.in/images/advanintegrated.webp",
+      "file": "media/images/advanintegrated.webp",
+      "sha256": "556e18b6da2a180420dca69269c1543e47c096b94b86837ae8df305b60c70f2f",
+      "bytes": 218726,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/blog/3m-car-care-brand-visibility-through-in-shop-branding.webp": {
+      "url": "https://advanintegrated.in/images/blog/3m-car-care-brand-visibility-through-in-shop-branding.webp",
+      "file": "media/images/blog/3m-car-care-brand-visibility-through-in-shop-branding.webp",
+      "sha256": "0f409ff090c7ea45918533754893c3150107e15aa53b13261bfbd633065a2b88",
+      "bytes": 49898,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage Elevates 3M Car Care’s Brand Visibility Through In-Shop Branding"
+    },
+    "https://advanintegrated.in/images/blog/AD-Vantage-Powers-Heros-Mechanic-PGM-Meeting.webp": {
+      "url": "https://advanintegrated.in/images/blog/AD-Vantage-Powers-Heros-Mechanic-PGM-Meeting.webp",
+      "file": "media/images/blog/AD-Vantage-Powers-Heros-Mechanic-PGM-Meeting.webp",
+      "sha256": "963eeb78239b53d55b61edff87c54f4c1bad45b7641f68e40952e5526cf3b65d",
+      "bytes": 56896,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Strengthening Hero MotoCorp’s Bond with Mechanics: The Mechanic PGM Meeting Campaign"
+    },
+    "https://advanintegrated.in/images/blog/Here-is-How-AD-Vantage-Brought-Brand-Cohesion-to-Dr.-Mohans.webp": {
+      "url": "https://advanintegrated.in/images/blog/Here-is-How-AD-Vantage-Brought-Brand-Cohesion-to-Dr.-Mohans.webp",
+      "file": "media/images/blog/Here-is-How-AD-Vantage-Brought-Brand-Cohesion-to-Dr.-Mohans.webp",
+      "sha256": "c38e7130d5075aee4a145d3b7d57db30bfb8e1f9cab7c5e6ea3610709e5337bf",
+      "bytes": 55384,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "How AD Vantage Strengthened Brand Identity for Dr. Mohan’s Diabetes Specialities Centre"
+    },
+    "https://advanintegrated.in/images/blog/IDFC-FIRST-Bharat-Medical-Pouches-Advertisement-4.webp": {
+      "url": "https://advanintegrated.in/images/blog/IDFC-FIRST-Bharat-Medical-Pouches-Advertisement-4.webp",
+      "file": "media/images/blog/IDFC-FIRST-Bharat-Medical-Pouches-Advertisement-4.webp",
+      "sha256": "3e171cfbcd083778ffe1a5c9d8058d673bc1a132a9c7397a7d4b798d5cb2a71e",
+      "bytes": 36114,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Amplifying IDFC FIRST Bharat Limited’s Reach through Innovative Medical Pouch Advertising"
+    },
+    "https://advanintegrated.in/images/blog/Mistakes-to-Avoid-When-Hiring-Outdoor-Advertising-Companies.webp": {
+      "url": "https://advanintegrated.in/images/blog/Mistakes-to-Avoid-When-Hiring-Outdoor-Advertising-Companies.webp",
+      "file": "media/images/blog/Mistakes-to-Avoid-When-Hiring-Outdoor-Advertising-Companies.webp",
+      "sha256": "e175166b246451582150d2e9423c05cf5f26ab8915f3433f4dd484b1f9b07b52",
+      "bytes": 52710,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mistakes to Avoid When Hiring Outdoor Advertising Companies"
+    },
+    "https://advanintegrated.in/images/blog/News-TOTO.webp": {
+      "url": "https://advanintegrated.in/images/blog/News-TOTO.webp",
+      "file": "media/images/blog/News-TOTO.webp",
+      "sha256": "c3dc7a4e9347c78c38e74d98eacb0f8136296985cba019358b00f092fa1cc7bc",
+      "bytes": 19480,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Flushing the Competition: AD Vantage Elevates TOTO’s Retail Presence with Premium Branding"
+    },
+    "https://advanintegrated.in/images/blog/Our-RWA-Digital-Display-Ad-Success-for-Glampies.webp": {
+      "url": "https://advanintegrated.in/images/blog/Our-RWA-Digital-Display-Ad-Success-for-Glampies.webp",
+      "file": "media/images/blog/Our-RWA-Digital-Display-Ad-Success-for-Glampies.webp",
+      "sha256": "2e0b19ab20cfccd98d83e91bcc1dd417c68e7e5e9d1e3eb78736ec16aee66255",
+      "bytes": 62262,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage Elevates Glampies’ Brand Awareness Through Targeted RWA Digital Display Advertising"
+    },
+    "https://advanintegrated.in/images/blog/a-to-z-execution-ad-vantage-nailed-the-flangee-boards-for-sip-abacus-67b43806e15af.webp": {
+      "url": "https://advanintegrated.in/images/blog/a-to-z-execution-ad-vantage-nailed-the-flangee-boards-for-sip-abacus-67b43806e15af.webp",
+      "file": "media/images/blog/a-to-z-execution-ad-vantage-nailed-the-flangee-boards-for-sip-abacus-67b43806e15af.webp",
+      "sha256": "5a1185fef50287d030cd14ec8280b98b8a125cbdaf044a585db504ebc9cc52e2",
+      "bytes": 42916,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "A to Z Execution: AD Vantage Lights Up SIP Abacus with Nationwide Flangee Board Branding"
+    },
+    "https://advanintegrated.in/images/blog/ad-vantage-drives-a-fruitful-sampling-campaign-for-british-biologicals-680740509a391.webp": {
+      "url": "https://advanintegrated.in/images/blog/ad-vantage-drives-a-fruitful-sampling-campaign-for-british-biologicals-680740509a391.webp",
+      "file": "media/images/blog/ad-vantage-drives-a-fruitful-sampling-campaign-for-british-biologicals-680740509a391.webp",
+      "sha256": "383d07780f2cb61e550b6a3a676b88eb39c78dc9d9db3705463c61fdfa4ab918",
+      "bytes": 66816,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage Executes a High-Impact Sampling Campaign for British Biologicals"
+    },
+    "https://advanintegrated.in/images/blog/ad-vantages-milestone-slurrp-farms-successful-wet-sampling-activity.webp": {
+      "url": "https://advanintegrated.in/images/blog/ad-vantages-milestone-slurrp-farms-successful-wet-sampling-activity.webp",
+      "file": "media/images/blog/ad-vantages-milestone-slurrp-farms-successful-wet-sampling-activity.webp",
+      "sha256": "c414a87884bca39e569c6290b567c2c69f46b50c684ad11fe21599fb9d7ed9c9",
+      "bytes": 92254,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage Boosts Slurrp Farm’s Reach with Targeted Wet Sampling Campaign"
+    },
+    "https://advanintegrated.in/images/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation.webp": {
+      "url": "https://advanintegrated.in/images/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation.webp",
+      "file": "media/images/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation.webp",
+      "sha256": "4d436bcc04334c74db95527c438c121e69f61c33b6fcf0ec2a9ef4e5b921f2b2",
+      "bytes": 61380,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage Empowers Young Women Entrepreneurs Through Strategic Ground Activation"
+    },
+    "https://advanintegrated.in/images/blog/bengaluru_metro_1.webp": {
+      "url": "https://advanintegrated.in/images/blog/bengaluru_metro_1.webp",
+      "file": "media/images/blog/bengaluru_metro_1.webp",
+      "sha256": "cb2f082bae0cdc2e8a03c6b584f0b0203da655cc96595b57f1ac16cec56fe6dc",
+      "bytes": 290152,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Bengaluru metro train exterior showing campaign branding"
+    },
+    "https://advanintegrated.in/images/blog/bengaluru_metro_2.webp": {
+      "url": "https://advanintegrated.in/images/blog/bengaluru_metro_2.webp",
+      "file": "media/images/blog/bengaluru_metro_2.webp",
+      "sha256": "1474ed25027717dc01fd31f10365a6bb06c3037940167127af573d1a093f1601",
+      "bytes": 252440,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Metro train branding viewed within a train depot"
+    },
+    "https://advanintegrated.in/images/blog/best-fost-agency-in-india.webp": {
+      "url": "https://advanintegrated.in/images/blog/best-fost-agency-in-india.webp",
+      "file": "media/images/blog/best-fost-agency-in-india.webp",
+      "sha256": "086acda80ff8284f3aad3da19d6d735bfc79e8315c71c5b061f76c5467f3d58b",
+      "bytes": 155084,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "The Best FOS Agency in India: Smart Field Marketing, Real Conversations, Results You Can Measure"
+    },
+    "https://advanintegrated.in/images/blog/brand-a-vs-brand-b-with-in-store-retail-branding.webp": {
+      "url": "https://advanintegrated.in/images/blog/brand-a-vs-brand-b-with-in-store-retail-branding.webp",
+      "file": "media/images/blog/brand-a-vs-brand-b-with-in-store-retail-branding.webp",
+      "sha256": "133f91766e232ab15d29f5069307f617c24e7178afddc6377f47d2f87a831fce",
+      "bytes": 46910,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Two Brands, Two Strategies: How In-Store Branding Can Make—or Break—Your Retail Success"
+    },
+    "https://advanintegrated.in/images/blog/brand-activation-agency-in-bengalore.webp": {
+      "url": "https://advanintegrated.in/images/blog/brand-activation-agency-in-bengalore.webp",
+      "file": "media/images/blog/brand-activation-agency-in-bengalore.webp",
+      "sha256": "dd0a893fc6f988821b6857dcc8ca6c9b62154e6256cc9b932dda9397b81cda5b",
+      "bytes": 176062,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Brand Activation in Bangalore: Strategies to Engage Customers and Increase Brand Awareness"
+    },
+    "https://advanintegrated.in/images/blog/branding-agency-in-bengalore.webp": {
+      "url": "https://advanintegrated.in/images/blog/branding-agency-in-bengalore.webp",
+      "file": "media/images/blog/branding-agency-in-bengalore.webp",
+      "sha256": "118ee46480cff6ecaaf7beedacebec46916f0250364931e91cc834bdda325773",
+      "bytes": 131294,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "How to Choose the Right Branding Agency for Your Business"
+    },
+    "https://advanintegrated.in/images/blog/buddy-guru-brand-presence-in-bangalore.webp": {
+      "url": "https://advanintegrated.in/images/blog/buddy-guru-brand-presence-in-bangalore.webp",
+      "file": "media/images/blog/buddy-guru-brand-presence-in-bangalore.webp",
+      "sha256": "967bcd21105f88e475fa318315c2e206f9b04b0d319aa650348f231b16b60fb3",
+      "bytes": 67992,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Empowering Learning: How AD Vantage Amplified Buddy Guru’s Brand Presence in Bangalore"
+    },
+    "https://advanintegrated.in/images/blog/case-study-for-tvs-credit.webp": {
+      "url": "https://advanintegrated.in/images/blog/case-study-for-tvs-credit.webp",
+      "file": "media/images/blog/case-study-for-tvs-credit.webp",
+      "sha256": "edaa8cd3d91c3feba6285bf0c3e8d67baac6f29a45cdd5d16eac627023b5b10b",
+      "bytes": 54468,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage Strengthens TVS Credit’s Neighbourhood Presence in Chennai Through Hyperlocal Brand Activation"
+    },
+    "https://advanintegrated.in/images/blog/customer-expectations-what-they-really-want-from-showroom-experiences.webp": {
+      "url": "https://advanintegrated.in/images/blog/customer-expectations-what-they-really-want-from-showroom-experiences.webp",
+      "file": "media/images/blog/customer-expectations-what-they-really-want-from-showroom-experiences.webp",
+      "sha256": "dc070490ca88253b85c1478457f7376cf1eb93e79d270ca807ec0d8aa09d65bd",
+      "bytes": 57606,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Customer Expectations Unveiled: What They Really Want from Modern Showroom Experiences"
+    },
+    "https://advanintegrated.in/images/blog/decoration_branding.webp": {
+      "url": "https://advanintegrated.in/images/blog/decoration_branding.webp",
+      "file": "media/images/blog/decoration_branding.webp",
+      "sha256": "6be0f833806cb3eed1a6036215b0fd47d5567ad1349318d61bd7702df4612b8e",
+      "bytes": 60126,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "decoration ask how it looks. Branding asks what is does"
+    },
+    "https://advanintegrated.in/images/blog/fashion-retail-branding-secrets.webp": {
+      "url": "https://advanintegrated.in/images/blog/fashion-retail-branding-secrets.webp",
+      "file": "media/images/blog/fashion-retail-branding-secrets.webp",
+      "sha256": "2bcf400c666440673e5938e5344df0395b4bbf0bda97473f94ab5f89657a0740",
+      "bytes": 65130,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Top Fashion Retail Branding Secrets Every Store Should Know"
+    },
+    "https://advanintegrated.in/images/blog/heromotocorp_fos.webp": {
+      "url": "https://advanintegrated.in/images/blog/heromotocorp_fos.webp",
+      "file": "media/images/blog/heromotocorp_fos.webp",
+      "sha256": "079c1aeac2871c4170816224a514368023a3f5ef1080b8d8ed329d89fff833f7",
+      "bytes": 209386,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Hero MotoCorp Humraahi campaign"
+    },
+    "https://advanintegrated.in/images/blog/heromotocorpblog.webp": {
+      "url": "https://advanintegrated.in/images/blog/heromotocorpblog.webp",
+      "file": "media/images/blog/heromotocorpblog.webp",
+      "sha256": "e35ecdb2a22c857e505f6fab0a6f2a6e48ea54429fce9fd5768a29a908c1bc1a",
+      "bytes": 82182,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage & Hero MotoCorp: Powering the ‘Asli Hero’ Movement"
+    },
+    "https://advanintegrated.in/images/blog/how-ad-vantage-delivers-results-with-taxi-wrap-advertising.webp": {
+      "url": "https://advanintegrated.in/images/blog/how-ad-vantage-delivers-results-with-taxi-wrap-advertising.webp",
+      "file": "media/images/blog/how-ad-vantage-delivers-results-with-taxi-wrap-advertising.webp",
+      "sha256": "2a97bb0aefb9f314edba160c871c69a724f1374f96cbf6026ed2c6e12cd86fe2",
+      "bytes": 60364,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "How AD Vantage Drives Real Results with Taxi Wrap Advertising in India"
+    },
+    "https://advanintegrated.in/images/blog/how-smart-retail-branding-can-drive-festive-footfall-for-your-brand-6879f532560b4-1.webp": {
+      "url": "https://advanintegrated.in/images/blog/how-smart-retail-branding-can-drive-festive-footfall-for-your-brand-6879f532560b4-1.webp",
+      "file": "media/images/blog/how-smart-retail-branding-can-drive-festive-footfall-for-your-brand-6879f532560b4-1.webp",
+      "sha256": "f01b9cf0f661b786fd80da64057b6a59c8e19ba8e3b4dfa5925f77e7d5d46467",
+      "bytes": 53686,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Turning Festive Season into Footfall Season: How Smart Retail Branding Wins Big in India"
+    },
+    "https://advanintegrated.in/images/blog/investing-in-retail-design-companies.webp": {
+      "url": "https://advanintegrated.in/images/blog/investing-in-retail-design-companies.webp",
+      "file": "media/images/blog/investing-in-retail-design-companies.webp",
+      "sha256": "6214f738853372487ce394984fdc8ddbddbdbd438b8637af8689696301841d53",
+      "bytes": 47424,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "How Sustainable Retail Branding Attracts and Retains Customers"
+    },
+    "https://advanintegrated.in/images/blog/jioevent.webp": {
+      "url": "https://advanintegrated.in/images/blog/jioevent.webp",
+      "file": "media/images/blog/jioevent.webp",
+      "sha256": "74a8b8975a67cf4edc58d7a38b5ddf7b5abb1777094503453ebe4ea7a3594440",
+      "bytes": 154326,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/blog/jiomarat.webp": {
+      "url": "https://advanintegrated.in/images/blog/jiomarat.webp",
+      "file": "media/images/blog/jiomarat.webp",
+      "sha256": "af54d35c8eb4ed4685340dfd3994e4e7f89e0ea964c0648e6aa74dc31ebddda4",
+      "bytes": 119016,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "AD Vantage & Jio Mart: Driving Digital Commerce Through WhatsApp Shopping"
+    },
+    "https://advanintegrated.in/images/blog/metro-branding-bengaluru.webp": {
+      "url": "https://advanintegrated.in/images/blog/metro-branding-bengaluru.webp",
+      "file": "media/images/blog/metro-branding-bengaluru.webp",
+      "sha256": "ce975906381aa259a0d19727b4fd553cec93da29eba67c0052cfa052142a79bc",
+      "bytes": 174388,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Metro Branding in Bengaluru: How Transit Advertising Helps Brands Stay Visible"
+    },
+    "https://advanintegrated.in/images/blog/outdoor-hoardings-for-karunya-university.webp": {
+      "url": "https://advanintegrated.in/images/blog/outdoor-hoardings-for-karunya-university.webp",
+      "file": "media/images/blog/outdoor-hoardings-for-karunya-university.webp",
+      "sha256": "2d8f2f87f020bf5ea5812df698412885e9d0e8ae53ea73b7566c6be5a12b2f76",
+      "bytes": 78960,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Karunya University Strengthens Its Brand Footprint in Coimbatore with AD Vantage"
+    },
+    "https://advanintegrated.in/images/blog/retail-activation-engagement.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail-activation-engagement.webp",
+      "file": "media/images/blog/retail-activation-engagement.webp",
+      "sha256": "5fdbf92828ba2958ed80e1e0fdda858e0b144d105293d4821dcf0f319fa05d8c",
+      "bytes": 152670,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Retail Activation: Why the Shopkeeper Still Decides the Sale?"
+    },
+    "https://advanintegrated.in/images/blog/retail-branding-agencies-in-india-what-to-look-for-before-hiring-1.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail-branding-agencies-in-india-what-to-look-for-before-hiring-1.webp",
+      "file": "media/images/blog/retail-branding-agencies-in-india-what-to-look-for-before-hiring-1.webp",
+      "sha256": "0931b0f6a3e3b0b25e88873f1ec14375944b8b271c807517905ac0837ac4e6b8",
+      "bytes": 26510,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "How to Choose the Right Retail Branding Agency in India: A Complete Guide"
+    },
+    "https://advanintegrated.in/images/blog/retail-branding-for-gen-z.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail-branding-for-gen-z.webp",
+      "file": "media/images/blog/retail-branding-for-gen-z.webp",
+      "sha256": "93d00cef0b6528d3b0430554216c2af485596dcae7f51f8593c469c2168d1195",
+      "bytes": 45720,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Retail Branding for Gen Z: What Modern Consumers Expect"
+    },
+    "https://advanintegrated.in/images/blog/retail-branding-lessons-for-tier-2-3-markets-687095196b640-3.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail-branding-lessons-for-tier-2-3-markets-687095196b640-3.webp",
+      "file": "media/images/blog/retail-branding-lessons-for-tier-2-3-markets-687095196b640-3.webp",
+      "sha256": "7fa33c43fd50c504f827a5b3e222d6e4d613d45b009c85f12b8d37199db2f0ac",
+      "bytes": 50742,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Retail Branding in Tier 2 & 3 Indian Cities: Common Mistakes and Smarter Strategies"
+    },
+    "https://advanintegrated.in/images/blog/retail-experience-design-agencies.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail-experience-design-agencies.webp",
+      "file": "media/images/blog/retail-experience-design-agencies.webp",
+      "sha256": "e309fc2d55e2137d509356c3f027bd466d1b6f2ea8bc35f82708039ded7e5e96",
+      "bytes": 46188,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "How Retail Experience Design Agencies Use Psychology to Drive Sales"
+    },
+    "https://advanintegrated.in/images/blog/retail_activation_.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail_activation_.webp",
+      "file": "media/images/blog/retail_activation_.webp",
+      "sha256": "a194b78b0d69085fcb8b4b59247483e1289604ebe8be1dca9274df55e51e77f8",
+      "bytes": 121278,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "retail activation"
+    },
+    "https://advanintegrated.in/images/blog/retail_activation_1.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail_activation_1.webp",
+      "file": "media/images/blog/retail_activation_1.webp",
+      "sha256": "79a25c34d57a6f87ebc98231c6cfc24afb5ccb30272e1e20ca2a204a2396d917",
+      "bytes": 239098,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "retail activation"
+    },
+    "https://advanintegrated.in/images/blog/retail_activation_2.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail_activation_2.webp",
+      "file": "media/images/blog/retail_activation_2.webp",
+      "sha256": "a425e9d47f17a7069fe8a95b7de3f0162bfe6000264555f4ad6f310179273687",
+      "bytes": 212040,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "retail activation"
+    },
+    "https://advanintegrated.in/images/blog/retail_activation_3.webp": {
+      "url": "https://advanintegrated.in/images/blog/retail_activation_3.webp",
+      "file": "media/images/blog/retail_activation_3.webp",
+      "sha256": "3bf653922349dff41e78aa460033db5c688c3b2bf66ec54df7b6f0e9294ed3cc",
+      "bytes": 156598,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "retail activation"
+    },
+    "https://advanintegrated.in/images/blog/springfit-dealer-branding-campaign-685913dd4072b.webp": {
+      "url": "https://advanintegrated.in/images/blog/springfit-dealer-branding-campaign-685913dd4072b.webp",
+      "file": "media/images/blog/springfit-dealer-branding-campaign-685913dd4072b.webp",
+      "sha256": "9d24e25e6b5f3c9da1463003e6c72f7c38808ec2ec529a928f153f80ecc768d7",
+      "bytes": 66670,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Empowering Spring fit: A Nationwide Dealer Branding Transformation by AD Vantage"
+    },
+    "https://advanintegrated.in/images/blog/the_foolfall_trap.webp": {
+      "url": "https://advanintegrated.in/images/blog/the_foolfall_trap.webp",
+      "file": "media/images/blog/the_foolfall_trap.webp",
+      "sha256": "52dac3b08870debf0a280f64ded813bf4c42e6496a1c5aa76d91710b0d84638e",
+      "bytes": 29798,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "decoration ask how it looks. Branding asks what is does"
+    },
+    "https://advanintegrated.in/images/blog/top-six-retail-branding-strategies-pep-up-your-brand-with-it.webp": {
+      "url": "https://advanintegrated.in/images/blog/top-six-retail-branding-strategies-pep-up-your-brand-with-it.webp",
+      "file": "media/images/blog/top-six-retail-branding-strategies-pep-up-your-brand-with-it.webp",
+      "sha256": "f0de7fff9a57624ffe5377b1f6b24a85bacdb24e4a63841a4297682df9505234",
+      "bytes": 112166,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "When Beauty Meets Purpose: Framing a Retail Branding Strategy That Works"
+    },
+    "https://advanintegrated.in/images/blog/tvs_with_on_ground_activation.webp": {
+      "url": "https://advanintegrated.in/images/blog/tvs_with_on_ground_activation.webp",
+      "file": "media/images/blog/tvs_with_on_ground_activation.webp",
+      "sha256": "c2054b1108077a3df9c1a2c5131ae4f526472f3ced1fb3d850d8f7d96b22053d",
+      "bytes": 39024,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Driving Buzz: AD Vantage Fuels Excitement for TVS with a Dynamic On-Ground Activation"
+    },
+    "https://advanintegrated.in/images/blog/what-is-brand-activation-importance-benefits-growth.webp": {
+      "url": "https://advanintegrated.in/images/blog/what-is-brand-activation-importance-benefits-growth.webp",
+      "file": "media/images/blog/what-is-brand-activation-importance-benefits-growth.webp",
+      "sha256": "8a654865a9c77d7e2139412cdbab9eafc53f884cdf06a1fb53ce6b030710a4b1",
+      "bytes": 93378,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "What Is Brand Activation? Importance, Benefits & Growth"
+    },
+    "https://advanintegrated.in/images/blog/what-is-retail-branding-benefits-customer-engagement.webp": {
+      "url": "https://advanintegrated.in/images/blog/what-is-retail-branding-benefits-customer-engagement.webp",
+      "file": "media/images/blog/what-is-retail-branding-benefits-customer-engagement.webp",
+      "sha256": "c51151200bcf1cba497a9f97acf37405d4482c98522c3d8c1ee72b7db5d32ae3",
+      "bytes": 111570,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "What Is Retail Branding? Benefits for Customer Engagement"
+    },
+    "https://advanintegrated.in/images/blog/where_activation_work.webp": {
+      "url": "https://advanintegrated.in/images/blog/where_activation_work.webp",
+      "file": "media/images/blog/where_activation_work.webp",
+      "sha256": "cb10d443f5dbe15bb0293916ae73f15fc2ea15a44b3147fb3f8e86446af854fd",
+      "bytes": 50636,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "decoration ask how it looks. Branding asks what is does"
+    },
+    "https://advanintegrated.in/images/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends.webp": {
+      "url": "https://advanintegrated.in/images/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends.webp",
+      "file": "media/images/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends.webp",
+      "sha256": "f18e46b89f6dd6dd23855c7b1dc26202efc5014bf2b0316218127cb1b68c7292",
+      "bytes": 56252,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Why Customers Love Brands That Stay Fresh with Retail Branding Trends"
+    },
+    "https://advanintegrated.in/images/campaign.png": {
+      "url": "https://advanintegrated.in/images/campaign.png",
+      "file": "media/images/campaign.png",
+      "sha256": "4088b1ce3a8f3102b16217ef25cf5519607f69955246e0deff50321a6e13aea5",
+      "bytes": 3055,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/client/agrimlogo.webp": {
+      "url": "https://advanintegrated.in/images/client/agrimlogo.webp",
+      "file": "media/images/client/agrimlogo.webp",
+      "sha256": "f70648fda6c9a06091b348c6b5fad79ae366279c1a40968999dd9dde67e996df",
+      "bytes": 5056,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "agrimlogo"
+    },
+    "https://advanintegrated.in/images/client/ariseNshine.webp": {
+      "url": "https://advanintegrated.in/images/client/ariseNshine.webp",
+      "file": "media/images/client/ariseNshine.webp",
+      "sha256": "c2c4f790429b57ad7e120c274604ac1b4c51f1bb4f7af5c3ccc12e2be420e85b",
+      "bytes": 5016,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "ariseNshine"
+    },
+    "https://advanintegrated.in/images/client/continental.webp": {
+      "url": "https://advanintegrated.in/images/client/continental.webp",
+      "file": "media/images/client/continental.webp",
+      "sha256": "64eed7f832dfc3d7dbb7b6cf1767b999b5a791ebad11165d22c3aa70b8206456",
+      "bytes": 6482,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "continental"
+    },
+    "https://advanintegrated.in/images/client/ei.webp": {
+      "url": "https://advanintegrated.in/images/client/ei.webp",
+      "file": "media/images/client/ei.webp",
+      "sha256": "d35ce7dc8ca73e3165dc9c4dc9c58bd9545024b5c0178d97985404641975f30c",
+      "bytes": 1646,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "ei"
+    },
+    "https://advanintegrated.in/images/client/examroom.webp": {
+      "url": "https://advanintegrated.in/images/client/examroom.webp",
+      "file": "media/images/client/examroom.webp",
+      "sha256": "78f79190540557ba90366e49585549236109af4c249ff03a075ed2adcffe2d2a",
+      "bytes": 4532,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "examroom"
+    },
+    "https://advanintegrated.in/images/client/hearzap.webp": {
+      "url": "https://advanintegrated.in/images/client/hearzap.webp",
+      "file": "media/images/client/hearzap.webp",
+      "sha256": "eba7eaee80b99543e4e18c5c9559f138b08b4c4e4817ef483a1e6592fac10261",
+      "bytes": 7120,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "hearzap"
+    },
+    "https://advanintegrated.in/images/client/hewlet.webp": {
+      "url": "https://advanintegrated.in/images/client/hewlet.webp",
+      "file": "media/images/client/hewlet.webp",
+      "sha256": "2dfd68c8d06dd41c35414031b82b0522b65b84f39dbbfb9518e0703f1ad570c5",
+      "bytes": 4842,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "hewlet"
+    },
+    "https://advanintegrated.in/images/client/hikoki.webp": {
+      "url": "https://advanintegrated.in/images/client/hikoki.webp",
+      "file": "media/images/client/hikoki.webp",
+      "sha256": "441e99ab2876b220c0c2ae40768134f3e22fae674e01087f5fd35e983d83d2b5",
+      "bytes": 5332,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "hikoki"
+    },
+    "https://advanintegrated.in/images/client/hul.webp": {
+      "url": "https://advanintegrated.in/images/client/hul.webp",
+      "file": "media/images/client/hul.webp",
+      "sha256": "2f002a5059a180fba3b6b7059a8bbfc1e015b9477ff891041729ccbc81270551",
+      "bytes": 6228,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "hul"
+    },
+    "https://advanintegrated.in/images/client/jbl-logo.webp": {
+      "url": "https://advanintegrated.in/images/client/jbl-logo.webp",
+      "file": "media/images/client/jbl-logo.webp",
+      "sha256": "9d845e85f8d8dc8a9adc4ec1650096dc174d07c60070e97a096bea60558e55a4",
+      "bytes": 2868,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "jbl-logo"
+    },
+    "https://advanintegrated.in/images/blog/apollo_fos.jpg": {
+      "url": "https://advanintegrated.in/images/blog/apollo_fos.jpg",
+      "file": null,
+      "sha256": null,
+      "bytes": 0,
+      "mime": null,
+      "status": "error",
+      "alt": "Apollo Tyres Saarthi campaign",
+      "error": "HTTP 404"
+    },
+    "https://advanintegrated.in/images/client/jbm.webp": {
+      "url": "https://advanintegrated.in/images/client/jbm.webp",
+      "file": "media/images/client/jbm.webp",
+      "sha256": "77b3c81e68c4f106b75615c834744395ceeb438bcaf755df5bca1d415e4329e3",
+      "bytes": 7406,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "jbm"
+    },
+    "https://advanintegrated.in/images/client/nbc.webp": {
+      "url": "https://advanintegrated.in/images/client/nbc.webp",
+      "file": "media/images/client/nbc.webp",
+      "sha256": "0777f7184924ae51f62cf5cc23c7aee0908c4b8f9f6f948400d2bbf61d7d2b29",
+      "bytes": 6846,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "nbc"
+    },
+    "https://advanintegrated.in/images/client/plumgood.webp": {
+      "url": "https://advanintegrated.in/images/client/plumgood.webp",
+      "file": "media/images/client/plumgood.webp",
+      "sha256": "7c55557de4f18ac0a18983ce81413b8f1b149dd202aa3ffa2dd098d83776fb77",
+      "bytes": 3674,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "plumgood"
+    },
+    "https://advanintegrated.in/images/client/raymond.webp": {
+      "url": "https://advanintegrated.in/images/client/raymond.webp",
+      "file": "media/images/client/raymond.webp",
+      "sha256": "44c7640e76e2ce156402196dc2e4d7a0466ebe2de59bc60fd9cdf6af756697ee",
+      "bytes": 5594,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "raymond"
+    },
+    "https://advanintegrated.in/images/client/revolt.webp": {
+      "url": "https://advanintegrated.in/images/client/revolt.webp",
+      "file": "media/images/client/revolt.webp",
+      "sha256": "7696a10a40c802128426e6686e25cad26ccfe20d7fd7678fa99907235bdc68ab",
+      "bytes": 3310,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "revolt"
+    },
+    "https://advanintegrated.in/images/client/ss.webp": {
+      "url": "https://advanintegrated.in/images/client/ss.webp",
+      "file": "media/images/client/ss.webp",
+      "sha256": "8d6d0f3a6a7290034a9e019d096b00985f5a73dfb2fbd7a7e394499cb54bccac",
+      "bytes": 12120,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "ss"
+    },
+    "https://advanintegrated.in/images/client/taggd.webp": {
+      "url": "https://advanintegrated.in/images/client/taggd.webp",
+      "file": "media/images/client/taggd.webp",
+      "sha256": "b9652df4808727219802f301cd3afd4c79be5bfa1f9c628207f5656e8f78a1c2",
+      "bytes": 3702,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "taggd"
+    },
+    "https://advanintegrated.in/images/client/timken.webp": {
+      "url": "https://advanintegrated.in/images/client/timken.webp",
+      "file": "media/images/client/timken.webp",
+      "sha256": "a5c00dbab6e9e37dad247e4c1a00b71edc36a2dab3b27b5b4240e98e9b302a6c",
+      "bytes": 11366,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "timken"
+    },
+    "https://advanintegrated.in/images/client/tvs.webp": {
+      "url": "https://advanintegrated.in/images/client/tvs.webp",
+      "file": "media/images/client/tvs.webp",
+      "sha256": "837138646f6706d30cdebfefb4d105b6af6986a780c41076bb8885a32add88fe",
+      "bytes": 4522,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "tvs"
+    },
+    "https://advanintegrated.in/images/client/vegacity.webp": {
+      "url": "https://advanintegrated.in/images/client/vegacity.webp",
+      "file": "media/images/client/vegacity.webp",
+      "sha256": "4b6741602cc3542b307722250bfb9a51ffe6c13bb11ec8dad35c2d25d1a9818a",
+      "bytes": 5022,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "vegacity"
+    },
+    "https://advanintegrated.in/images/client/virgo_logo.webp": {
+      "url": "https://advanintegrated.in/images/client/virgo_logo.webp",
+      "file": "media/images/client/virgo_logo.webp",
+      "sha256": "35e8b80bc7800ff5fed09de1a9e8c41310d10ba552bb65044af22f02e1f01bb4",
+      "bytes": 3254,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "virgo_logo"
+    },
+    "https://advanintegrated.in/images/client/wildbean.webp": {
+      "url": "https://advanintegrated.in/images/client/wildbean.webp",
+      "file": "media/images/client/wildbean.webp",
+      "sha256": "a8972a24685a369b4d619efdf565ea4ff3fb622ce00c2581a01cc35274e5c1c2",
+      "bytes": 4500,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "wildbean"
+    },
+    "https://advanintegrated.in/images/client/wipro.webp": {
+      "url": "https://advanintegrated.in/images/client/wipro.webp",
+      "file": "media/images/client/wipro.webp",
+      "sha256": "2033a19f79214c7179448a367fceabe97bdfbc62ce9c752c2d05308d44bed269",
+      "bytes": 6920,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "wipro"
+    },
+    "https://advanintegrated.in/images/client/woodzon.webp": {
+      "url": "https://advanintegrated.in/images/client/woodzon.webp",
+      "file": "media/images/client/woodzon.webp",
+      "sha256": "78d80fcfbd7538aee017ef60ab09ebead208518b3a5c16c43c449da32aecae3a",
+      "bytes": 5708,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "woodzon"
+    },
+    "https://advanintegrated.in/images/client/wowmomo.webp": {
+      "url": "https://advanintegrated.in/images/client/wowmomo.webp",
+      "file": "media/images/client/wowmomo.webp",
+      "sha256": "5a01ade8ceba0341561280c5234e21046193bf3b20969206c6ffc3164a9ca090",
+      "bytes": 11510,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "wowmomo"
+    },
+    "https://advanintegrated.in/images/database.png": {
+      "url": "https://advanintegrated.in/images/database.png",
+      "file": "media/images/database.png",
+      "sha256": "74ea4da2766d297c11cbc44b023c1ee7a9aae32dd0ee236142673a6fcd6efef6",
+      "bytes": 4405,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/digital-card.png": {
+      "url": "https://advanintegrated.in/images/digital-card.png",
+      "file": "media/images/digital-card.png",
+      "sha256": "7f698784e5d6e6ceb32a4c7822137a8ef14d6b2c67bbfacd872885b3f80a7647",
+      "bytes": 1020,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/event.png": {
+      "url": "https://advanintegrated.in/images/event.png",
+      "file": "media/images/event.png",
+      "sha256": "2448806508cee6189bc05ab75e9696d29d26811a2af5f1ff4fde9c32e08cb812",
+      "bytes": 2485,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/eye.png": {
+      "url": "https://advanintegrated.in/images/eye.png",
+      "file": "media/images/eye.png",
+      "sha256": "69708b463dbec598149ce0660fef45c006df5c5a0a3ea93edc6d11d8976b4900",
+      "bytes": 2676,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/fabrication.png": {
+      "url": "https://advanintegrated.in/images/fabrication.png",
+      "file": "media/images/fabrication.png",
+      "sha256": "6f3303d8e1d3197791618c4803d286d28774f3e02e50da084bd43366dbcb7db6",
+      "bytes": 7123,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/favicon.png": {
+      "url": "https://advanintegrated.in/images/favicon.png",
+      "file": "media/images/favicon.png",
+      "sha256": "482237c2f4b479915c4280305ced5a7d747f2d04dee40b5d1e3dd64f818b17a3",
+      "bytes": 5740,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/aaibg.webp": {
+      "url": "https://advanintegrated.in/images/hero/aaibg.webp",
+      "file": "media/images/hero/aaibg.webp",
+      "sha256": "1d2902a6a54ab07327a0d6d39652ca88c61a4308b33c51ae6804abd96fd0b1cf",
+      "bytes": 15544,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/ababg.webp": {
+      "url": "https://advanintegrated.in/images/hero/ababg.webp",
+      "file": "media/images/hero/ababg.webp",
+      "sha256": "030a8276f4e679fe316b7abd0f3d03c79cb1ead0c7c17fe1a42a034401c6b3ec",
+      "bytes": 19766,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/abtbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/abtbg.webp",
+      "file": "media/images/hero/abtbg.webp",
+      "sha256": "3193bee7a68ddbfad1cfc243895788559941d80771c7cd9d280a6159266d7cb5",
+      "bytes": 14172,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/appbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/appbg.webp",
+      "file": "media/images/hero/appbg.webp",
+      "sha256": "3397f3f158891e1bbddf76b7bf248b7f3499f87ef27ebd20b2af8baddefd8f98",
+      "bytes": 22926,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/arabg.webp": {
+      "url": "https://advanintegrated.in/images/hero/arabg.webp",
+      "file": "media/images/hero/arabg.webp",
+      "sha256": "2538efcc948eb9b4e56d1ba753a782cf435dbc6b3bbd65734e632bc9b809d0ed",
+      "bytes": 20458,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/bankbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/bankbg.webp",
+      "file": "media/images/hero/bankbg.webp",
+      "sha256": "5e03fa5a4509e624d7173490fbc1ff83bcaf08ebe3d7430094c3bad0c5421f23",
+      "bytes": 26746,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/bsabg.webp": {
+      "url": "https://advanintegrated.in/images/hero/bsabg.webp",
+      "file": "media/images/hero/bsabg.webp",
+      "sha256": "9ebae09ee1de9eef4bda41aa9fbbe2e851a41377ae51d18dc0c6cbb2ada5b81b",
+      "bytes": 35390,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/bssbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/bssbg.webp",
+      "file": "media/images/hero/bssbg.webp",
+      "sha256": "81ba6011903cb496ce9b48d6ced649918a8c0c7569eb2692e63c8ee92032844f",
+      "bytes": 19078,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/cabbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/cabbg.webp",
+      "file": "media/images/hero/cabbg.webp",
+      "sha256": "168195509e2d06299822a699011564dbb09ba2b289d83ab5cae9509192ab0dd8",
+      "bytes": 28512,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/clientbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/clientbg.webp",
+      "file": "media/images/hero/clientbg.webp",
+      "sha256": "c52ea86078e9ff3b877d001e552a9ff37eb6c712eca07feda09e11d055e6f4a5",
+      "bytes": 19940,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/cntbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/cntbg.webp",
+      "file": "media/images/hero/cntbg.webp",
+      "sha256": "1b48351ae832f47ac9558cb8078122354c8eac09a226df3dd3a9364385849d75",
+      "bytes": 11518,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/dbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/dbg.webp",
+      "file": "media/images/hero/dbg.webp",
+      "sha256": "13c2bab2f9d71c3bd8f70bd90793e54d63439a45d2685123fab47fcf083368e3",
+      "bytes": 20812,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/digibg.webp": {
+      "url": "https://advanintegrated.in/images/hero/digibg.webp",
+      "file": "media/images/hero/digibg.webp",
+      "sha256": "1ba173b6ef16bcbedb13ad7a5f178d2994c762b6183f9e2356afd550eabd64c8",
+      "bytes": 15156,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/dmmbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/dmmbg.webp",
+      "file": "media/images/hero/dmmbg.webp",
+      "sha256": "9bf4ae4f24fa0d43196e59f34bb8504fa4c629f05a93823dc1ac44f535d8c9fc",
+      "bytes": 16466,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/dsb.webp": {
+      "url": "https://advanintegrated.in/images/hero/dsb.webp",
+      "file": "media/images/hero/dsb.webp",
+      "sha256": "64ea03f94b11380becb77caa95ee7e8bc1b40cc744375b56200e336a3ccd3fe1",
+      "bytes": 20822,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/evbbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/evbbg.webp",
+      "file": "media/images/hero/evbbg.webp",
+      "sha256": "b8a16e703eea2135aadbdbaca77aebd92ce1d496dc4c5a41f0f3e680e6d43711",
+      "bytes": 61114,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/expbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/expbg.webp",
+      "file": "media/images/hero/expbg.webp",
+      "sha256": "99e0aa091034e39340048045fc56d26432b5ddb14a16d7d71d84d4506c7376c5",
+      "bytes": 20552,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/feetbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/feetbg.webp",
+      "file": "media/images/hero/feetbg.webp",
+      "sha256": "ec7ecc20f5610ce661b673f0a18d0723bbaa8a36db0005de9c1dbd6b8f080ba7",
+      "bytes": 51678,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/fpmbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/fpmbg.webp",
+      "file": "media/images/hero/fpmbg.webp",
+      "sha256": "b2d0cf0d11fd1d2ae4c3016634f5c7afb172733c4b1d3d5da72ea1f0233b3c72",
+      "bytes": 44652,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/gmsbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/gmsbg.webp",
+      "file": "media/images/hero/gmsbg.webp",
+      "sha256": "c989b743838628c1ed044052b28f894dadd8facdfe316e9c9890cfb939cf4119",
+      "bytes": 23514,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/hbbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/hbbg.webp",
+      "file": "media/images/hero/hbbg.webp",
+      "sha256": "38e6516e15a96575b358178be5c337406669258b60614ec5e9e54b53ecf018f6",
+      "bytes": 28382,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/hymbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/hymbg.webp",
+      "file": "media/images/hero/hymbg.webp",
+      "sha256": "b73abdb5a0b9e42cff006daf62bb51758f6db2e10361c167f8ad1d52d0460c1e",
+      "bytes": 29462,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/inshopbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/inshopbg.webp",
+      "file": "media/images/hero/inshopbg.webp",
+      "sha256": "93dc05bf6f6018bf36133984e6adf8922763e312c56002054c30bc55da46dff2",
+      "bytes": 22118,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/kisoskbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/kisoskbg.webp",
+      "file": "media/images/hero/kisoskbg.webp",
+      "sha256": "a0938e56b9d7840da187e6a1cfbb5c824cff5b57cb340d866f82b97a9d87d069",
+      "bytes": 7648,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/mabg.webp": {
+      "url": "https://advanintegrated.in/images/hero/mabg.webp",
+      "file": "media/images/hero/mabg.webp",
+      "sha256": "44a9455e8d324238bd20070844e35f9b7ec1abca0bd14d19fbed7f53d0f5087a",
+      "bytes": 24698,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/mallactivebg.webp": {
+      "url": "https://advanintegrated.in/images/hero/mallactivebg.webp",
+      "file": "media/images/hero/mallactivebg.webp",
+      "sha256": "7579f043d2b07460bf339e1b2c11bc6153a465de75edc53d80f35bb3c7ccca71",
+      "bytes": 52902,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/niabg.webp": {
+      "url": "https://advanintegrated.in/images/hero/niabg.webp",
+      "file": "media/images/hero/niabg.webp",
+      "sha256": "b0026d7a0eb2517ec7d8981397875625ee13eda90bf785b8798d257753177844",
+      "bytes": 29632,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/npbbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/npbbg.webp",
+      "file": "media/images/hero/npbbg.webp",
+      "sha256": "20f91b06525bf323beb7556b9ab3a5baad95e47318a1971c768350256d65925f",
+      "bytes": 15286,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/odhbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/odhbg.webp",
+      "file": "media/images/hero/odhbg.webp",
+      "sha256": "dc34db2c6e1b1730bffa1b831b4d2c996806e7828944413e8e4adbd23a8c32f8",
+      "bytes": 29636,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/oohbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/oohbg.webp",
+      "file": "media/images/hero/oohbg.webp",
+      "sha256": "454c9ee6627ca7abc3e04ed5ab159702a8eb3cc92f1465c5f852201da69acd97",
+      "bytes": 27010,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/pbhbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/pbhbg.webp",
+      "file": "media/images/hero/pbhbg.webp",
+      "sha256": "e8409a4a67ea9541c1e661e92d85d7eeb55e7b186a65d0bfbbfff950050760fc",
+      "bytes": 36898,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/psg.webp": {
+      "url": "https://advanintegrated.in/images/hero/psg.webp",
+      "file": "media/images/hero/psg.webp",
+      "sha256": "fed86a9d911a201817b108f2bd2a2a7ac5cb8b269691114b55272c8f91a02a93",
+      "bytes": 30908,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/raabg.webp": {
+      "url": "https://advanintegrated.in/images/hero/raabg.webp",
+      "file": "media/images/hero/raabg.webp",
+      "sha256": "45f0d105f5dec650e213f2bd2a973e3c88f59ed7e65fee44eacb4dce3778c1fa",
+      "bytes": 26720,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/retailbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/retailbg.webp",
+      "file": "media/images/hero/retailbg.webp",
+      "sha256": "c44a9d1f9cbcf60c5e8138a3c9b3cb877fd2290631cbdebebbfcd6bfdc140a6f",
+      "bytes": 29172,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/schoolbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/schoolbg.webp",
+      "file": "media/images/hero/schoolbg.webp",
+      "sha256": "e03724bceb5e264c103d7e4f5b3ffb61a0154cae13e7aa5bec3c3bf284f41bcf",
+      "bytes": 25076,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/shopbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/shopbg.webp",
+      "file": "media/images/hero/shopbg.webp",
+      "sha256": "17f6845ede641762678c208bb9919b87e374f576167b0e1ecc9d0f662ee349f4",
+      "bytes": 37474,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/skybg.webp": {
+      "url": "https://advanintegrated.in/images/hero/skybg.webp",
+      "file": "media/images/hero/skybg.webp",
+      "sha256": "4bca10c4860f17e124adffc864325cc688ef7d9367405a414df68f21e39897f0",
+      "bytes": 5470,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/society_activation.webp": {
+      "url": "https://advanintegrated.in/images/hero/society_activation.webp",
+      "file": "media/images/hero/society_activation.webp",
+      "sha256": "7ab122c073f8eec997da6859b3aa30eafb9171be5f4eeb891de10dc1d283efb3",
+      "bytes": 57314,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/tcabg.webp": {
+      "url": "https://advanintegrated.in/images/hero/tcabg.webp",
+      "file": "media/images/hero/tcabg.webp",
+      "sha256": "66c63f86644f8aa6f911654416c04e656618012712e9f803483f755f1c526890",
+      "bytes": 42806,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/trainbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/trainbg.webp",
+      "file": "media/images/hero/trainbg.webp",
+      "sha256": "a1879262c019f104b06fabd7ec74e1a8fef43389d057bcec0fc5939519d4ec1f",
+      "bytes": 35584,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/hero/workbg.webp": {
+      "url": "https://advanintegrated.in/images/hero/workbg.webp",
+      "file": "media/images/hero/workbg.webp",
+      "sha256": "efca61be20a84af1f4cfcd9546a8419eea48c3ffc548616fc4c086e0480f8aa3",
+      "bytes": 23688,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/interior-design.png": {
+      "url": "https://advanintegrated.in/images/interior-design.png",
+      "file": "media/images/interior-design.png",
+      "sha256": "8a4afcd3f91e31627a03bd8bf5ec86f320fb226b2bae98790e9da3e01630bd11",
+      "bytes": 2428,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/kiosk.png": {
+      "url": "https://advanintegrated.in/images/kiosk.png",
+      "file": "media/images/kiosk.png",
+      "sha256": "ae8cc654fd085ce6134772977922241b0961d96b2b02d10a8d2f3f7e5462b595",
+      "bytes": 3171,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/logo.png": {
+      "url": "https://advanintegrated.in/images/logo.png",
+      "file": "media/images/logo.png",
+      "sha256": "be2da18859cfbe657120b151f8142544ab6d54b1850d689e9ce6622c22f1d81c",
+      "bytes": 18899,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/mall.png": {
+      "url": "https://advanintegrated.in/images/mall.png",
+      "file": "media/images/mall.png",
+      "sha256": "b8ea2bfc7783d1019f67b54c7a6447258ff950f0dd02df2142b3285c2f6d99d7",
+      "bytes": 4217,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/merchandise.png": {
+      "url": "https://advanintegrated.in/images/merchandise.png",
+      "file": "media/images/merchandise.png",
+      "sha256": "86a38a0e75401dc0ec8349c67f7ddfd7537fed01de2358245fd13d52b1fb7bf8",
+      "bytes": 5077,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/multiuser.png": {
+      "url": "https://advanintegrated.in/images/multiuser.png",
+      "file": "media/images/multiuser.png",
+      "sha256": "09bcb77c96f2074e902a38fed84442b2a59aae214fb7b41a152fb6e2196085af",
+      "bytes": 5011,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/navigation.png": {
+      "url": "https://advanintegrated.in/images/navigation.png",
+      "file": "media/images/navigation.png",
+      "sha256": "b48e4fe6ee807e83d70190be066b7455722d7062f7fb437ac103739d48e3c3ab",
+      "bytes": 3498,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/office.png": {
+      "url": "https://advanintegrated.in/images/office.png",
+      "file": "media/images/office.png",
+      "sha256": "19d877e3358255c3c4ff351cfd813331ce70936647a026df81ea7f10e4f3de9e",
+      "bytes": 3764,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/phone.png": {
+      "url": "https://advanintegrated.in/images/phone.png",
+      "file": "media/images/phone.png",
+      "sha256": "62c2e90cd62a6a50ce5f9417f915345bf65a2f04f2a20580f50f56753edc3a3a",
+      "bytes": 3716,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/portfolio/1-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/1-1-400x284.webp",
+      "file": "media/images/portfolio/1-1-400x284.webp",
+      "sha256": "0c0331c6292e0fde373de88ace9db03f928d19c79143f78ca0290fd352b79a93",
+      "bytes": 20024,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Brand activation and outdoor advertising project"
+    },
+    "https://advanintegrated.in/images/portfolio/1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/1-400x284.webp",
+      "file": "media/images/portfolio/1-400x284.webp",
+      "sha256": "f906a162d0706c7245adfe87b17198860cf42591cc97d55558f918dc850baf29",
+      "bytes": 14632,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Brand activation and event management project"
+    },
+    "https://advanintegrated.in/images/portfolio/10-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/10-400x284.webp",
+      "file": "media/images/portfolio/10-400x284.webp",
+      "sha256": "67315d445ca948d9c9d0ba79b21c0c115be594b1f7e31d638e51b7bb22be5151",
+      "bytes": 10118,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Corporate event and brand activation project"
+    },
+    "https://advanintegrated.in/images/portfolio/11-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/11-400x284.webp",
+      "file": "media/images/portfolio/11-400x284.webp",
+      "sha256": "95565f092d6592a930d510df80d8c8bab411b4f81e70fd4f383f3ac665fbe61b",
+      "bytes": 11004,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Corporate event and promotional branding project"
+    },
+    "https://advanintegrated.in/images/portfolio/2-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/2-1-400x284.webp",
+      "file": "media/images/portfolio/2-1-400x284.webp",
+      "sha256": "f28a5b152d5b5e6fc2c62c80101d29d89a51811c6aad20a24eeb100583b8c27c",
+      "bytes": 17094,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Outdoor advertising and brand promotion project"
+    },
+    "https://advanintegrated.in/images/portfolio/2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/2-400x284.webp",
+      "file": "media/images/portfolio/2-400x284.webp",
+      "sha256": "3b541facc7909f3e2ca2d493e284b3de7ad5c43539a228ad4243c79bd1d76c8c",
+      "bytes": 18926,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Corporate branding and event activation project"
+    },
+    "https://advanintegrated.in/images/portfolio/3-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/3-1-400x284.webp",
+      "file": "media/images/portfolio/3-1-400x284.webp",
+      "sha256": "57829ad755379be7a2af99bdf8b99d45a89b7d35657dc5158df42a857aa1a4b2",
+      "bytes": 24566,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Retail advertising and brand activation project"
+    },
+    "https://advanintegrated.in/images/portfolio/3-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/3-400x284.webp",
+      "file": "media/images/portfolio/3-400x284.webp",
+      "sha256": "8b05d36e3b316b5861f3070402a24ceefd7f0e6680162bcefd1988404dadec8d",
+      "bytes": 10712,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Corporate event branding project by AD Vantage Integrated"
+    },
+    "https://advanintegrated.in/images/portfolio/3m-car-care-2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/3m-car-care-2-400x284.webp",
+      "file": "media/images/portfolio/3m-car-care-2-400x284.webp",
+      "sha256": "64d04f2582c8d4150b839ef7681ec93bf503993db0b82f016c533761e3193665",
+      "bytes": 11644,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "3M Car Care promotional branding project"
+    },
+    "https://advanintegrated.in/images/portfolio/4-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/4-1-400x284.webp",
+      "file": "media/images/portfolio/4-1-400x284.webp",
+      "sha256": "18108c3d7024d2de3ffec93fe983d1db0f0e49c278902920787aaebad6b09b4b",
+      "bytes": 25526,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Brand promotion and event display"
+    },
+    "https://advanintegrated.in/images/portfolio/4-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/4-400x284.webp",
+      "file": "media/images/portfolio/4-400x284.webp",
+      "sha256": "37ac184a3f569a7253c5bc54433478598e9f12345518470b10ccc49a87f12636",
+      "bytes": 7484,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Event management and promotional branding project"
+    },
+    "https://advanintegrated.in/images/portfolio/5-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/5-1-400x284.webp",
+      "file": "media/images/portfolio/5-1-400x284.webp",
+      "sha256": "057b7da5560e888c6021a140ae1aec66d32462822ed8828f787e537d6e454ac4",
+      "bytes": 24442,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Outdoor advertising and marketing campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/6-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/6-1-400x284.webp",
+      "file": "media/images/portfolio/6-1-400x284.webp",
+      "sha256": "047977bba6d2d1ee6d9ae032cf48cd013e21cd16366277306e29d8d6071e4233",
+      "bytes": 22978,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Corporate branding and promotional campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/7-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/7-1-400x284.webp",
+      "file": "media/images/portfolio/7-1-400x284.webp",
+      "sha256": "67a369bd29ef17775aaad44b5f1276b0f2c4ff21542e707c2b0708d7577d9411",
+      "bytes": 25658,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Retail branding and advertising project"
+    },
+    "https://advanintegrated.in/images/portfolio/9-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/9-400x284.webp",
+      "file": "media/images/portfolio/9-400x284.webp",
+      "sha256": "fe34827745a7251332ae6caf3f330b73e769037791d440cbfed8e548d886cabe",
+      "bytes": 15504,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Corporate event branding project"
+    },
+    "https://advanintegrated.in/images/portfolio/Bus-branding-Service-done-by-AD-Vantage-Integrated-Marketing-for-SARADA-KRISHNA-HOMEOPATHIC-MEDICAL-COLLEGE-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Bus-branding-Service-done-by-AD-Vantage-Integrated-Marketing-for-SARADA-KRISHNA-HOMEOPATHIC-MEDICAL-COLLEGE-400x284.webp",
+      "file": "media/images/portfolio/Bus-branding-Service-done-by-AD-Vantage-Integrated-Marketing-for-SARADA-KRISHNA-HOMEOPATHIC-MEDICAL-COLLEGE-400x284.webp",
+      "sha256": "35e38b481487dadbe5455e9c7e93d4f9f370843871d58ec12a8484e96af185b9",
+      "bytes": 28066,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Sarada Krishna Homeopathic Medical College bus branding"
+    },
+    "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-1-400x284.webp",
+      "file": "media/images/portfolio/Continental-_Corporate-Event-MICE-Event-1-400x284.webp",
+      "sha256": "d9775d564790359e6b9bf46b4f7f57a262f238f385c1292a3089bdb2e7b9c958",
+      "bytes": 14880,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Continental corporate MICE event"
+    },
+    "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-400x284.webp",
+      "file": "media/images/portfolio/Continental-_Corporate-Event-MICE-Event-400x284.webp",
+      "sha256": "acb2a4076f0df1a2ffcc315916c6ee084c5a2c40ddf370b07fd972aa6eac3d58",
+      "bytes": 17124,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Continental corporate event management"
+    },
+    "https://advanintegrated.in/images/portfolio/Digital-display-in-apartments-service-done-by-advantage-integrated-marketing-for-glampies-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Digital-display-in-apartments-service-done-by-advantage-integrated-marketing-for-glampies-400x284.webp",
+      "file": "media/images/portfolio/Digital-display-in-apartments-service-done-by-advantage-integrated-marketing-for-glampies-400x284.webp",
+      "sha256": "ed6df945a9ebfcdbf704d9b498faf3d4c37cee0408a49b9759a4ff5d8cdbc843",
+      "bytes": 20900,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Glampies digital display advertising in residential apartments"
+    },
+    "https://advanintegrated.in/images/portfolio/GK-Shampoo_display-ads-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/GK-Shampoo_display-ads-400x284.webp",
+      "file": "media/images/portfolio/GK-Shampoo_display-ads-400x284.webp",
+      "sha256": "d9183d3d1942aa4dad0b953647e31d5c8a5679e2d55be6b777a7c0fe13ec64de",
+      "bytes": 7680,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "GK Shampoo indoor display advertising"
+    },
+    "https://advanintegrated.in/images/portfolio/Harman_Store-Launch-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Harman_Store-Launch-400x284.webp",
+      "file": "media/images/portfolio/Harman_Store-Launch-400x284.webp",
+      "sha256": "73fb4edc8b7597abfe878315fa264c0ddc62ecac133d364942c4d6ba61093c6e",
+      "bytes": 23122,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Harman store launch branding and activation"
+    },
+    "https://advanintegrated.in/images/portfolio/Harman_Store-Launch2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Harman_Store-Launch2-400x284.webp",
+      "file": "media/images/portfolio/Harman_Store-Launch2-400x284.webp",
+      "sha256": "c03187abf783db95cfc823cba4e711bc8ce1604086f5eb892d89f53232dd50df",
+      "bytes": 23240,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Harman retail store launch event"
+    },
+    "https://advanintegrated.in/images/portfolio/Hear_Zap-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Hear_Zap-400x284.webp",
+      "file": "media/images/portfolio/Hear_Zap-400x284.webp",
+      "sha256": "ef4da6017ae57c8a2130e0e8cb125c619e8549ef1e81ea16e7363a5b2e1d0580",
+      "bytes": 20376,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "HearZap brand promotion and advertising display"
+    },
+    "https://advanintegrated.in/images/portfolio/India-Woods_Outdoor-Ads-Transit-Advertisement-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/India-Woods_Outdoor-Ads-Transit-Advertisement-400x284.webp",
+      "file": "media/images/portfolio/India-Woods_Outdoor-Ads-Transit-Advertisement-400x284.webp",
+      "sha256": "9a32b01176016e86d73e4ebbcf148a8a3c663b774f177b3d5a627d6343c9c264",
+      "bytes": 25420,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Indiawood transit advertising campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-1-400x284.webp",
+      "file": "media/images/portfolio/India-wood_-Outdoor-ads-Hoarding-1-400x284.webp",
+      "sha256": "4ffa8824a3921f139a43c51f70dd17c629e920cc1fb40168028263f69185b366",
+      "bytes": 25722,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Indiawood outdoor hoarding advertising"
+    },
+    "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-400x284.webp",
+      "file": "media/images/portfolio/India-wood_-Outdoor-ads-Hoarding-400x284.webp",
+      "sha256": "1294084101f2c96b832d23fa163bc01f28f9818bd5185a6c2aef17319728a107",
+      "bytes": 8300,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Indiawood outdoor advertising hoarding"
+    },
+    "https://advanintegrated.in/images/portfolio/JBL_Lit-Flange-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/JBL_Lit-Flange-400x284.webp",
+      "file": "media/images/portfolio/JBL_Lit-Flange-400x284.webp",
+      "sha256": "376ec40982158c1672dbc1ae7f925319786504c4ad16bea04df9b0d26650ac53",
+      "bytes": 21976,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "JBL illuminated flange signage and branding"
+    },
+    "https://advanintegrated.in/images/portfolio/Outdoor-advertising-for-Hikoki-done-by-ad-vantage-integrated-marketing-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Outdoor-advertising-for-Hikoki-done-by-ad-vantage-integrated-marketing-1-400x284.webp",
+      "file": "media/images/portfolio/Outdoor-advertising-for-Hikoki-done-by-ad-vantage-integrated-marketing-1-400x284.webp",
+      "sha256": "fd4de23fbbdefc20811881789910301f66568d94ea3a0d4fecbcdae4f9c8cb96",
+      "bytes": 28334,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Hikoki outdoor advertising campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/Promotional-campaign-service-done-by-advantage-integrated-marketing-for-Parimatch-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Promotional-campaign-service-done-by-advantage-integrated-marketing-for-Parimatch-400x284.webp",
+      "file": "media/images/portfolio/Promotional-campaign-service-done-by-advantage-integrated-marketing-for-Parimatch-400x284.webp",
+      "sha256": "93bdb534e3fc735377ae6738d7450d14aaf72b5641b3a36c6f4084a76cfb314c",
+      "bytes": 15534,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Parimatch promotional campaign by AD Vantage Integrated"
+    },
+    "https://advanintegrated.in/images/portfolio/Raymond_Corporate-Event-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Raymond_Corporate-Event-400x284.webp",
+      "file": "media/images/portfolio/Raymond_Corporate-Event-400x284.webp",
+      "sha256": "22bfae3a4bb55ab9c23823364a23953f9011145603221b7155902dfa86552b84",
+      "bytes": 15596,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Raymond corporate event management"
+    },
+    "https://advanintegrated.in/images/portfolio/Raymond__Corporate-event-Store-Launch1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Raymond__Corporate-event-Store-Launch1-400x284.webp",
+      "file": "media/images/portfolio/Raymond__Corporate-event-Store-Launch1-400x284.webp",
+      "sha256": "aa0d51d71fa6661349e37e7b1180c0eaaa970f08f9879263c2d3ff96256664bc",
+      "bytes": 31668,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Raymond corporate event and store launch"
+    },
+    "https://advanintegrated.in/images/portfolio/Raymond_store-launch-in-mall-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Raymond_store-launch-in-mall-400x284.webp",
+      "file": "media/images/portfolio/Raymond_store-launch-in-mall-400x284.webp",
+      "sha256": "02ee92c04301a8aa95ddf1d3bf9c4b6fadc22b29f8d31d942cf50f7462b47ad4",
+      "bytes": 22990,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Raymond retail store launch in a shopping mall"
+    },
+    "https://advanintegrated.in/images/portfolio/Revolt_indoor-display-ads-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Revolt_indoor-display-ads-400x284.webp",
+      "file": "media/images/portfolio/Revolt_indoor-display-ads-400x284.webp",
+      "sha256": "6507d7f0beaef153e7371ee8c3e1bd912608dc45e16376f75a11c6fa35930d96",
+      "bytes": 15770,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Revolt indoor display advertising campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-2-400x284.webp",
+      "file": "media/images/portfolio/Seagate_Corporate-event-Dealer-meet-2-400x284.webp",
+      "sha256": "7f880891447075967d3a22bbe8040721b7458743898c010e8727c0df3b6e3e21",
+      "bytes": 21088,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate corporate dealer meet event setup"
+    },
+    "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-400x284.webp",
+      "file": "media/images/portfolio/Seagate_Corporate-event-Dealer-meet-400x284.webp",
+      "sha256": "d4e7678cdd458a64c72da447ab924baae02962b2e540fac2d0f3366f7d8004f9",
+      "bytes": 18998,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate corporate dealer meet event"
+    },
+    "https://advanintegrated.in/images/portfolio/Seagate_Dealers-Meet-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Seagate_Dealers-Meet-400x284.webp",
+      "file": "media/images/portfolio/Seagate_Dealers-Meet-400x284.webp",
+      "sha256": "74160dbb6fba245fca1fa14b4248372b6e93f5ce3b103763a8e1a77c4aaed85b",
+      "bytes": 21670,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate dealers meet event management"
+    },
+    "https://advanintegrated.in/images/portfolio/Seagate_Event-Management-2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Seagate_Event-Management-2-400x284.webp",
+      "file": "media/images/portfolio/Seagate_Event-Management-2-400x284.webp",
+      "sha256": "dcec50c2881c322dc1db842f1da204aca4a3321db3510f7fb439b37f4aca9ff4",
+      "bytes": 19770,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate corporate event management"
+    },
+    "https://advanintegrated.in/images/portfolio/Seagate_MICE-Event-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/Seagate_MICE-Event-400x284.webp",
+      "file": "media/images/portfolio/Seagate_MICE-Event-400x284.webp",
+      "sha256": "204c9abeabbd155200c15aa1c4225dabc51928647d7ca39e1d639d287a70a23e",
+      "bytes": 12380,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate MICE event management and corporate event"
+    },
+    "https://advanintegrated.in/images/portfolio/citi-bank-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/citi-bank-1-400x284.webp",
+      "file": "media/images/portfolio/citi-bank-1-400x284.webp",
+      "sha256": "41d38cb655c6637618f91b940f623922fa11af44fda15f4c96088d080bc23757",
+      "bytes": 15444,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Citi Bank advertising and branding campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/corporate-conference-seagate-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/corporate-conference-seagate-400x284.webp",
+      "file": "media/images/portfolio/corporate-conference-seagate-400x284.webp",
+      "sha256": "43e5c53d76ac8844573fa7ceee250fd918f3e15ab2072bd0bfbc8ef643cdccd9",
+      "bytes": 23098,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate corporate conference event"
+    },
+    "https://advanintegrated.in/images/portfolio/corporate-event-management-done-by-advantage-integrated-marketing-for-ntt-security-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/corporate-event-management-done-by-advantage-integrated-marketing-for-ntt-security-400x284.webp",
+      "file": "media/images/portfolio/corporate-event-management-done-by-advantage-integrated-marketing-for-ntt-security-400x284.webp",
+      "sha256": "fd4d532de0c99f5df5c430513f0634963b7cb350157fa1886af655f7670c420e",
+      "bytes": 20736,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "NTT Security corporate event management by AD Vantage Integrated"
+    },
+    "https://advanintegrated.in/images/portfolio/godrej-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/godrej-1-400x284.webp",
+      "file": "media/images/portfolio/godrej-1-400x284.webp",
+      "sha256": "c04f54a14b4d6d73ebfb9e1959b22e8233d9506e935496bfec64133b6c88fdd5",
+      "bytes": 15424,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Godrej brand promotion and advertising project"
+    },
+    "https://advanintegrated.in/images/portfolio/hewlett-packard-enterprise-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/hewlett-packard-enterprise-1-400x284.webp",
+      "file": "media/images/portfolio/hewlett-packard-enterprise-1-400x284.webp",
+      "sha256": "6ee5a8e7105e273ba34a5054afbdea2a3b85ce354a4440ddbe21670a87f3218d",
+      "bytes": 23912,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Hewlett Packard Enterprise brand activation project"
+    },
+    "https://advanintegrated.in/images/portfolio/hoarding-outdoor-advertising-done-for-karunya-university-by-ad-vantage-integrated-marketing-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/hoarding-outdoor-advertising-done-for-karunya-university-by-ad-vantage-integrated-marketing-400x284.webp",
+      "file": "media/images/portfolio/hoarding-outdoor-advertising-done-for-karunya-university-by-ad-vantage-integrated-marketing-400x284.webp",
+      "sha256": "71c7a20ff5b46ecb2f65971d199607ec153bd5ff8f6a21b26afba212c854b852",
+      "bytes": 21816,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Karunya University outdoor hoarding advertising"
+    },
+    "https://advanintegrated.in/images/portfolio/hogar-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/hogar-1-400x284.webp",
+      "file": "media/images/portfolio/hogar-1-400x284.webp",
+      "sha256": "56e136554af6d761eb6d67d47ccb53dc92b04ec6cc98eb967f3019fe9f24e75b",
+      "bytes": 11944,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Hogar branding and promotional campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/hogar-2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/hogar-2-400x284.webp",
+      "file": "media/images/portfolio/hogar-2-400x284.webp",
+      "sha256": "5ba58bf54d02106b04eb793e97f9c02cb7b03da2b07346a4ad60120ed7488c45",
+      "bytes": 21804,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Hogar outdoor branding and advertising project"
+    },
+    "https://advanintegrated.in/images/portfolio/home-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/home-1-400x284.webp",
+      "file": "media/images/portfolio/home-1-400x284.webp",
+      "sha256": "54ffbdf847a13a49caa31fbf50fb1d870eaee525c32be657784a38e13dd60efd",
+      "bytes": 19940,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Home branding and promotional campaign project"
+    },
+    "https://advanintegrated.in/images/portfolio/indoor-ad-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/indoor-ad-1-400x284.webp",
+      "file": "media/images/portfolio/indoor-ad-1-400x284.webp",
+      "sha256": "3fa1f2ebaaca798133b25d08f60b4240ae41ac7f2ebca69dd8290ad87cc2d75c",
+      "bytes": 8816,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Indoor advertising display and brand promotion"
+    },
+    "https://advanintegrated.in/images/portfolio/indoor-ad-revolt-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/indoor-ad-revolt-400x284.webp",
+      "file": "media/images/portfolio/indoor-ad-revolt-400x284.webp",
+      "sha256": "3f4c237b74de92c983ca40dc799169ad725c2b67dd66ac0d8ef4b865011c0d8a",
+      "bytes": 21974,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Revolt indoor advertising and promotional display"
+    },
+    "https://advanintegrated.in/images/portfolio/indoor-ads-standee-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/indoor-ads-standee-400x284.webp",
+      "file": "media/images/portfolio/indoor-ads-standee-400x284.webp",
+      "sha256": "bf3d19c8230d87673b20e7f8e332db2e9de80fcc7407afdcc6f0a55880de833b",
+      "bytes": 14758,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Indoor advertising standee display"
+    },
+    "https://advanintegrated.in/images/portfolio/jbl-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/jbl-1-400x284.webp",
+      "file": "media/images/portfolio/jbl-1-400x284.webp",
+      "sha256": "1675abe45ad7ec178d12ae05a9062af1e972025ada6eff5c00ff24c1cc65cb4f",
+      "bytes": 11830,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "JBL indoor advertising and display branding"
+    },
+    "https://advanintegrated.in/images/portfolio/jbl-2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/jbl-2-400x284.webp",
+      "file": "media/images/portfolio/jbl-2-400x284.webp",
+      "sha256": "f770bac7bb6e6346f1012fc7afb92a96120534673658ca4c2a6f388d169c0b70",
+      "bytes": 7004,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "JBL promotional branding project"
+    },
+    "https://advanintegrated.in/images/portfolio/jbl-3-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/jbl-3-400x284.webp",
+      "file": "media/images/portfolio/jbl-3-400x284.webp",
+      "sha256": "5899853506ce83d9add3b29f67ffa3dad37e5ad2f6309d3e7eae5f11dc02ce07",
+      "bytes": 11022,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "JBL retail advertising and brand display"
+    },
+    "https://advanintegrated.in/images/portfolio/jbl-4-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/jbl-4-400x284.webp",
+      "file": "media/images/portfolio/jbl-4-400x284.webp",
+      "sha256": "4abf569cd794943ab25c883c49e542080e7f1ec60c01430f513d5262b42926f2",
+      "bytes": 13876,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "JBL retail branding and promotional display"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-10-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-10-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-10-400x284.webp",
+      "sha256": "eb527cb8cd2b7ee73ab8e1a2cbfd9c9526a8138c2f8763014836d3dcd55649c1",
+      "bytes": 12788,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo corporate promotional activity"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-11-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-11-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-11-400x284.webp",
+      "sha256": "37b95e33cd14166fb048357b0753631599c0a862b0fb06e260279159893bbd86",
+      "bytes": 15536,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo promotional event display"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-13-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-13-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-13-400x284.webp",
+      "sha256": "4fd63c91a14b206bebe0f913139b7348f41b06432d363a045cdddae2f097085d",
+      "bytes": 12316,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo corporate branding activation"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-3-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-3-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-3-400x284.webp",
+      "sha256": "da3936073dca775f8cc215d2894e86e13a907354f35672e55f84b15340b0cca0",
+      "bytes": 9160,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo brand promotion and event display"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-400x284.webp",
+      "sha256": "244ba22da4277421541051be0419476541f38bbf74884b2f142b1b6a261084a5",
+      "bytes": 9684,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo corporate branding project"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-6-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-6-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-6-400x284.webp",
+      "sha256": "4855b79a91c74e4c14d38c10c4a9231bde580c94c09ff90507b2256e9b98baf6",
+      "bytes": 16908,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo promotional branding display"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-8-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-8-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-8-400x284.webp",
+      "sha256": "edd05175ba96d11e78a72f88ef5ef7569ad0518414a76991ff96bcc9e9401464",
+      "bytes": 15046,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo event branding setup"
+    },
+    "https://advanintegrated.in/images/portfolio/mitutoyo-9-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/mitutoyo-9-400x284.webp",
+      "file": "media/images/portfolio/mitutoyo-9-400x284.webp",
+      "sha256": "b011d1e1839d8386a1df2d4aaa7e5993fdbf4980096f8d8210b0ee4102f2abaf",
+      "bytes": 17518,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Mitutoyo brand activation display"
+    },
+    "https://advanintegrated.in/images/portfolio/outdoor-ad-raymond-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/outdoor-ad-raymond-400x284.webp",
+      "file": "media/images/portfolio/outdoor-ad-raymond-400x284.webp",
+      "sha256": "c874174e64980438381a3a41dc7dd177027ba8a2841a1fba1eed10e641377be7",
+      "bytes": 11608,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Raymond outdoor advertising campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/outdoor-hoarding-service-done-by-advantage-integrated-marketing-for-indexplus-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/outdoor-hoarding-service-done-by-advantage-integrated-marketing-for-indexplus-400x284.webp",
+      "file": "media/images/portfolio/outdoor-hoarding-service-done-by-advantage-integrated-marketing-for-indexplus-400x284.webp",
+      "sha256": "76abda76e8577bf31dbe101d48ad5aa04aec9666432ba18c5fb1655a406a0c09",
+      "bytes": 22272,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Indexplus outdoor hoarding advertising campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/personalized-corporate-gifts-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/personalized-corporate-gifts-400x284.webp",
+      "file": "media/images/portfolio/personalized-corporate-gifts-400x284.webp",
+      "sha256": "3df3058ea222cb38aff91716fdd7b71204738e5ea5eeee7e93144b13b8fbf7a0",
+      "bytes": 14340,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Personalized corporate gifts and promotional merchandise"
+    },
+    "https://advanintegrated.in/images/portfolio/seagate-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/seagate-1-400x284.webp",
+      "file": "media/images/portfolio/seagate-1-400x284.webp",
+      "sha256": "b6a5366fac02c97ef9fc9c7186d48fe8d29f68a7a6439abda3277358ae6f457f",
+      "bytes": 10912,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate brand activation project"
+    },
+    "https://advanintegrated.in/images/portfolio/seagate-2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/seagate-2-400x284.webp",
+      "file": "media/images/portfolio/seagate-2-400x284.webp",
+      "sha256": "1b2a2fc5aadc39b60f8c26c357fb472480186381e79f910c619b95391c0aeb22",
+      "bytes": 21764,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate corporate branding and event project"
+    },
+    "https://advanintegrated.in/images/portfolio/seagate-4-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/seagate-4-400x284.webp",
+      "file": "media/images/portfolio/seagate-4-400x284.webp",
+      "sha256": "549661c39951e02ee44243013ab71327256c7d15678e9d68452345951ecfb2fe",
+      "bytes": 17920,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate promotional event display"
+    },
+    "https://advanintegrated.in/images/portfolio/seagate-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/seagate-400x284.webp",
+      "file": "media/images/portfolio/seagate-400x284.webp",
+      "sha256": "7539bbc7d45bca2fe56d66e776083cc887bf5c5717b8962c9f2e031520c4fb77",
+      "bytes": 22860,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Seagate corporate event branding"
+    },
+    "https://advanintegrated.in/images/portfolio/soch-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/soch-1-400x284.webp",
+      "file": "media/images/portfolio/soch-1-400x284.webp",
+      "sha256": "ff1ce36bcbb561b7c322d65e60f1a477529550aadea993204f61084509d85aeb",
+      "bytes": 21748,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Soch retail branding and store promotion"
+    },
+    "https://advanintegrated.in/images/portfolio/virgo-acp-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/virgo-acp-1-400x284.webp",
+      "file": "media/images/portfolio/virgo-acp-1-400x284.webp",
+      "sha256": "f276f99b137cfa28b5363340b64eb4dc6d2cb97d9034c8df97481e2c1a250a7e",
+      "bytes": 15288,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Virgo ACP branding and advertising display"
+    },
+    "https://advanintegrated.in/images/portfolio/yuva-1-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/yuva-1-400x284.webp",
+      "file": "media/images/portfolio/yuva-1-400x284.webp",
+      "sha256": "24fab4c82d9f61414ccba3ced402b21dbc4f72068790ed4b2b0fadae440a907d",
+      "bytes": 16882,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Yuva promotional branding campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/yuva-2-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/yuva-2-400x284.webp",
+      "file": "media/images/portfolio/yuva-2-400x284.webp",
+      "sha256": "f24b26375ebfda53aaea3cc16a2462711c184df8e94b32df9bf65dca958be973",
+      "bytes": 11118,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Yuva brand activation display"
+    },
+    "https://advanintegrated.in/images/portfolio/yuva-4-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/yuva-4-400x284.webp",
+      "file": "media/images/portfolio/yuva-4-400x284.webp",
+      "sha256": "ddb95ccf3a50f35746281ef5c545aa69c7c4f9764c521f5c6f8c0a27dfcfb603",
+      "bytes": 21964,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Yuva advertising and promotional campaign"
+    },
+    "https://advanintegrated.in/images/portfolio/yuva-400x284.webp": {
+      "url": "https://advanintegrated.in/images/portfolio/yuva-400x284.webp",
+      "file": "media/images/portfolio/yuva-400x284.webp",
+      "sha256": "36593de75a61d48b2994e687b4f0bbcbfea0f1842058f3c5b5ee585fdf92620d",
+      "bytes": 17928,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": "Yuva outdoor advertising and brand promotion"
+    },
+    "https://advanintegrated.in/images/product-positioning.png": {
+      "url": "https://advanintegrated.in/images/product-positioning.png",
+      "file": "media/images/product-positioning.png",
+      "sha256": "5f8c7db0b05eda4b7f97c24587af33e8834b938aeb581f547f7c26a35f065330",
+      "bytes": 14252,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/roadshow.png": {
+      "url": "https://advanintegrated.in/images/roadshow.png",
+      "file": "media/images/roadshow.png",
+      "sha256": "a27bc20c92ccad9c1f892c1cffb7a5479ba200f3dde39cc4221a9e3c68325817",
+      "bytes": 2987,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/run.png": {
+      "url": "https://advanintegrated.in/images/run.png",
+      "file": "media/images/run.png",
+      "sha256": "4f7058fd596a2a3597a266dba18acdaecc12032a326ef3932d207be532e90351",
+      "bytes": 3370,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now-3.webp": {
+      "url": "https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now-3.webp",
+      "file": "media/images/service/1-inshop-branding-services-all-across-india-reach-us-now-3.webp",
+      "sha256": "653c43240a4a34732d59ff50e3e3bf92991c88fb519e2fe3a05fb2486199d5a7",
+      "bytes": 138618,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp": {
+      "url": "https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp",
+      "file": "media/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp",
+      "sha256": "4d60688a7148b450961ab967f51b2193bef0d4c2a5388b491f6721cd62dbb362",
+      "bytes": 84410,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-2-e1697690808624.webp": {
+      "url": "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-2-e1697690808624.webp",
+      "file": "media/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-2-e1697690808624.webp",
+      "sha256": "c1bd84c18a14900233a3eaee9b2f8b292451f31e91baa4130aa84c8b9ecd9bbd",
+      "bytes": 40228,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-3-e1697690914757.webp": {
+      "url": "https://advanintegrated.in/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-3-e1697690914757.webp",
+      "file": "media/images/service/An-image-of-Metro-Branding-done-for-Lee-menswear-by-advantage-integrated-marketing-3-e1697690914757.webp",
+      "sha256": "0d841eba41604793b2b857a6ed1f0494918f61e25afe089fe1c07c726a46a731",
+      "bytes": 29584,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/Ground-Activation-Services.webp": {
+      "url": "https://advanintegrated.in/images/service/Ground-Activation-Services.webp",
+      "file": "media/images/service/Ground-Activation-Services.webp",
+      "sha256": "9067bcfe67de860de29e92c50d7fd4e118245d578877a5503fd33eefa691eb9d",
+      "bytes": 46946,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/Land-2@4x.webp": {
+      "url": "https://advanintegrated.in/images/service/Land-2@4x.webp",
+      "file": "media/images/service/Land-2-4x.webp",
+      "sha256": "71a2de12aabde6c370f57afd3247203abbd3c2de1f57615363be12ac05c074d2",
+      "bytes": 126614,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/Loyalty-programme-%e2%80%93-is-it-effective-in-retaining-customers.webp": {
+      "url": "https://advanintegrated.in/images/service/Loyalty-programme-%e2%80%93-is-it-effective-in-retaining-customers.webp",
+      "file": "media/images/service/Loyalty-programme-is-it-effective-in-retaining-customers.webp",
+      "sha256": "d7b9042001df0c1f67c77d41da833fcd07a0a0059f2e66e2e4a980f076f5932d",
+      "bytes": 16402,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/Retail-Branding-Web.webp": {
+      "url": "https://advanintegrated.in/images/service/Retail-Branding-Web.webp",
+      "file": "media/images/service/Retail-Branding-Web.webp",
+      "sha256": "b1f6205efb9345126a5758e4ccaa0353c54e5aefaa53f15d5ce0bad14689b522",
+      "bytes": 16658,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services-4.webp": {
+      "url": "https://advanintegrated.in/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services-4.webp",
+      "file": "media/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services-4.webp",
+      "sha256": "d0d87db263ee2faedc1914862326e82c28917cc011390cd8462f5f70d9c3bc22",
+      "bytes": 100020,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services.webp": {
+      "url": "https://advanintegrated.in/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services.webp",
+      "file": "media/images/service/ad-vantage-pan-india-no-parking-boards-advertising-services.webp",
+      "sha256": "aaa6e1c4548c731bc1b700f7f2b4e9cc90554d2f0359e8ee2700ce5af98d3b04",
+      "bytes": 41074,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad-vantage-retail-branding-agency-india.webp": {
+      "url": "https://advanintegrated.in/images/service/ad-vantage-retail-branding-agency-india.webp",
+      "file": "media/images/service/ad-vantage-retail-branding-agency-india.webp",
+      "sha256": "e2bf49f5d9a2dada4025e8b6513fe54d3c03dcdcc962658cbf28d53bc44aae85",
+      "bytes": 41278,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer-1.webp": {
+      "url": "https://advanintegrated.in/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer-1.webp",
+      "file": "media/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer-1.webp",
+      "sha256": "bd60b03c022a508a7472d84d012968787631ca3138501b01796ee1645a3661f6",
+      "bytes": 19156,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer.webp": {
+      "url": "https://advanintegrated.in/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer.webp",
+      "file": "media/images/service/ad-vantage-skywalks-advertising-your-marketing-game-changer.webp",
+      "sha256": "59dff75a2e2588b56d0085d18226cbaa3f902bfd4468ec26e25bf7fd94d06d1e",
+      "bytes": 10802,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore-3.webp": {
+      "url": "https://advanintegrated.in/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore-3.webp",
+      "file": "media/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore-3.webp",
+      "sha256": "a6b08750bca34b09ce9dc362fa0a6e5b4d037550b80865c7327fa9381b02a4cb",
+      "bytes": 261338,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore.webp": {
+      "url": "https://advanintegrated.in/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore.webp",
+      "file": "media/images/service/ad-vantage-the-best-mall-activation-agency-in-bangalore.webp",
+      "sha256": "d13f6150f36885be56bbe92fd12aa5e1cf195d1a4171e738f69eab2f45944c32",
+      "bytes": 33366,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ad_contnet.png": {
+      "url": "https://advanintegrated.in/images/service/ad_contnet.png",
+      "file": "media/images/service/ad_contnet.png",
+      "sha256": "dbfa6081ab9886171b641ff4ba71dbea936ce54ec11f844b4d42343ed5df6a06",
+      "bytes": 4143,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/advan-retail-branding-agency.webp": {
+      "url": "https://advanintegrated.in/images/service/advan-retail-branding-agency.webp",
+      "file": "media/images/service/advan-retail-branding-agency.webp",
+      "sha256": "e379f28c54a40a07ee9990e0df5555bd185ab8bea2c6dc2d769a37921585ac04",
+      "bytes": 19770,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-2.webp": {
+      "url": "https://advanintegrated.in/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-2.webp",
+      "file": "media/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-2.webp",
+      "sha256": "76540d4bf34b2f402f3471bb1a452cf233e74faa8f5711f1a98b463e33a78120",
+      "bytes": 90964,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-3.webp": {
+      "url": "https://advanintegrated.in/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-3.webp",
+      "file": "media/images/service/advertise-smart-with-ad-vantages-tricycle-ads-in-bangalore-3.webp",
+      "sha256": "ba0af19854031458ac1f004ef4c1b7299c793429bf0930ed0e9cc46403534fd0",
+      "bytes": 85290,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage-1.webp": {
+      "url": "https://advanintegrated.in/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage-1.webp",
+      "file": "media/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage-1.webp",
+      "sha256": "7f2a08d44880f3c96d7134ab88428b63ca0f4d87e07829c9dcd6203bda075000",
+      "bytes": 79400,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage.webp": {
+      "url": "https://advanintegrated.in/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage.webp",
+      "file": "media/images/service/affordable-digital-signage-ads-for-your-brand-ad-vantage.webp",
+      "sha256": "4f9225c0c2eafaf5b0788c357d1d24f8d153d92d7fa5f272da1b4b81efb967ef",
+      "bytes": 60852,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/airportad.png": {
+      "url": "https://advanintegrated.in/images/service/airportad.png",
+      "file": "media/images/service/airportad.png",
+      "sha256": "df715c45a304aca8756e8ec1f8f0e354addfd98d4cf7fef64a7fa9d4baf30c73",
+      "bytes": 4274,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/auto-rickshaw-advertising-agency-with-all-india-services.webp": {
+      "url": "https://advanintegrated.in/images/service/auto-rickshaw-advertising-agency-with-all-india-services.webp",
+      "file": "media/images/service/auto-rickshaw-advertising-agency-with-all-india-services.webp",
+      "sha256": "4022a2d1a7d02604d9259984193fafeb379faec1ada2208473bfd5b777794e32",
+      "bytes": 73414,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/auto-rickshaw-advertising-agency-with-all-india-services1.webp": {
+      "url": "https://advanintegrated.in/images/service/auto-rickshaw-advertising-agency-with-all-india-services1.webp",
+      "file": "media/images/service/auto-rickshaw-advertising-agency-with-all-india-services1.webp",
+      "sha256": "b2a0b7dfc2b8d8c064bb0ac9fff61a690b237da4f589cc86f7fe80762f765bb7",
+      "bytes": 39876,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/best-feet-on-street-marketing-services-in-india-1.webp": {
+      "url": "https://advanintegrated.in/images/service/best-feet-on-street-marketing-services-in-india-1.webp",
+      "file": "media/images/service/best-feet-on-street-marketing-services-in-india-1.webp",
+      "sha256": "5ae1c86c6174ae7259f18e96b0f775b6027a4af767ed53c7a5772d34806ea607",
+      "bytes": 51174,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/best-feet-on-street-marketing-services-in-india.webp": {
+      "url": "https://advanintegrated.in/images/service/best-feet-on-street-marketing-services-in-india.webp",
+      "file": "media/images/service/best-feet-on-street-marketing-services-in-india.webp",
+      "sha256": "25e2db0ab9c178f4522b694bead2e2eb6306ac7474f7fb7dcedc87d5a511650c",
+      "bytes": 60482,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-1.webp": {
+      "url": "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-1.webp",
+      "file": "media/images/service/best-flyerpamphlet-distribution-services-in-bangalore-1.webp",
+      "sha256": "af2b5cce2bea70a8cfc4c42aada66a4fefc455eadbad76145d0c30f922fcf062",
+      "bytes": 54988,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-2.webp": {
+      "url": "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-2.webp",
+      "file": "media/images/service/best-flyerpamphlet-distribution-services-in-bangalore-2.webp",
+      "sha256": "331a39754ba6b95f66d07a733c351d6db471a6db4f20234ad20088f2158c1976",
+      "bytes": 283224,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-4.webp": {
+      "url": "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-4.webp",
+      "file": "media/images/service/best-flyerpamphlet-distribution-services-in-bangalore-4.webp",
+      "sha256": "1cd444803a95ecb1d999bf6deb33aba24bef7f1c871d48952771dc5a51c2704b",
+      "bytes": 22684,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-5.webp": {
+      "url": "https://advanintegrated.in/images/service/best-flyerpamphlet-distribution-services-in-bangalore-5.webp",
+      "file": "media/images/service/best-flyerpamphlet-distribution-services-in-bangalore-5.webp",
+      "sha256": "6b9616719f4049603be11f40cb2d8d7ff9a7f2e1d2b6cb0decc9634d7bb8f5a0",
+      "bytes": 88094,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage-1.webp": {
+      "url": "https://advanintegrated.in/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage-1.webp",
+      "file": "media/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage-1.webp",
+      "sha256": "a5d4944cfcb0dae87fb2464072728aba1bccef0de3ac4bde1906d071f611cf48",
+      "bytes": 20608,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage.webp": {
+      "url": "https://advanintegrated.in/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage.webp",
+      "file": "media/images/service/bus-shelter-advertising-in-india-at-best-rates-i-ad-vantage.webp",
+      "sha256": "4bae44e64a8627ee487d28bd02294cd51a71d4fea81e21dbba1eadbed873709a",
+      "bytes": 29138,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/busshelter.png": {
+      "url": "https://advanintegrated.in/images/service/busshelter.png",
+      "file": "media/images/service/busshelter.png",
+      "sha256": "ae7bb0c7e78d4e2d69c7daa169b9f28f148c77efa6bcd0337d7adde64173b967",
+      "bytes": 2499,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/cab-advertising-services-anywhere-in-india-connect-with-us-2.webp": {
+      "url": "https://advanintegrated.in/images/service/cab-advertising-services-anywhere-in-india-connect-with-us-2.webp",
+      "file": "media/images/service/cab-advertising-services-anywhere-in-india-connect-with-us-2.webp",
+      "sha256": "44ec8251ce4169169a112fe568fae4674cac446605c1eb4b78f30fc8ba807dd2",
+      "bytes": 56064,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/cab-advertising-services-anywhere-in-india-connect-with-us.webp": {
+      "url": "https://advanintegrated.in/images/service/cab-advertising-services-anywhere-in-india-connect-with-us.webp",
+      "file": "media/images/service/cab-advertising-services-anywhere-in-india-connect-with-us.webp",
+      "sha256": "7be8804433d41e7fbdc026be2b5d4a7e3d99d1432a5f97358c822885bac36cea",
+      "bytes": 99600,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/captivate-client-engagement-with-the-best-digital-activations-1.webp": {
+      "url": "https://advanintegrated.in/images/service/captivate-client-engagement-with-the-best-digital-activations-1.webp",
+      "file": "media/images/service/captivate-client-engagement-with-the-best-digital-activations-1.webp",
+      "sha256": "5a82a961bc7842dfba031386d147956a73833d6349056deb62333e6d20dad31c",
+      "bytes": 73570,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/captivate-client-engagement-with-the-best-digital-activations-2.webp": {
+      "url": "https://advanintegrated.in/images/service/captivate-client-engagement-with-the-best-digital-activations-2.webp",
+      "file": "media/images/service/captivate-client-engagement-with-the-best-digital-activations-2.webp",
+      "sha256": "acca54cc7aecabc695ffbfcf43f35f5bab30f49eab6ad173582849bb7bd0da29",
+      "bytes": 85086,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india-6.webp": {
+      "url": "https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india-6.webp",
+      "file": "media/images/service/classy-exhibition-venue-branding-services-in-india-6.webp",
+      "sha256": "86d0bb3d981f2d015d5973e371f468e1ca375fc9553f8f665de77a4aed27ba6c",
+      "bytes": 238350,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp": {
+      "url": "https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp",
+      "file": "media/images/service/classy-exhibition-venue-branding-services-in-india.webp",
+      "sha256": "415d874662a697d0019a7f86bc39ea7841d778b7274c2afe8d20a4db4c29db99",
+      "bytes": 150948,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/creative-experimental-marketing-events-to-boost-your-sales-1.webp": {
+      "url": "https://advanintegrated.in/images/service/creative-experimental-marketing-events-to-boost-your-sales-1.webp",
+      "file": "media/images/service/creative-experimental-marketing-events-to-boost-your-sales-1.webp",
+      "sha256": "5d8b96ec385eb7e6d2ea488e8e8b975536f365da6b2f509293b074836d820151",
+      "bytes": 405890,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/creative-experimental-marketing-events-to-boost-your-sales.webp": {
+      "url": "https://advanintegrated.in/images/service/creative-experimental-marketing-events-to-boost-your-sales.webp",
+      "file": "media/images/service/creative-experimental-marketing-events-to-boost-your-sales.webp",
+      "sha256": "8393e6bba125b3273034889bfcf95a2d0745720e91ef8e00aea2b2f8677e6b6b",
+      "bytes": 73200,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/digiooh.png": {
+      "url": "https://advanintegrated.in/images/service/digiooh.png",
+      "file": "media/images/service/digiooh.png",
+      "sha256": "b15ccc276f926a2e3f2b2d7fc9bab2ac3cdab1af45c5c8e05b0953fe36e506eb",
+      "bytes": 3450,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-1.webp": {
+      "url": "https://advanintegrated.in/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-1.webp",
+      "file": "media/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-1.webp",
+      "sha256": "177398a78dc18bee78bb47cf8b2c23c0bad536aedd3c6d44818266b7c43dd9dc",
+      "bytes": 37200,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-4.webp": {
+      "url": "https://advanintegrated.in/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-4.webp",
+      "file": "media/images/service/digital-ooh-ads-at-the-best-prices-contact-ad-vantage-4.webp",
+      "sha256": "26eb829125cc78e55c498d3237c09fe98e2063f97d9b7cebac18c54007ece287",
+      "bytes": 178764,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10258.webp": {
+      "url": "https://advanintegrated.in/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10258.webp",
+      "file": "media/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10258.webp",
+      "sha256": "8a21907e25ad5d7fe81b768422665f4065d8979682a0fa34b05781763aad0a23",
+      "bytes": 10260,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10259.webp": {
+      "url": "https://advanintegrated.in/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10259.webp",
+      "file": "media/images/service/drive-your-sales-up-with-petrol-bunk-ads-91-86108-10259.webp",
+      "sha256": "81c40fadae31d52dba90f309fbbcfaca75d214adb44049c08189afd3029c0239",
+      "bytes": 179840,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-1.webp": {
+      "url": "https://advanintegrated.in/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-1.webp",
+      "file": "media/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-1.webp",
+      "sha256": "0b6a880d25f028e4a3d8c45c17a5c81b9451b3aa6fd8cf89fc5f1e95c92e196b",
+      "bytes": 122766,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-3.webp": {
+      "url": "https://advanintegrated.in/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-3.webp",
+      "file": "media/images/service/elevate-sales-with-the-top-product-sampling-agency-in-india-3.webp",
+      "sha256": "bd3807418254bb4c22311e75ad112dd7fdb2cd025a52af0db208cb2100955efb",
+      "bytes": 33892,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/expand-your-sales-with-the-best-shop-to-shop-activities-1.webp": {
+      "url": "https://advanintegrated.in/images/service/expand-your-sales-with-the-best-shop-to-shop-activities-1.webp",
+      "file": "media/images/service/expand-your-sales-with-the-best-shop-to-shop-activities-1.webp",
+      "sha256": "4ce89bcd02a24c2f55ad6777eb4be234053de860e60035f959d1c1e4cad9b911",
+      "bytes": 74706,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/expand-your-sales-with-the-best-shop-to-shop-activities.webp": {
+      "url": "https://advanintegrated.in/images/service/expand-your-sales-with-the-best-shop-to-shop-activities.webp",
+      "file": "media/images/service/expand-your-sales-with-the-best-shop-to-shop-activities.webp",
+      "sha256": "849bae235fccfc8e6494042bec067f24d80c58b87a268779b1446cf68a482a98",
+      "bytes": 99046,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/expert-app-launches-and-app-promotion-that-stands-out-1.webp": {
+      "url": "https://advanintegrated.in/images/service/expert-app-launches-and-app-promotion-that-stands-out-1.webp",
+      "file": "media/images/service/expert-app-launches-and-app-promotion-that-stands-out-1.webp",
+      "sha256": "a3a88a88a30e50c099d5e6e14c182c68d440b31f3a7a0d9a36f35ac6b923f287",
+      "bytes": 207082,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/expert-app-launches-and-app-promotion-that-stands-out-3.webp": {
+      "url": "https://advanintegrated.in/images/service/expert-app-launches-and-app-promotion-that-stands-out-3.webp",
+      "file": "media/images/service/expert-app-launches-and-app-promotion-that-stands-out-3.webp",
+      "sha256": "4fe9861fa4797d7a49e00ba2603c70e4fe1220bc297d2440d8a8c7d753a70e00",
+      "bytes": 54978,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage-3.webp": {
+      "url": "https://advanintegrated.in/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage-3.webp",
+      "file": "media/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage-3.webp",
+      "sha256": "2dc22a075a412a95e4f160026d481e05b5727cb7efbc8fbc9da6369e57d2f029",
+      "bytes": 85712,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage.webp": {
+      "url": "https://advanintegrated.in/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage.webp",
+      "file": "media/images/service/get-impactful-sales-with-guerilla-marketing-try-ad-vantage.webp",
+      "sha256": "daf0e3aa9bf9988b62851f349a546414b7da37103728e09f296ffe28fa3a78dc",
+      "bytes": 69724,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ground-activation-4.webp": {
+      "url": "https://advanintegrated.in/images/service/ground-activation-4.webp",
+      "file": "media/images/service/ground-activation-4.webp",
+      "sha256": "9773d19760562568ab8906c82efb94aa1c623d0f7e145630baeb2eb17ed5b958",
+      "bytes": 37670,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/high-impact-bus-advertising-services-in-india-1.jpg": {
+      "url": "https://advanintegrated.in/images/service/high-impact-bus-advertising-services-in-india-1.jpg",
+      "file": "media/images/service/high-impact-bus-advertising-services-in-india-1.jpg",
+      "sha256": "776c24ccf632322161f7c93313fe693655855cc7a45ca6811fcd7fd6aec5f0a7",
+      "bytes": 36448,
+      "mime": "image/jpeg",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/high-impact-bus-advertising-services-in-india.jpg": {
+      "url": "https://advanintegrated.in/images/service/high-impact-bus-advertising-services-in-india.jpg",
+      "file": "media/images/service/high-impact-bus-advertising-services-in-india.jpg",
+      "sha256": "163475a446ad7f4bdd5284a9c1e78dad785a8f90d8abeb30cb1d004b64c3b0a3",
+      "bytes": 177164,
+      "mime": "image/jpeg",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-2.webp": {
+      "url": "https://advanintegrated.in/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-2.webp",
+      "file": "media/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-2.webp",
+      "sha256": "fc9430a9c395ef7410cd4e9a77de2aa803bb82a934d575da2eac63af0e159960",
+      "bytes": 174684,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-4.webp": {
+      "url": "https://advanintegrated.in/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-4.webp",
+      "file": "media/images/service/high-rated-airport-ads-and-airline-branding-services-in-india-4.webp",
+      "sha256": "481b89e82043754ad118880279d7f0848feb124078ba0c0205ce442eda32334e",
+      "bytes": 44566,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/hoards.png": {
+      "url": "https://advanintegrated.in/images/service/hoards.png",
+      "file": "media/images/service/hoards.png",
+      "sha256": "8ccf62977a776d63a7ea80d593d598462ec2776f5366e4947e06c39300a01f2c",
+      "bytes": 1918,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/hypermarket-advertising-with-reach-contact-ad-vantage-1.webp": {
+      "url": "https://advanintegrated.in/images/service/hypermarket-advertising-with-reach-contact-ad-vantage-1.webp",
+      "file": "media/images/service/hypermarket-advertising-with-reach-contact-ad-vantage-1.webp",
+      "sha256": "b3fc3d99925d3d4cc943e4f3209c01a89c4bdb6c9bf9043106ceb91bfc9abbed",
+      "bytes": 68810,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/hypermarket-advertising-with-reach-contact-ad-vantage.webp": {
+      "url": "https://advanintegrated.in/images/service/hypermarket-advertising-with-reach-contact-ad-vantage.webp",
+      "file": "media/images/service/hypermarket-advertising-with-reach-contact-ad-vantage.webp",
+      "sha256": "4fa071ea2500815fe93cd6679f91330e0eb27a1f45d805cd6ef5b9b8195bf622",
+      "bytes": 230876,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services-2.webp": {
+      "url": "https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services-2.webp",
+      "file": "media/images/service/ignite-your-dealers-with-the-best-dealer-activation-services-2.webp",
+      "sha256": "3a1297b0372e1ae96c52908144c70e7bfde6b1c006955e57743c28160126e7cf",
+      "bytes": 179662,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp": {
+      "url": "https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp",
+      "file": "media/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp",
+      "sha256": "3fe38d18a7cb4965aa94b32ca5a1ef4baca7162648d1705d4e2417b382961b56",
+      "bytes": 119154,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/mobilevan.png": {
+      "url": "https://advanintegrated.in/images/service/mobilevan.png",
+      "file": "media/images/service/mobilevan.png",
+      "sha256": "5e0dc3aaa825a144111affa643c848f46f181036b54a8dacc7cfcabac2a5a7a8",
+      "bytes": 5208,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/mtech.png": {
+      "url": "https://advanintegrated.in/images/service/mtech.png",
+      "file": "media/images/service/mtech.png",
+      "sha256": "6bd602252b5692632ed4c7ba957a2c5cffd81b021ebb70520efc98f297bae703",
+      "bytes": 4857,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/no1-in-pan-india-school-and-college-activations-4.webp": {
+      "url": "https://advanintegrated.in/images/service/no1-in-pan-india-school-and-college-activations-4.webp",
+      "file": "media/images/service/no1-in-pan-india-school-and-college-activations-4.webp",
+      "sha256": "bca3fde29603e4c6c4683112b2decb947a365ee712b22b92491d449b6b496a49",
+      "bytes": 59030,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/no1-in-pan-india-school-and-college-activations-5.webp": {
+      "url": "https://advanintegrated.in/images/service/no1-in-pan-india-school-and-college-activations-5.webp",
+      "file": "media/images/service/no1-in-pan-india-school-and-college-activations-5.webp",
+      "sha256": "118437cce3b4c3b353be9f34e066e2f889d9c31210addc45fa6445b137c6b299",
+      "bytes": 197566,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/no1-it-park-activations-bangalore-india-2.webp": {
+      "url": "https://advanintegrated.in/images/service/no1-it-park-activations-bangalore-india-2.webp",
+      "file": "media/images/service/no1-it-park-activations-bangalore-india-2.webp",
+      "sha256": "6527539a4d37c40e520c4270eb909593c1e213b91e5b50b65b1432f94b59e9d9",
+      "bytes": 116516,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/no1-it-park-activations-bangalore-india-3.webp": {
+      "url": "https://advanintegrated.in/images/service/no1-it-park-activations-bangalore-india-3.webp",
+      "file": "media/images/service/no1-it-park-activations-bangalore-india-3.webp",
+      "sha256": "9a0fcec1fea93d6502580bb2109199cc70a812330d9c81273a83c2ab26a85ef0",
+      "bytes": 142992,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/no1-roadshows-advertising-agency-to-boost-your-brand-1.webp": {
+      "url": "https://advanintegrated.in/images/service/no1-roadshows-advertising-agency-to-boost-your-brand-1.webp",
+      "file": "media/images/service/no1-roadshows-advertising-agency-to-boost-your-brand-1.webp",
+      "sha256": "f65b27815907b8adf259f9aebd64d03d444d7fdcd2ad0e22728450653fbbda0c",
+      "bytes": 65050,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/no1-roadshows-advertising-agency-to-boost-your-brand.webp": {
+      "url": "https://advanintegrated.in/images/service/no1-roadshows-advertising-agency-to-boost-your-brand.webp",
+      "file": "media/images/service/no1-roadshows-advertising-agency-to-boost-your-brand.webp",
+      "sha256": "5c35cd700a25084d62a519ce449f5d1bae5c9ab3cf047065b0597f04fc52fc78",
+      "bytes": 182186,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/otad.png": {
+      "url": "https://advanintegrated.in/images/service/otad.png",
+      "file": "media/images/service/otad.png",
+      "sha256": "d02fb836f430f5ed170acc9449a160554e1766a42ff222cb146c359dfa8b24a9",
+      "bytes": 4239,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/outdoor-ad-hordings.webp": {
+      "url": "https://advanintegrated.in/images/service/outdoor-ad-hordings.webp",
+      "file": "media/images/service/outdoor-ad-hordings.webp",
+      "sha256": "f7063d08e8790ac22b11bc1a3aecc41449028e1417575f41d1b5544928e4a71c",
+      "bytes": 12094,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/outdoor-ad-raymond.webp": {
+      "url": "https://advanintegrated.in/images/service/outdoor-ad-raymond.webp",
+      "file": "media/images/service/outdoor-ad-raymond.webp",
+      "sha256": "93725a2bb40139c2c7b38d6e79a4bd3570bed6c4c382ab63c40f7ccb9d26cdd9",
+      "bytes": 20040,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/outdoor-advertisements-10.webp": {
+      "url": "https://advanintegrated.in/images/service/outdoor-advertisements-10.webp",
+      "file": "media/images/service/outdoor-advertisements-10.webp",
+      "sha256": "cd049b5193e381dcf0b2173a33ba133958833ce61ac6258b9e4d752aaa0b1cf5",
+      "bytes": 68838,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/outdoor-advertisements-2.webp": {
+      "url": "https://advanintegrated.in/images/service/outdoor-advertisements-2.webp",
+      "file": "media/images/service/outdoor-advertisements-2.webp",
+      "sha256": "23bced63fd4d05d57d9b0a9981d1f7f4b6707323efe0e55c8a038ea7dcab8940",
+      "bytes": 59532,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/outdoorTeam.png": {
+      "url": "https://advanintegrated.in/images/service/outdoorTeam.png",
+      "file": "media/images/service/outdoorTeam.png",
+      "sha256": "2d172b54139f1b0f2acf90aff996c7254772b5d2ab565aed07bd46add1feed87",
+      "bytes": 3987,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/pan-india-advertisements-on-trains-at-the-best-rates-2.webp": {
+      "url": "https://advanintegrated.in/images/service/pan-india-advertisements-on-trains-at-the-best-rates-2.webp",
+      "file": "media/images/service/pan-india-advertisements-on-trains-at-the-best-rates-2.webp",
+      "sha256": "2ad205b712a6cbeb93b5214c87d9fd3a743a749d0ca51800103e3b5ace96eaca",
+      "bytes": 213436,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/pan-india-advertisements-on-trains-at-the-best-rates.webp": {
+      "url": "https://advanintegrated.in/images/service/pan-india-advertisements-on-trains-at-the-best-rates.webp",
+      "file": "media/images/service/pan-india-advertisements-on-trains-at-the-best-rates.webp",
+      "sha256": "8a3e23f4bfa6d720b78dd246054a51be09d7d73ea5d974ea8c332edfdcfc5910",
+      "bytes": 73890,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding-1.jpg": {
+      "url": "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding-1.jpg",
+      "file": "media/images/service/pan-india-society-activations-and-rwa-branding-1.jpg",
+      "sha256": "46e9d55edb8031935c2f0a04f344679d46fb1b2a747ea9741204ff679a068cca",
+      "bytes": 129138,
+      "mime": "image/jpeg",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding-3.webp": {
+      "url": "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding-3.webp",
+      "file": "media/images/service/pan-india-society-activations-and-rwa-branding-3.webp",
+      "sha256": "5c452a6ac691f6c5b2bde003699b8c46da2bfb6ccb69f5ec258a367271108c65",
+      "bytes": 110522,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding.webp": {
+      "url": "https://advanintegrated.in/images/service/pan-india-society-activations-and-rwa-branding.webp",
+      "file": "media/images/service/pan-india-society-activations-and-rwa-branding.webp",
+      "sha256": "ad57460671425a3aa018c0590ac698bf4d51ad80410eefbefbd0a48f17a03df4",
+      "bytes": 281890,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/quality-apartments-advertising-at-affordable-rates-for-you-2.webp": {
+      "url": "https://advanintegrated.in/images/service/quality-apartments-advertising-at-affordable-rates-for-you-2.webp",
+      "file": "media/images/service/quality-apartments-advertising-at-affordable-rates-for-you-2.webp",
+      "sha256": "52c0d2bc27d2842bb70a22ed0d5f50c90ca812d02efeed0ca52cc626df3a71c6",
+      "bytes": 44010,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/quality-apartments-advertising-at-affordable-rates-for-you-3.webp": {
+      "url": "https://advanintegrated.in/images/service/quality-apartments-advertising-at-affordable-rates-for-you-3.webp",
+      "file": "media/images/service/quality-apartments-advertising-at-affordable-rates-for-you-3.webp",
+      "sha256": "d4c8ed38e1fed9474db958b371e9b9a59693a0a77224c5c3623690df926df213",
+      "bytes": 29310,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/skywalk.png": {
+      "url": "https://advanintegrated.in/images/service/skywalk.png",
+      "file": "media/images/service/skywalk.png",
+      "sha256": "9dd1930ed9e91db47141ed18bc2c0a879c3b2d1998982912825140f822c0d8f9",
+      "bytes": 2705,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities-1.webp": {
+      "url": "https://advanintegrated.in/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities-1.webp",
+      "file": "media/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities-1.webp",
+      "sha256": "9dc89ea4423480e9425d5314b9762e0b5e913566ac3bac6a59abd01e18a60a42",
+      "bytes": 41530,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities.webp": {
+      "url": "https://advanintegrated.in/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities.webp",
+      "file": "media/images/service/step-up-your-sales-with-canopy-activities-kiosk-activities.webp",
+      "sha256": "1445e0bc84ed90dca74c8a5e0f582f05d2fee62dbdea75181b879d71b12d90db",
+      "bytes": 11822,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/targeted-direct-mail-marketing-services-all-over-india-3.webp": {
+      "url": "https://advanintegrated.in/images/service/targeted-direct-mail-marketing-services-all-over-india-3.webp",
+      "file": "media/images/service/targeted-direct-mail-marketing-services-all-over-india-3.webp",
+      "sha256": "a6828b5bcf147dd870e10fde01c56feb7d123641715d46e2ceb0bd094d0146b0",
+      "bytes": 46036,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/targeted-direct-mail-marketing-services-all-over-india.webp": {
+      "url": "https://advanintegrated.in/images/service/targeted-direct-mail-marketing-services-all-over-india.webp",
+      "file": "media/images/service/targeted-direct-mail-marketing-services-all-over-india.webp",
+      "sha256": "b3355c0aaba5b9c4f3b66637d7ee98927153b5f6ef92692e856cf1cd51a33c7d",
+      "bytes": 284358,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810259.webp": {
+      "url": "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810259.webp",
+      "file": "media/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810259.webp",
+      "sha256": "14644bb0cdff07b8b518f30884d844b4e5711579c94b047e0d8a5cc4d6881020",
+      "bytes": 82664,
+      "mime": "image/webp",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/client/jbm.jbm": {
+      "url": "https://advanintegrated.in/images/client/jbm.jbm",
+      "file": null,
+      "sha256": null,
+      "bytes": 0,
+      "mime": null,
+      "status": "error",
+      "alt": "jbm",
+      "error": "HTTP 404"
+    },
+    "https://advanintegrated.in/images/trade.png": {
+      "url": "https://advanintegrated.in/images/trade.png",
+      "file": "media/images/trade.png",
+      "sha256": "fdbc2a491d0aa0ea9360528c484e583760f2441a3990cbe13db82becc060dfa3",
+      "bytes": 1274,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/tradeactivation.png": {
+      "url": "https://advanintegrated.in/images/tradeactivation.png",
+      "file": "media/images/tradeactivation.png",
+      "sha256": "e4bf0280bd5d1ac7e9bd9b2cb97449f6d9233f49da2646ae984c266990edb07e",
+      "bytes": 5263,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/white-logo.png": {
+      "url": "https://advanintegrated.in/images/white-logo.png",
+      "file": "media/images/white-logo.png",
+      "sha256": "2623f5cbdef11017a261436f70c0c0127418c2778661df60ce546ac7e2c7cf60",
+      "bytes": 5156,
+      "mime": "image/png",
+      "status": "ok",
+      "alt": ""
+    },
+    "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810262.webp": {
+      "url": "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810262.webp",
+      "file": null,
+      "sha256": null,
+      "bytes": 0,
+      "mime": null,
+      "status": "error",
+      "alt": "",
+      "error": "HTTP 404"
+    },
+    "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4": {
+      "url": "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4",
+      "file": null,
+      "sha256": null,
+      "bytes": 0,
+      "mime": null,
+      "status": "rejected",
+      "alt": "",
+      "error": "Too large"
+    }
+  }
+}

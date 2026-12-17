@@ -7,7 +7,6 @@ import { ICON_OPTIONS } from './icons'
 
 export const HeroBlock: Block = {
   slug: 'hero',
-  dbName: 'hero',
   interfaceName: 'HeroBlock',
   labels: { singular: 'Hero', plural: 'Heroes' },
   admin: { group: 'Page structure' },
@@ -69,7 +68,6 @@ export const HeroBlock: Block = {
 
 export const CtaBlock: Block = {
   slug: 'cta',
-  dbName: 'cta',
   interfaceName: 'CtaBlock',
   labels: { singular: 'Banner / call to action', plural: 'Banners / CTAs' },
   admin: { group: 'Conversion' },
@@ -89,7 +87,6 @@ export const CtaBlock: Block = {
 
 export const RichTextBlock: Block = {
   slug: 'richText',
-  dbName: 'rich',
   interfaceName: 'RichTextBlock',
   labels: { singular: 'Rich text', plural: 'Rich text' },
   admin: { group: 'Content' },
@@ -110,7 +107,6 @@ export const RichTextBlock: Block = {
 
 export const TextImageBlock: Block = {
   slug: 'textImage',
-  dbName: 'text_img',
   interfaceName: 'TextImageBlock',
   labels: { singular: 'Text & image', plural: 'Text & image' },
   admin: { group: 'Content' },
@@ -135,7 +131,6 @@ export const TextImageBlock: Block = {
 
 export const FeatureListBlock: Block = {
   slug: 'featureList',
-  dbName: 'features',
   interfaceName: 'FeatureListBlock',
   labels: { singular: 'Feature list', plural: 'Feature lists' },
   admin: { group: 'Content' },
@@ -176,7 +171,6 @@ export const FeatureListBlock: Block = {
 
 export const ProcessBlock: Block = {
   slug: 'process',
-  dbName: 'process',
   interfaceName: 'ProcessBlock',
   labels: { singular: 'Process / timeline', plural: 'Process / timelines' },
   admin: { group: 'Content' },
@@ -199,7 +193,6 @@ export const ProcessBlock: Block = {
 
 export const FaqBlock: Block = {
   slug: 'faq',
-  dbName: 'faq',
   interfaceName: 'FaqBlock',
   labels: { singular: 'FAQ', plural: 'FAQs' },
   admin: { group: 'Content' },
@@ -221,7 +214,6 @@ export const FaqBlock: Block = {
 
 export const StatsBlock: Block = {
   slug: 'stats',
-  dbName: 'stats',
   interfaceName: 'StatsBlock',
   labels: { singular: 'Statistics', plural: 'Statistics' },
   admin: { group: 'Content' },
@@ -251,7 +243,6 @@ export const StatsBlock: Block = {
 
 export const ComparisonTableBlock: Block = {
   slug: 'comparisonTable',
-  dbName: 'cmp_tbl',
   interfaceName: 'ComparisonTableBlock',
   labels: { singular: 'Comparison table', plural: 'Comparison tables' },
   admin: { group: 'Content' },
@@ -271,7 +262,6 @@ export const ComparisonTableBlock: Block = {
 
 export const ImageQuoteBlock: Block = {
   slug: 'imageQuote',
-  dbName: 'img_quote',
   interfaceName: 'ImageQuoteBlock',
   labels: { singular: 'Image / quote', plural: 'Image / quotes' },
   admin: { group: 'Media' },
@@ -287,7 +277,6 @@ export const ImageQuoteBlock: Block = {
 
 export const CampaignDetailsBlock: Block = {
   slug: 'campaignDetails',
-  dbName: 'campaign',
   interfaceName: 'CampaignDetailsBlock',
   labels: { singular: 'Campaign details', plural: 'Campaign details' },
   admin: { group: 'Content' },
@@ -308,7 +297,6 @@ export const CampaignDetailsBlock: Block = {
 
 export const DividerBlock: Block = {
   slug: 'divider',
-  dbName: 'divider',
   interfaceName: 'DividerBlock',
   labels: { singular: 'Divider / spacing', plural: 'Dividers' },
   admin: { group: 'Page structure' },

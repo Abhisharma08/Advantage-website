@@ -4,7 +4,6 @@ import { sectionSettings } from '@/fields/sectionSettings'
 
 export const ServiceCardsBlock: Block = {
   slug: 'serviceCards',
-  dbName: 'svc_cards',
   interfaceName: 'ServiceCardsBlock',
   labels: { singular: 'Service cards', plural: 'Service cards' },
   admin: { group: 'Listings' },
@@ -39,7 +38,6 @@ export const ServiceCardsBlock: Block = {
 
 export const PortfolioGridBlock: Block = {
   slug: 'portfolioGrid',
-  dbName: 'portfolio',
   interfaceName: 'PortfolioGridBlock',
   labels: { singular: 'Portfolio / case study grid', plural: 'Portfolio grids' },
   admin: { group: 'Listings' },
@@ -72,7 +70,6 @@ export const PortfolioGridBlock: Block = {
 
 export const ArticleFeedBlock: Block = {
   slug: 'articleFeed',
-  dbName: 'feed',
   interfaceName: 'ArticleFeedBlock',
   labels: { singular: 'Article feed', plural: 'Article feeds' },
   admin: { group: 'Listings' },
@@ -117,7 +114,6 @@ export const ArticleFeedBlock: Block = {
 
 export const TestimonialsBlock: Block = {
   slug: 'testimonials',
-  dbName: 'testim',
   interfaceName: 'TestimonialsBlock',
   labels: { singular: 'Testimonial list', plural: 'Testimonial lists' },
   admin: { group: 'Listings' },
@@ -145,7 +141,6 @@ export const TestimonialsBlock: Block = {
 
 export const TeamGridBlock: Block = {
   slug: 'teamGrid',
-  dbName: 'team',
   interfaceName: 'TeamGridBlock',
   labels: { singular: 'Team grid', plural: 'Team grids' },
   admin: { group: 'Listings' },
@@ -164,7 +159,6 @@ export const TeamGridBlock: Block = {
 
 export const RelatedContentBlock: Block = {
   slug: 'relatedContent',
-  dbName: 'related',
   interfaceName: 'RelatedContentBlock',
   labels: { singular: 'Related content', plural: 'Related content' },
   admin: { group: 'Listings' },

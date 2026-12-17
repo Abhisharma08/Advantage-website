@@ -21,7 +21,6 @@
     "migration:status": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:status",
     "migrate:crawl": "tsx scripts/migrate/crawl.ts",
     "migrate:extract": "tsx scripts/migrate/extract.ts",
-    "migrate:media": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/migrate/media.ts",
     "migrate:content:dry-run": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/migrate/import.ts -- --dry-run",
     "migrate:content": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/migrate/import.ts",
     "migrate:validate": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/migrate/validate.ts",
@@ -29,7 +28,8 @@
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:lighthouse": "tsx scripts/qa/lighthouse.ts"
+    "test:lighthouse": "tsx scripts/qa/lighthouse.ts",
+    "migrate:media:download": "tsx scripts/migrate/media-download.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.96.0",
@@ -70,6 +70,7 @@
     "tailwindcss": "^4.3.5",
     "tsx": "4.23.15",
     "typescript": "5.7.3",
+    "undici": "^7.30.5",
     "vite-tsconfig-paths": "6.0.5",
     "vitest": "4.0.18"
   },

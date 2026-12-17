@@ -30,7 +30,8 @@ const inspectUpload: CollectionBeforeChangeHook = ({ data, req }) => {
     throw new APIError(`File type ${file.mimetype} is not allowed. Upload JPEG, PNG, WebP, AVIF, GIF, PDF or MP4.`, 400)
   }
   if (file.size > MAX_UPLOAD_BYTES) throw new APIError('File is larger than 50 MB.', 400)
-  if (file.data?.length) data.sha256 = createHash('sha256').update(file.data).digest('hex')
+  // Keep a caller-supplied source hash (migration dedupe); otherwise hash the upload.
+  if (!data.sha256 && file.data?.length) data.sha256 = createHash('sha256').update(file.data).digest('hex')
   return data
 }
 

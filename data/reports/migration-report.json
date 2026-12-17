@@ -1,0 +1,1173 @@
+{
+  "counts": {
+    "crawlRequested": 97,
+    "crawlHtml200": 95,
+    "discoveredUniquePages": 89,
+    "variantsNormalised": 6,
+    "publishedRoutes": 89,
+    "redirects": 1,
+    "migrationRecords": 138,
+    "reviewNeeded": 130,
+    "editorModifiedSkipped": 0,
+    "errors": 0,
+    "mediaDownloaded": 306,
+    "mediaFailed": 4,
+    "unresolvedCrawl": [
+      "/index/Details (404)"
+    ]
+  },
+  "db": [
+    {
+      "path": "/",
+      "ok": true,
+      "detail": "pages#1"
+    },
+    {
+      "path": "/3d-hoardings-advertising",
+      "ok": true,
+      "detail": "services#1"
+    },
+    {
+      "path": "/about",
+      "ok": true,
+      "detail": "pages#3"
+    },
+    {
+      "path": "/airline-branding-airport-advertising",
+      "ok": true,
+      "detail": "services#2"
+    },
+    {
+      "path": "/apartments-advertising-in-india",
+      "ok": true,
+      "detail": "services#3"
+    },
+    {
+      "path": "/app-marketing-agency-in-india",
+      "ok": true,
+      "detail": "services#4"
+    },
+    {
+      "path": "/auto-rickshaw-hood-advertising",
+      "ok": true,
+      "detail": "services#5"
+    },
+    {
+      "path": "/banking-activation-services",
+      "ok": true,
+      "detail": "services#6"
+    },
+    {
+      "path": "/blog",
+      "ok": true,
+      "detail": "pages#7"
+    },
+    {
+      "path": "/blog/ad-vantage-blueprint-for-karunya-university-brand-transformation",
+      "ok": true,
+      "detail": "posts#1"
+    },
+    {
+      "path": "/blog/advantage-boosts-slurrp-farms-reach-with-targeted-wet-sampling-campaign",
+      "ok": true,
+      "detail": "posts#2"
+    },
+    {
+      "path": "/blog/advantage-elevates-3m-car-care-brand-visibility-through-in-shop-branding",
+      "ok": true,
+      "detail": "posts#3"
+    },
+    {
+      "path": "/blog/advantage-elevates-glampies-brand-awareness-through-targeted-rwa-digital-display-advertising",
+      "ok": true,
+      "detail": "posts#4"
+    },
+    {
+      "path": "/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation",
+      "ok": true,
+      "detail": "posts#5"
+    },
+    {
+      "path": "/blog/advantage-executes-a-high-impact-sampling-campaign-for-british-biologicals",
+      "ok": true,
+      "detail": "posts#6"
+    },
+    {
+      "path": "/blog/advantage-hero-motocorp-powering-the-asli-hero-movement",
+      "ok": true,
+      "detail": "posts#7"
+    },
+    {
+      "path": "/blog/advantage-jio-mart-driving-digital-commerce-through-whatsapp-shopping",
+      "ok": true,
+      "detail": "posts#8"
+    },
+    {
+      "path": "/blog/advantage-strengthens-tvs-credits-neighbourhood-presence-in-chennai-through-hyperlocal-brand-activation",
+      "ok": true,
+      "detail": "posts#9"
+    },
+    {
+      "path": "/blog/amplifying-idfc-first-bharat-limited-reach-through-innovative-medical-pouch-advertising",
+      "ok": true,
+      "detail": "posts#10"
+    },
+    {
+      "path": "/blog/atoz-execution-ad-vantage-lights-up-sip-abacus-with-nationwide-flangee-board-branding",
+      "ok": true,
+      "detail": "posts#11"
+    },
+    {
+      "path": "/blog/best-fos-agency-in-India",
+      "ok": true,
+      "detail": "posts#12"
+    },
+    {
+      "path": "/blog/beyond-a-makeover-what-really-happens-when-retail-store-branding-drives-footfall",
+      "ok": true,
+      "detail": "posts#13"
+    },
+    {
+      "path": "/blog/brand-activation-bangalore",
+      "ok": true,
+      "detail": "posts#14"
+    },
+    {
+      "path": "/blog/branding-agency-bangalore",
+      "ok": true,
+      "detail": "posts#15"
+    },
+    {
+      "path": "/blog/customer-expectations-unveiled-what-they-really-want-from-modern-showroom-experiences",
+      "ok": true,
+      "detail": "posts#16"
+    },
+    {
+      "path": "/blog/driving-buzz-ad-vantage-fuels-excitement-for-tvs-with-a-dynamic-on-ground-activation",
+      "ok": true,
+      "detail": "posts#17"
+    },
+    {
+      "path": "/blog/empowering-learning-how-advantage-amplified-buddy-guru-brand-presence-in-bangalore",
+      "ok": true,
+      "detail": "posts#18"
+    },
+    {
+      "path": "/blog/empowering-spring-fit-a-nationwide-dealer-branding-transformation-by-advantage",
+      "ok": true,
+      "detail": "posts#19"
+    },
+    {
+      "path": "/blog/flushing-the-competition-ad-vantage-elevates-toto-retail-presence-with-premium-branding",
+      "ok": true,
+      "detail": "posts#20"
+    },
+    {
+      "path": "/blog/how-advantage-drives-real-results-with-taxi-wrap-advertising-in-india",
+      "ok": true,
+      "detail": "posts#21"
+    },
+    {
+      "path": "/blog/how-advantage-strengthened-brand-identity-for-dr-mohans-diabetes-specialities-centre",
+      "ok": true,
+      "detail": "posts#22"
+    },
+    {
+      "path": "/blog/how-retail-experience-design-agencies-use-psychology-to-drive-sales",
+      "ok": true,
+      "detail": "posts#23"
+    },
+    {
+      "path": "/blog/how-sustainable-retail-branding-attracts-and-retains-customers",
+      "ok": true,
+      "detail": "posts#24"
+    },
+    {
+      "path": "/blog/how-to-choose-the-right-retail-branding-agency-in-india-a-complete-guide",
+      "ok": true,
+      "detail": "posts#25"
+    },
+    {
+      "path": "/blog/karunya-university-strengthens-its-brand-footprint-in-coimbatore-with-advantage",
+      "ok": true,
+      "detail": "posts#26"
+    },
+    {
+      "path": "/blog/metro-branding-bengaluru",
+      "ok": true,
+      "detail": "posts#27"
+    },
+    {
+      "path": "/blog/mistakes-to-avoid-when-hiring-outdoor-advertising-companies",
+      "ok": true,
+      "detail": "posts#28"
+    },
+    {
+      "path": "/blog/retail-activation-engagement",
+      "ok": true,
+      "detail": "posts#29"
+    },
+    {
+      "path": "/blog/retail-branding-for-gen-z-what-modern-consumers-expect",
+      "ok": true,
+      "detail": "posts#30"
+    },
+    {
+      "path": "/blog/retail-branding-in-tier2N3Indian-cities-common-mistakes-and-smarter-strategies",
+      "ok": true,
+      "detail": "posts#31"
+    },
+    {
+      "path": "/blog/retail-design-expense-or-investment-in-brand-growth",
+      "ok": true,
+      "detail": "posts#32"
+    },
+    {
+      "path": "/blog/strengthening-hero-motocorps-bond-with-mechanics-he-mechanic-pgm-meeting-campaign",
+      "ok": true,
+      "detail": "posts#33"
+    },
+    {
+      "path": "/blog/top-fashion-retail-branding-secrets-every-store-should-know",
+      "ok": true,
+      "detail": "posts#34"
+    },
+    {
+      "path": "/blog/turning-festive-season-into-footfall-season-how-smart-retail-branding-wins-big-in-india",
+      "ok": true,
+      "detail": "posts#35"
+    },
+    {
+      "path": "/blog/two-brands-two-strategies-how-in-store-branding-can-make—or-break—your-retail-success",
+      "ok": true,
+      "detail": "posts#36"
+    },
+    {
+      "path": "/blog/what-is-brand-activation-importance-benefits-growth",
+      "ok": true,
+      "detail": "posts#37"
+    },
+    {
+      "path": "/blog/what-is-retail-branding-benefits-customer-engagement",
+      "ok": true,
+      "detail": "posts#38"
+    },
+    {
+      "path": "/blog/when-beauty-meets-purpose-framing-a-retail-branding-strategy-that-works",
+      "ok": true,
+      "detail": "posts#39"
+    },
+    {
+      "path": "/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends",
+      "ok": true,
+      "detail": "posts#40"
+    },
+    {
+      "path": "/brand-activation-services",
+      "ok": true,
+      "detail": "services#7"
+    },
+    {
+      "path": "/bus-advertising-agency",
+      "ok": true,
+      "detail": "services#8"
+    },
+    {
+      "path": "/bus-shelter-advertising",
+      "ok": true,
+      "detail": "services#9"
+    },
+    {
+      "path": "/cab-advertising-services",
+      "ok": true,
+      "detail": "services#10"
+    },
+    {
+      "path": "/canopy-kiosk-activities-marketing",
+      "ok": true,
+      "detail": "services#11"
+    },
+    {
+      "path": "/client",
+      "ok": true,
+      "detail": "pages#5"
+    },
+    {
+      "path": "/contact",
+      "ok": true,
+      "detail": "pages#6"
+    },
+    {
+      "path": "/dealer-activation-services",
+      "ok": true,
+      "detail": "services#12"
+    },
+    {
+      "path": "/digital-brand-activation-services",
+      "ok": true,
+      "detail": "services#13"
+    },
+    {
+      "path": "/digital-ooh-advertising-agency",
+      "ok": true,
+      "detail": "services#14"
+    },
+    {
+      "path": "/digital-signage-advertising",
+      "ok": true,
+      "detail": "services#15"
+    },
+    {
+      "path": "/direct-mail-marketing-services",
+      "ok": true,
+      "detail": "services#16"
+    },
+    {
+      "path": "/exhibition-venue-branding-services",
+      "ok": true,
+      "detail": "services#17"
+    },
+    {
+      "path": "/experimental-marketing-agency-in-india",
+      "ok": true,
+      "detail": "services#18"
+    },
+    {
+      "path": "/feet-on-street-marketing-services",
+      "ok": true,
+      "detail": "services#19"
+    },
+    {
+      "path": "/flyer-pamphlet-distribution-services",
+      "ok": true,
+      "detail": "services#20"
+    },
+    {
+      "path": "/guerilla-marketing-agency-india",
+      "ok": true,
+      "detail": "services#21"
+    },
+    {
+      "path": "/hypermarket-advertising",
+      "ok": true,
+      "detail": "services#22"
+    },
+    {
+      "path": "/inshop-branding-services",
+      "ok": true,
+      "detail": "services#23"
+    },
+    {
+      "path": "/it-park-corporate-activations-bangalore",
+      "ok": true,
+      "detail": "services#24"
+    },
+    {
+      "path": "/mall-activation-services",
+      "ok": true,
+      "detail": "services#25"
+    },
+    {
+      "path": "/metro-advertising",
+      "ok": true,
+      "detail": "services#26"
+    },
+    {
+      "path": "/newspaper-inserts-advertising",
+      "ok": true,
+      "detail": "services#27"
+    },
+    {
+      "path": "/no-parking-boards-advertising",
+      "ok": true,
+      "detail": "services#28"
+    },
+    {
+      "path": "/our-work",
+      "ok": true,
+      "detail": "pages#4"
+    },
+    {
+      "path": "/outdoor-advertising-agency-bangalore",
+      "ok": true,
+      "detail": "services#29"
+    },
+    {
+      "path": "/outdoor-hoarding-advertising",
+      "ok": true,
+      "detail": "services#30"
+    },
+    {
+      "path": "/petrol-bunk-hoardings",
+      "ok": true,
+      "detail": "services#31"
+    },
+    {
+      "path": "/privacy-policy",
+      "ok": true,
+      "detail": "pages#8"
+    },
+    {
+      "path": "/product-sampling-agency",
+      "ok": true,
+      "detail": "services#32"
+    },
+    {
+      "path": "/retail-branding-agency-in-india",
+      "ok": true,
+      "detail": "services#33"
+    },
+    {
+      "path": "/roadshow-advertising-agency",
+      "ok": true,
+      "detail": "services#34"
+    },
+    {
+      "path": "/school-and-college-activations",
+      "ok": true,
+      "detail": "services#35"
+    },
+    {
+      "path": "/services",
+      "ok": true,
+      "detail": "pages#2"
+    },
+    {
+      "path": "/shop-to-shop-activity-marketing",
+      "ok": true,
+      "detail": "services#36"
+    },
+    {
+      "path": "/skywalk-advertising-services",
+      "ok": true,
+      "detail": "services#37"
+    },
+    {
+      "path": "/society-activations-rwa-branding",
+      "ok": true,
+      "detail": "services#38"
+    },
+    {
+      "path": "/terms-conditions",
+      "ok": true,
+      "detail": "pages#9"
+    },
+    {
+      "path": "/train-advertising-agency",
+      "ok": true,
+      "detail": "services#39"
+    },
+    {
+      "path": "/tricycle-advertising",
+      "ok": true,
+      "detail": "services#40"
+    }
+  ],
+  "dateChecks": [
+    {
+      "path": "/blog/ad-vantage-blueprint-for-karunya-university-brand-transformation",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-boosts-slurrp-farms-reach-with-targeted-wet-sampling-campaign",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-elevates-3m-car-care-brand-visibility-through-in-shop-branding",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-elevates-glampies-brand-awareness-through-targeted-rwa-digital-display-advertising",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-executes-a-high-impact-sampling-campaign-for-british-biologicals",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-hero-motocorp-powering-the-asli-hero-movement",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-jio-mart-driving-digital-commerce-through-whatsapp-shopping",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/advantage-strengthens-tvs-credits-neighbourhood-presence-in-chennai-through-hyperlocal-brand-activation",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/amplifying-idfc-first-bharat-limited-reach-through-innovative-medical-pouch-advertising",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/atoz-execution-ad-vantage-lights-up-sip-abacus-with-nationwide-flangee-board-branding",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/best-fos-agency-in-India",
+      "ok": true,
+      "detail": "2026-11-23 vs source 2026-11-23"
+    },
+    {
+      "path": "/blog/beyond-a-makeover-what-really-happens-when-retail-store-branding-drives-footfall",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/brand-activation-bangalore",
+      "ok": true,
+      "detail": "2026-10-23 vs source 2026-10-23"
+    },
+    {
+      "path": "/blog/branding-agency-bangalore",
+      "ok": true,
+      "detail": "2026-10-23 vs source 2026-10-23"
+    },
+    {
+      "path": "/blog/customer-expectations-unveiled-what-they-really-want-from-modern-showroom-experiences",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/driving-buzz-ad-vantage-fuels-excitement-for-tvs-with-a-dynamic-on-ground-activation",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/empowering-learning-how-advantage-amplified-buddy-guru-brand-presence-in-bangalore",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/empowering-spring-fit-a-nationwide-dealer-branding-transformation-by-advantage",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/flushing-the-competition-ad-vantage-elevates-toto-retail-presence-with-premium-branding",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/how-advantage-drives-real-results-with-taxi-wrap-advertising-in-india",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/how-advantage-strengthened-brand-identity-for-dr-mohans-diabetes-specialities-centre",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/how-retail-experience-design-agencies-use-psychology-to-drive-sales",
+      "ok": true,
+      "detail": "2025-10-06 vs source 2025-10-06"
+    },
+    {
+      "path": "/blog/how-sustainable-retail-branding-attracts-and-retains-customers",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/how-to-choose-the-right-retail-branding-agency-in-india-a-complete-guide",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/karunya-university-strengthens-its-brand-footprint-in-coimbatore-with-advantage",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/metro-branding-bengaluru",
+      "ok": true,
+      "detail": "2026-11-23 vs source 2026-11-23"
+    },
+    {
+      "path": "/blog/mistakes-to-avoid-when-hiring-outdoor-advertising-companies",
+      "ok": true,
+      "detail": "2025-11-06 vs source 2025-11-06"
+    },
+    {
+      "path": "/blog/retail-activation-engagement",
+      "ok": true,
+      "detail": "2026-11-23 vs source 2026-11-23"
+    },
+    {
+      "path": "/blog/retail-branding-for-gen-z-what-modern-consumers-expect",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/retail-branding-in-tier2N3Indian-cities-common-mistakes-and-smarter-strategies",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/retail-design-expense-or-investment-in-brand-growth",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/strengthening-hero-motocorps-bond-with-mechanics-he-mechanic-pgm-meeting-campaign",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/top-fashion-retail-branding-secrets-every-store-should-know",
+      "ok": true,
+      "detail": "2025-11-06 vs source 2025-11-06"
+    },
+    {
+      "path": "/blog/turning-festive-season-into-footfall-season-how-smart-retail-branding-wins-big-in-india",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/two-brands-two-strategies-how-in-store-branding-can-make—or-break—your-retail-success",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    },
+    {
+      "path": "/blog/what-is-brand-activation-importance-benefits-growth",
+      "ok": true,
+      "detail": "2026-12-01 vs source 2026-12-01"
+    },
+    {
+      "path": "/blog/what-is-retail-branding-benefits-customer-engagement",
+      "ok": true,
+      "detail": "2026-12-01 vs source 2026-12-01"
+    },
+    {
+      "path": "/blog/when-beauty-meets-purpose-framing-a-retail-branding-strategy-that-works",
+      "ok": true,
+      "detail": "2025-11-07 vs source 2025-11-07"
+    },
+    {
+      "path": "/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends",
+      "ok": true,
+      "detail": "2025-11-10 vs source 2025-11-10"
+    }
+  ],
+  "sitemapMissing": [],
+  "newNotInOldSitemap": [
+    "/blog/what-is-retail-branding-benefits-customer-engagement",
+    "/blog/what-is-brand-activation-importance-benefits-growth"
+  ],
+  "appendixUnresolved": [],
+  "httpChecks": [
+    {
+      "path": "/terms-conditions",
+      "ok": true,
+      "detail": "200 · “Terms & Conditions | AD Vantage Integrated Marketing” · robots=noindex, follow"
+    },
+    {
+      "path": "/privacy-policy",
+      "ok": true,
+      "detail": "200 · “Privacy Policy | AD Vantage Integrated Marketing” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog",
+      "ok": true,
+      "detail": "200 · “AD Vantage Integrated Marketing Blog | Insights” · robots=noindex, follow"
+    },
+    {
+      "path": "/contact",
+      "ok": true,
+      "detail": "200 · “Contact Advertising Agency Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/client",
+      "ok": true,
+      "detail": "200 · “Our Clients | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/our-work",
+      "ok": true,
+      "detail": "200 · “Our Work | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/about",
+      "ok": true,
+      "detail": "200 · “About AD Vantage | Integrated Marketing Company” · robots=noindex, follow"
+    },
+    {
+      "path": "/services",
+      "ok": true,
+      "detail": "200 · “Retail Branding Agency Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/",
+      "ok": true,
+      "detail": "200 · “Integrated Marketing Agency Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends",
+      "ok": true,
+      "detail": "200 · “Why Customers Love Brands That Stay On Trend” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/when-beauty-meets-purpose-framing-a-retail-branding-strategy-that-works",
+      "ok": true,
+      "detail": "200 · “Retail Branding Strategy Where Beauty Meets Purpose” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/what-is-retail-branding-benefits-customer-engagement",
+      "ok": true,
+      "detail": "200 · “What Is Retail Branding? Benefits for Customer Engagement” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/what-is-brand-activation-importance-benefits-growth",
+      "ok": true,
+      "detail": "200 · “What Is Brand Activation? Importance, Benefits & Growth” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/two-brands-two-strategies-how-in-store-branding-can-make—or-break—your-retail-success",
+      "ok": true,
+      "detail": "200 · “In-Store Branding: Two Brands, Two Strategies” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/turning-festive-season-into-footfall-season-how-smart-retail-branding-wins-big-in-india",
+      "ok": true,
+      "detail": "200 · “Festive Retail Branding: Win Big Footfall in India” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/top-fashion-retail-branding-secrets-every-store-should-know",
+      "ok": true,
+      "detail": "200 · “Top Fashion Retail Branding Secrets for Every Store” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/strengthening-hero-motocorps-bond-with-mechanics-he-mechanic-pgm-meeting-campaign",
+      "ok": true,
+      "detail": "200 · “Hero MotoCorp Mechanic Engagement Campaign | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/retail-design-expense-or-investment-in-brand-growth",
+      "ok": true,
+      "detail": "200 · “Retail Design: Expense or Investment in Brand Growth?” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/retail-branding-in-tier2N3Indian-cities-common-mistakes-and-smarter-strategies",
+      "ok": true,
+      "detail": "200 · “Retail Branding in Tier 2 & 3 Cities: Smart Strategies” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/retail-branding-for-gen-z-what-modern-consumers-expect",
+      "ok": true,
+      "detail": "200 · “Retail Branding for Gen Z: What Consumers Expect” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/retail-activation-engagement",
+      "ok": true,
+      "detail": "200 · “Retail Activation: Why the Shopkeeper Decides the Sale” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/mistakes-to-avoid-when-hiring-outdoor-advertising-companies",
+      "ok": true,
+      "detail": "200 · “Mistakes to Avoid When Hiring Outdoor Advertising Firms” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/metro-branding-bengaluru",
+      "ok": true,
+      "detail": "200 · “Metro Advertising & Train Branding in Bengaluru | Transit Media” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/karunya-university-strengthens-its-brand-footprint-in-coimbatore-with-advantage",
+      "ok": true,
+      "detail": "200 · “Karunya University Branding in Coimbatore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/how-to-choose-the-right-retail-branding-agency-in-india-a-complete-guide",
+      "ok": true,
+      "detail": "200 · “How to Choose the Right Retail Branding Agency in India” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/how-sustainable-retail-branding-attracts-and-retains-customers",
+      "ok": true,
+      "detail": "200 · “How Sustainable Retail Branding Wins Loyal Customers” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/how-retail-experience-design-agencies-use-psychology-to-drive-sales",
+      "ok": true,
+      "detail": "200 · “How Retail Experience Design Uses Psychology to Sell” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/how-advantage-strengthened-brand-identity-for-dr-mohans-diabetes-specialities-centre",
+      "ok": true,
+      "detail": "200 · “Dr Mohan's Diabetes Centre Branding | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/how-advantage-drives-real-results-with-taxi-wrap-advertising-in-india",
+      "ok": true,
+      "detail": "200 · “Taxi Wrap Advertising in India That Delivers | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/flushing-the-competition-ad-vantage-elevates-toto-retail-presence-with-premium-branding",
+      "ok": true,
+      "detail": "200 · “TOTO Premium Retail Branding Case Study | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/empowering-spring-fit-a-nationwide-dealer-branding-transformation-by-advantage",
+      "ok": true,
+      "detail": "200 · “Spring Fit Nationwide Dealer Branding | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/empowering-learning-how-advantage-amplified-buddy-guru-brand-presence-in-bangalore",
+      "ok": true,
+      "detail": "200 · “Buddy Guru Brand Presence in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/driving-buzz-ad-vantage-fuels-excitement-for-tvs-with-a-dynamic-on-ground-activation",
+      "ok": true,
+      "detail": "200 · “TVS On-Ground Brand Activation Case Study | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/customer-expectations-unveiled-what-they-really-want-from-modern-showroom-experiences",
+      "ok": true,
+      "detail": "200 · “What Customers Want From Modern Showroom Experiences” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/branding-agency-bangalore",
+      "ok": true,
+      "detail": "200 · “Branding Agency in Bangalore | AD Vantage Marketing” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/brand-activation-bangalore",
+      "ok": true,
+      "detail": "200 · “Brand Activation Agency in Bangalore | AD Vantage Marketing” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/beyond-a-makeover-what-really-happens-when-retail-store-branding-drives-footfall",
+      "ok": true,
+      "detail": "200 · “Beyond a Makeover: Retail Branding That Drives Footfall” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/best-fos-agency-in-India",
+      "ok": true,
+      "detail": "200 · “Best FOS Agency in India | AD Vantage Integrated Marketing” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/atoz-execution-ad-vantage-lights-up-sip-abacus-with-nationwide-flangee-board-branding",
+      "ok": true,
+      "detail": "200 · “SIP Abacus Nationwide Flange Board Branding | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/amplifying-idfc-first-bharat-limited-reach-through-innovative-medical-pouch-advertising",
+      "ok": true,
+      "detail": "200 · “IDFC First Bharat Medical Pouch Advertising | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-strengthens-tvs-credits-neighbourhood-presence-in-chennai-through-hyperlocal-brand-activation",
+      "ok": true,
+      "detail": "200 · “TVS Credit Hyperlocal Activation in Chennai | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-jio-mart-driving-digital-commerce-through-whatsapp-shopping",
+      "ok": true,
+      "detail": "200 · “JioMart WhatsApp Shopping Activation | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-hero-motocorp-powering-the-asli-hero-movement",
+      "ok": true,
+      "detail": "200 · “Hero MotoCorp 'Asli Hero' Brand Activation | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-executes-a-high-impact-sampling-campaign-for-british-biologicals",
+      "ok": true,
+      "detail": "200 · “British Biologicals Sampling Campaign | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation",
+      "ok": true,
+      "detail": "200 · “Empowering Women Entrepreneurs Through Ground Activation” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-elevates-glampies-brand-awareness-through-targeted-rwa-digital-display-advertising",
+      "ok": true,
+      "detail": "200 · “Glampies RWA Digital Display Advertising | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-elevates-3m-car-care-brand-visibility-through-in-shop-branding",
+      "ok": true,
+      "detail": "200 · “3M Car Care In-Shop Branding Case Study | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/advantage-boosts-slurrp-farms-reach-with-targeted-wet-sampling-campaign",
+      "ok": true,
+      "detail": "200 · “Slurrp Farm Wet Sampling Campaign | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/blog/ad-vantage-blueprint-for-karunya-university-brand-transformation",
+      "ok": true,
+      "detail": "200 · “Karunya University Brand Transformation | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/tricycle-advertising",
+      "ok": true,
+      "detail": "200 · “Tricycle Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/train-advertising-agency",
+      "ok": true,
+      "detail": "200 · “Train Advertising Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/society-activations-rwa-branding",
+      "ok": true,
+      "detail": "200 · “Society Activation Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/skywalk-advertising-services",
+      "ok": true,
+      "detail": "200 · “Skywalk Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/shop-to-shop-activity-marketing",
+      "ok": true,
+      "detail": "200 · “Shop-to-Shop Marketing in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/school-and-college-activations",
+      "ok": true,
+      "detail": "200 · “School & College Activation Services | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/roadshow-advertising-agency",
+      "ok": true,
+      "detail": "200 · “Roadshow Advertising Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/retail-branding-agency-in-india",
+      "ok": true,
+      "detail": "200 · “Retail Branding Agency in India services in Bengaluru | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/product-sampling-agency",
+      "ok": true,
+      "detail": "200 · “Product Sampling Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/petrol-bunk-hoardings",
+      "ok": true,
+      "detail": "200 · “Petrol Bunk Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/outdoor-hoarding-advertising",
+      "ok": true,
+      "detail": "200 · “Outdoor Hoarding Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/outdoor-advertising-agency-bangalore",
+      "ok": true,
+      "detail": "200 · “Outdoor Advertising Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/no-parking-boards-advertising",
+      "ok": true,
+      "detail": "200 · “No-Parking Board Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/newspaper-inserts-advertising",
+      "ok": true,
+      "detail": "200 · “Newspaper Insert Advertising Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/metro-advertising",
+      "ok": true,
+      "detail": "200 · “Metro Advertising Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/mall-activation-services",
+      "ok": true,
+      "detail": "200 · “Mall Activation Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/it-park-corporate-activations-bangalore",
+      "ok": true,
+      "detail": "200 · “IT Park Activations Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/inshop-branding-services",
+      "ok": true,
+      "detail": "200 · “In-Shop Branding Services in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/hypermarket-advertising",
+      "ok": true,
+      "detail": "200 · “Hypermarket Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/guerilla-marketing-agency-india",
+      "ok": true,
+      "detail": "200 · “Guerrilla Marketing Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/flyer-pamphlet-distribution-services",
+      "ok": true,
+      "detail": "200 · “Flyer Distribution Services in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/feet-on-street-marketing-services",
+      "ok": true,
+      "detail": "200 · “Feet-on-Street Marketing Agency Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/experimental-marketing-agency-in-india",
+      "ok": true,
+      "detail": "200 · “Experiential Marketing Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/exhibition-venue-branding-services",
+      "ok": true,
+      "detail": "200 · “Exhibition Venue Branding Bangalore - AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/direct-mail-marketing-services",
+      "ok": true,
+      "detail": "200 · “Direct Mail Marketing Bangalore - AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/digital-signage-advertising",
+      "ok": true,
+      "detail": "200 · “Digital Signage Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/digital-ooh-advertising-agency",
+      "ok": true,
+      "detail": "200 · “Digital OOH Agency Bangalore - AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/digital-brand-activation-services",
+      "ok": true,
+      "detail": "200 · “Digital Brand Activation Bangalore - AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/dealer-activation-services",
+      "ok": true,
+      "detail": "200 · “Dealer Activation Services in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/canopy-kiosk-activities-marketing",
+      "ok": true,
+      "detail": "200 · “Canopy & Kiosk Marketing Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/cab-advertising-services",
+      "ok": true,
+      "detail": "200 · “Cab Advertising Services in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/bus-shelter-advertising",
+      "ok": true,
+      "detail": "200 · “Bus Shelter Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/bus-advertising-agency",
+      "ok": true,
+      "detail": "200 · “Bus Advertising Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/brand-activation-services",
+      "ok": true,
+      "detail": "200 · “Brand Activation Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/banking-activation-services",
+      "ok": true,
+      "detail": "200 · “Banking Activation Services in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/auto-rickshaw-hood-advertising",
+      "ok": true,
+      "detail": "200 · “Auto-Rickshaw Hood Ads Bangalore - AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/app-marketing-agency-in-india",
+      "ok": true,
+      "detail": "200 · “App Marketing Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/apartments-advertising-in-india",
+      "ok": true,
+      "detail": "200 · “Apartment Advertising in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/airline-branding-airport-advertising",
+      "ok": true,
+      "detail": "200 · “Airport Advertising Agency in Bangalore | AD Vantage” · robots=noindex, follow"
+    },
+    {
+      "path": "/3d-hoardings-advertising",
+      "ok": true,
+      "detail": "200 · “Best 3D Hoardings for You services in Bengaluru | AD Vantage” · robots=noindex, follow"
+    }
+  ],
+  "variantChecks": [
+    {
+      "path": "/blog/two-brands-two-strategies-how-in-store-branding-can-make%E2%80%94or-break%E2%80%94your-retail-success",
+      "ok": true,
+      "detail": "200 (same resource as /blog/two-brands-two-strategies-how-in-store-branding-can-make—or-break—your-retail-success)"
+    },
+    {
+      "path": "/Contact",
+      "ok": true,
+      "detail": "308 → /contact (1 hop, final 200)"
+    },
+    {
+      "path": "/experimental-marketing-agency-in-india/",
+      "ok": true,
+      "detail": "308 → /experimental-marketing-agency-in-india (1 hop, final 200)"
+    },
+    {
+      "path": "/index",
+      "ok": false,
+      "detail": "200 (same resource as /)"
+    },
+    {
+      "path": "/mall-activation-services/",
+      "ok": true,
+      "detail": "308 → /mall-activation-services (1 hop, final 200)"
+    },
+    {
+      "path": "/privacy-policy/",
+      "ok": true,
+      "detail": "308 → /privacy-policy (1 hop, final 200)"
+    },
+    {
+      "path": "/METRO-ADVERTISING",
+      "ok": true,
+      "detail": "308 → /metro-advertising (1 hop, final 200)"
+    },
+    {
+      "path": "/index (redirect record)",
+      "ok": false,
+      "detail": "200 → null"
+    },
+    {
+      "path": "/unknown-path",
+      "ok": true,
+      "detail": "status 404 (must be a real 404, not a redirect to home)"
+    }
+  ],
+  "sitemapCheck": {
+    "path": "/sitemap.xml",
+    "ok": true,
+    "detail": "89 page URLs (expected 89), 1 file URLs"
+  }
+}

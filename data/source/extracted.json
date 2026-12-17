@@ -1,5 +1,5 @@
 {
-  "extractedAt": "2026-12-16T12:45:28.165Z",
+  "extractedAt": "2026-12-17T05:36:01.646Z",
   "totals": {
     "pages": 89,
     "byType": {
@@ -58,7 +58,7 @@
         "/index"
       ],
       "type": "home",
-      "contentHash": "19a5ecd19a98577f0fe6135a7feb6eb13db8db0b432c2ded8a1bd9446141ae41",
+      "contentHash": "fd04e5f25678d089d3e2dec794e17f38b591d1b78da93f8a43a345e85ea6471e",
       "meta": {
         "title": "Integrated Marketing Agency Bangalore | AD Vantage",
         "description": "AD Vantage is an integrated marketing agency in Bangalore for branding, retail, outdoor advertising, activations and launches. Request a quote. See details.",
@@ -251,7 +251,313 @@
           "cta": {
             "label": "Explore All",
             "href": "/our-work"
-          }
+          },
+          "images": [
+            {
+              "src": "https://advanintegrated.in/images/portfolio/corporate-event-management-done-by-advantage-integrated-marketing-for-ntt-security-400x284.webp",
+              "alt": "NTT Security corporate event management by AD Vantage Integrated"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Seagate_MICE-Event-400x284.webp",
+              "alt": "Seagate MICE event management and corporate event"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Seagate_Event-Management-2-400x284.webp",
+              "alt": "Seagate corporate event management"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Seagate_Dealers-Meet-400x284.webp",
+              "alt": "Seagate dealers meet event management"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-400x284.webp",
+              "alt": "Seagate corporate dealer meet event"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Seagate_Corporate-event-Dealer-meet-2-400x284.webp",
+              "alt": "Seagate corporate dealer meet event setup"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Raymond_store-launch-in-mall-400x284.webp",
+              "alt": "Raymond retail store launch in a shopping mall"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Raymond_Corporate-Event-400x284.webp",
+              "alt": "Raymond corporate event management"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Raymond__Corporate-event-Store-Launch1-400x284.webp",
+              "alt": "Raymond corporate event and store launch"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Harman_Store-Launch2-400x284.webp",
+              "alt": "Harman retail store launch event"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Harman_Store-Launch-400x284.webp",
+              "alt": "Harman store launch branding and activation"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-1-400x284.webp",
+              "alt": "Continental corporate MICE event"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Continental-_Corporate-Event-MICE-Event-400x284.webp",
+              "alt": "Continental corporate event management"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/corporate-conference-seagate-400x284.webp",
+              "alt": "Seagate corporate conference event"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/10-400x284.webp",
+              "alt": "Corporate event and brand activation project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/3-400x284.webp",
+              "alt": "Corporate event branding project by AD Vantage Integrated"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/1-400x284.webp",
+              "alt": "Brand activation and event management project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/9-400x284.webp",
+              "alt": "Corporate event branding project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/4-400x284.webp",
+              "alt": "Event management and promotional branding project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/2-400x284.webp",
+              "alt": "Corporate branding and event activation project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/11-400x284.webp",
+              "alt": "Corporate event and promotional branding project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/personalized-corporate-gifts-400x284.webp",
+              "alt": "Personalized corporate gifts and promotional merchandise"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-400x284.webp",
+              "alt": "Mitutoyo corporate branding project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-3-400x284.webp",
+              "alt": "Mitutoyo brand promotion and event display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-6-400x284.webp",
+              "alt": "Mitutoyo promotional branding display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-8-400x284.webp",
+              "alt": "Mitutoyo event branding setup"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-10-400x284.webp",
+              "alt": "Mitutoyo corporate promotional activity"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-9-400x284.webp",
+              "alt": "Mitutoyo brand activation display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-11-400x284.webp",
+              "alt": "Mitutoyo promotional event display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/mitutoyo-13-400x284.webp",
+              "alt": "Mitutoyo corporate branding activation"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/home-1-400x284.webp",
+              "alt": "Home branding and promotional campaign project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Digital-display-in-apartments-service-done-by-advantage-integrated-marketing-for-glampies-400x284.webp",
+              "alt": "Glampies digital display advertising in residential apartments"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/3m-car-care-2-400x284.webp",
+              "alt": "3M Car Care promotional branding project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/seagate-2-400x284.webp",
+              "alt": "Seagate corporate branding and event project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/seagate-1-400x284.webp",
+              "alt": "Seagate brand activation project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/seagate-400x284.webp",
+              "alt": "Seagate corporate event branding"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/seagate-4-400x284.webp",
+              "alt": "Seagate promotional event display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/indoor-ad-1-400x284.webp",
+              "alt": "Indoor advertising display and brand promotion"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/GK-Shampoo_display-ads-400x284.webp",
+              "alt": "GK Shampoo indoor display advertising"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Revolt_indoor-display-ads-400x284.webp",
+              "alt": "Revolt indoor display advertising campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/indoor-ad-revolt-400x284.webp",
+              "alt": "Revolt indoor advertising and promotional display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/outdoor-hoarding-service-done-by-advantage-integrated-marketing-for-indexplus-400x284.webp",
+              "alt": "Indexplus outdoor hoarding advertising campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Bus-branding-Service-done-by-AD-Vantage-Integrated-Marketing-for-SARADA-KRISHNA-HOMEOPATHIC-MEDICAL-COLLEGE-400x284.webp",
+              "alt": "Sarada Krishna Homeopathic Medical College bus branding"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Outdoor-advertising-for-Hikoki-done-by-ad-vantage-integrated-marketing-1-400x284.webp",
+              "alt": "Hikoki outdoor advertising campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/hoarding-outdoor-advertising-done-for-karunya-university-by-ad-vantage-integrated-marketing-400x284.webp",
+              "alt": "Karunya University outdoor hoarding advertising"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Hear_Zap-400x284.webp",
+              "alt": "HearZap brand promotion and advertising display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/yuva-400x284.webp",
+              "alt": "Yuva outdoor advertising and brand promotion"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/yuva-1-400x284.webp",
+              "alt": "Yuva promotional branding campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/yuva-2-400x284.webp",
+              "alt": "Yuva brand activation display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/yuva-4-400x284.webp",
+              "alt": "Yuva advertising and promotional campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/JBL_Lit-Flange-400x284.webp",
+              "alt": "JBL illuminated flange signage and branding"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/indoor-ads-standee-400x284.webp",
+              "alt": "Indoor advertising standee display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/India-Woods_Outdoor-Ads-Transit-Advertisement-400x284.webp",
+              "alt": "Indiawood transit advertising campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-1-400x284.webp",
+              "alt": "Indiawood outdoor hoarding advertising"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/India-wood_-Outdoor-ads-Hoarding-400x284.webp",
+              "alt": "Indiawood outdoor advertising hoarding"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/outdoor-ad-raymond-400x284.webp",
+              "alt": "Raymond outdoor advertising campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/Promotional-campaign-service-done-by-advantage-integrated-marketing-for-Parimatch-400x284.webp",
+              "alt": "Parimatch promotional campaign by AD Vantage Integrated"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/hewlett-packard-enterprise-1-400x284.webp",
+              "alt": "Hewlett Packard Enterprise brand activation project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/hogar-2-400x284.webp",
+              "alt": "Hogar outdoor branding and advertising project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/virgo-acp-1-400x284.webp",
+              "alt": "Virgo ACP branding and advertising display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/godrej-1-400x284.webp",
+              "alt": "Godrej brand promotion and advertising project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/jbl-4-400x284.webp",
+              "alt": "JBL retail branding and promotional display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/soch-1-400x284.webp",
+              "alt": "Soch retail branding and store promotion"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/citi-bank-1-400x284.webp",
+              "alt": "Citi Bank advertising and branding campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/2-1-400x284.webp",
+              "alt": "Outdoor advertising and brand promotion project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/6-1-400x284.webp",
+              "alt": "Corporate branding and promotional campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/3-1-400x284.webp",
+              "alt": "Retail advertising and brand activation project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/1-1-400x284.webp",
+              "alt": "Brand activation and outdoor advertising project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/1-1-400x284.webp",
+              "alt": "Corporate branding and promotional display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/5-1-400x284.webp",
+              "alt": "Outdoor advertising and marketing campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/4-1-400x284.webp",
+              "alt": "Brand promotion and event display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/7-1-400x284.webp",
+              "alt": "Retail branding and advertising project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/hogar-1-400x284.webp",
+              "alt": "Hogar branding and promotional campaign"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/jbl-3-400x284.webp",
+              "alt": "JBL retail advertising and brand display"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/jbl-2-400x284.webp",
+              "alt": "JBL promotional branding project"
+            },
+            {
+              "src": "https://advanintegrated.in/images/portfolio/jbl-1-400x284.webp",
+              "alt": "JBL indoor advertising and display branding"
+            }
+          ]
         },
         {
           "kind": "testimonials",
@@ -27160,7 +27466,7 @@
       "path": "/outdoor-advertising-agency-bangalore",
       "variants": [],
       "type": "service",
-      "contentHash": "361cd0f4f236348a2e482bcdc8dde3ea21751dae49dc2b9448a03377de437d6d",
+      "contentHash": "538b4d189905bceaf75409bd521e73a97233dcda06fbf9378fe32b79728c933a",
       "meta": {
         "title": "Outdoor Advertising Agency in Bangalore | AD Vantage",
         "description": "Plan Bangalore outdoor advertising with AD Vantage across hoardings, transit, digital OOH, activations and mobile formats. Request media planning support.",
@@ -27295,7 +27601,8 @@
           "cta": {
             "label": "View All",
             "href": "/our-work"
-          }
+          },
+          "images": []
         },
         {
           "kind": "features",
@@ -28656,7 +28963,7 @@
       "path": "/retail-branding-agency-in-india",
       "variants": [],
       "type": "service",
-      "contentHash": "bcb800fe126e05022961b40c9ab5b0b320294cbbd68b136927b38b3fa1f7d1d1",
+      "contentHash": "82d6c66d64a705bbcb8c0ccf563488ef544371aa59104ac950b73dc14b0efae2",
       "meta": {
         "title": "Advan Integrated",
         "description": "Advan Integrated official website.",
@@ -28761,7 +29068,8 @@
           "cta": {
             "label": "View All",
             "href": "/our-work"
-          }
+          },
+          "images": []
         },
         {
           "kind": "features",

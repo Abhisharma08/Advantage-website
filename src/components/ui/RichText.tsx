@@ -1,0 +1,56 @@
+import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
+import {
+  type JSXConvertersFunction,
+  LinkJSXConverter,
+  RichText as LexicalRichText,
+} from '@payloadcms/richtext-lexical/react'
+import React from 'react'
+
+import { encodePathForUrl, slugify } from '@/lib/routing/normalize'
+import { Media } from './Media'
+
+const internalDocToHref = ({ linkNode }: { linkNode: { fields: { doc?: { value?: unknown } | null } } }) => {
+  const value = linkNode.fields.doc?.value
+  if (value && typeof value === 'object' && 'path' in value && typeof (value as { path?: unknown }).path === 'string') {
+    return encodePathForUrl((value as { path: string }).path)
+  }
+  return '#'
+}
+
+function textOf(node: { children?: unknown[]; text?: string }): string {
+  if (typeof node.text === 'string') return node.text
+  return (node.children ?? []).map((c) => textOf(c as { children?: unknown[]; text?: string })).join('')
+}
+
+const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
+  ...defaultConverters,
+  ...LinkJSXConverter({ internalDocToHref: internalDocToHref as never }),
+  heading: ({ node, nodesToJSX }) => {
+    const Tag = node.tag as 'h2' | 'h3' | 'h4'
+    const id = slugify(textOf(node as never)).slice(0, 60) || undefined
+    return <Tag id={id}>{nodesToJSX({ nodes: node.children })}</Tag>
+  },
+  upload: ({ node }) => {
+    const value = node.value
+    if (typeof value !== 'object' || !value) return null
+    const caption = (node.fields as { caption?: string } | undefined)?.caption ?? (value as { caption?: string }).caption
+    return (
+      <figure>
+        <Media media={value as never} sizes="(min-width: 1024px) 720px, 100vw" size="feature" imgClassName="h-auto w-full" />
+        {caption ? <figcaption>{caption}</figcaption> : null}
+      </figure>
+    )
+  },
+})
+
+export function RichText({ data, className }: { data: SerializedEditorState | null | undefined | unknown; className?: string }) {
+  if (!data || typeof data !== 'object' || !('root' in (data as object))) return null
+  return <LexicalRichText data={data as SerializedEditorState} converters={converters} className={['prose-site', className].filter(Boolean).join(' ')} disableContainer={false} />
+}
+
+/** Plain text from a Lexical document (for excerpts and structured data). */
+export function lexicalToPlainText(data: unknown, max = 300): string {
+  if (!data || typeof data !== 'object' || !('root' in (data as object))) return ''
+  const text = textOf((data as { root: { children?: unknown[] } }).root as never)
+  return text.replace(/\s+/g, ' ').trim().slice(0, max)
+}

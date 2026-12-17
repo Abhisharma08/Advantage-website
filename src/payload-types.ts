@@ -1803,7 +1803,7 @@ export interface DeliveryJob {
   createdAt: string;
 }
 /**
- * Permanent redirects. Content routes always take precedence over redirects. Keep redirects at least one year (preferably indefinitely).
+ * Permanent redirects (served as HTTP 308, which search engines treat like 301). Content routes always take precedence over redirects. Keep redirects at least one year (preferably indefinitely).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
@@ -1834,7 +1834,6 @@ export interface Redirect {
         value: number | CaseStudy;
       } | null);
   toPath?: string | null;
-  statusCode?: ('301' | '308') | null;
   reason?: ('migration' | 'normalisation' | 'pathChange' | 'manual') | null;
   active?: boolean | null;
   notes?: string | null;
@@ -3196,7 +3195,6 @@ export interface RedirectsSelect<T extends boolean = true> {
   toType?: T;
   toReference?: T;
   toPath?: T;
-  statusCode?: T;
   reason?: T;
   active?: T;
   notes?: T;

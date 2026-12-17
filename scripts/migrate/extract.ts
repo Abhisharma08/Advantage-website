@@ -173,7 +173,7 @@ function sectionDrafts($: CheerioAPI, section: Cheerio<AnyNode>): SectionDraft[]
       if (ref && /portfolio/.test(ref.src)) images.push(ref)
     })
     const intro = cleanText(section.find('.common-heading p').first().text()) || null
-    drafts.push({ kind: 'projects', heading, cta: ctaFrom($, section) })
+    drafts.push({ kind: 'projects', heading, cta: ctaFrom($, section), images })
     if (intro) drafts.unshift({ kind: 'richText', body: [{ type: 'paragraph', children: [{ type: 'text', text: intro }] }] })
     return drafts
   }

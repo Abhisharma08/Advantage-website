@@ -4,7 +4,6 @@ import { sectionSettings } from '@/fields/sectionSettings'
 
 export const EnquiryFormBlock: Block = {
   slug: 'enquiryForm',
-  dbName: 'enquiry',
   interfaceName: 'EnquiryFormBlock',
   labels: { singular: 'Contact / enquiry form', plural: 'Enquiry forms' },
   admin: { group: 'Conversion' },
@@ -19,7 +18,6 @@ export const EnquiryFormBlock: Block = {
 
 export const ContactDetailsBlock: Block = {
   slug: 'contactDetails',
-  dbName: 'contact_det',
   interfaceName: 'ContactDetailsBlock',
   labels: { singular: 'Contact details', plural: 'Contact details' },
   admin: { group: 'Conversion' },
@@ -35,7 +33,7 @@ export const ContactDetailsBlock: Block = {
           name: 'showMap',
           type: 'checkbox',
           defaultValue: false,
-          label: 'Show map (loads only after the visitor clicks)',
+          label: 'Show map & directions links (no embedded tracking map)',
           admin: { width: '33%' },
         },
       ],

@@ -18,7 +18,6 @@ export function validateVideoUrl(value: unknown): true | string {
 
 export const GalleryBlock: Block = {
   slug: 'gallery',
-  dbName: 'gallery',
   interfaceName: 'GalleryBlock',
   labels: { singular: 'Image gallery', plural: 'Image galleries' },
   admin: { group: 'Media' },
@@ -57,7 +56,6 @@ export const GalleryBlock: Block = {
 
 export const LogoCloudBlock: Block = {
   slug: 'logoCloud',
-  dbName: 'logos',
   interfaceName: 'LogoCloudBlock',
   labels: { singular: 'Logo cloud', plural: 'Logo clouds' },
   admin: { group: 'Media' },
@@ -88,7 +86,6 @@ export const LogoCloudBlock: Block = {
 
 export const VideoBlock: Block = {
   slug: 'videoEmbed',
-  dbName: 'video',
   interfaceName: 'VideoBlock',
   labels: { singular: 'Video / embed', plural: 'Videos' },
   admin: { group: 'Media' },
@@ -120,7 +117,6 @@ export const VideoBlock: Block = {
 
 export const DownloadCardBlock: Block = {
   slug: 'downloadCard',
-  dbName: 'download',
   interfaceName: 'DownloadCardBlock',
   labels: { singular: 'Download card', plural: 'Download cards' },
   admin: { group: 'Conversion' },

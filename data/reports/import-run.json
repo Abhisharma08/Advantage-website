@@ -1,0 +1,1147 @@
+{
+  "generatedAt": "2026-12-17T05:49:52.711Z",
+  "mode": "write",
+  "media": {
+    "created": 0,
+    "existing": 265,
+    "failed": 0
+  },
+  "counts": {
+    "service-groups": {
+      "updated": 3
+    },
+    "clients": {
+      "unchanged": 41
+    },
+    "testimonials": {
+      "unchanged": 3
+    },
+    "services": {
+      "unchanged": 40
+    },
+    "posts": {
+      "unchanged": 40
+    },
+    "forms": {
+      "updated": 1
+    },
+    "pages": {
+      "updated": 1,
+      "unchanged": 8
+    },
+    "redirects": {
+      "updated": 1
+    }
+  },
+  "relinkedDocuments": 0,
+  "missingMedia": [
+    "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4",
+    "https://advanintegrated.in/images/blog/apollo_fos.jpg",
+    "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810262.webp"
+  ],
+  "rows": [
+    {
+      "sourceKey": "retail-branding",
+      "collection": "service-groups",
+      "outcome": "updated",
+      "flags": []
+    },
+    {
+      "sourceKey": "brand-activation",
+      "collection": "service-groups",
+      "outcome": "updated",
+      "flags": []
+    },
+    {
+      "sourceKey": "outdoor-ads",
+      "collection": "service-groups",
+      "outcome": "updated",
+      "flags": []
+    },
+    {
+      "sourceKey": "client:vegacity",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:virgo_logo",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:agrimlogo",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:ariseNshine",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:continental",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:ei",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:hearzap",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:hewlet",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:hikoki",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:hul",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:jbl-logo",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:nbc",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:plumgood",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:raymond",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:revolt",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:taggd",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:timken",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:tvs",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:wildbean",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:wipro",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:woodzon",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:wowmomo",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:jbm",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:ss",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:examroom",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client logo/name needs usage approval."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Karunya University",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Slurrp Farm",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:3M Car Care",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Glampies",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Going to School",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:British Biologicals",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Hero MotoCorp",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:JioMart",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:TVS Credit",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:IDFC FIRST Bharat",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:SIP Abacus",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:TVS Motor Company",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Buddy Guru",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Springfit",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:TOTO",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "client:story:Dr. Mohan’s Diabetes Specialities Centre",
+      "collection": "clients",
+      "outcome": "unchanged",
+      "flags": [
+        "Client named in campaign article; confirm permission for public case-study use."
+      ]
+    },
+    {
+      "sourceKey": "testimonial:/amar-mishra",
+      "collection": "testimonials",
+      "outcome": "unchanged",
+      "flags": [
+        "Testimonial lacks verifiable company/role; hidden until approved."
+      ]
+    },
+    {
+      "sourceKey": "testimonial:/jyothi-jain",
+      "collection": "testimonials",
+      "outcome": "unchanged",
+      "flags": [
+        "Testimonial lacks verifiable company/role; hidden until approved."
+      ]
+    },
+    {
+      "sourceKey": "testimonial:/aadesh-rawal",
+      "collection": "testimonials",
+      "outcome": "unchanged",
+      "flags": [
+        "Testimonial lacks verifiable company/role; hidden until approved."
+      ]
+    },
+    {
+      "sourceKey": "/3d-hoardings-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
+        "Contains marketing superlatives (best/top/leading) — approve or soften.",
+        "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."
+      ]
+    },
+    {
+      "sourceKey": "/airline-branding-airport-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/apartments-advertising-in-india",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/app-marketing-agency-in-india",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/auto-rickshaw-hood-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/banking-activation-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": []
+    },
+    {
+      "sourceKey": "/brand-activation-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften.",
+        "Card summary derived from the first paragraph — shorten/approve."
+      ]
+    },
+    {
+      "sourceKey": "/bus-advertising-agency",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/bus-shelter-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/cab-advertising-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/canopy-kiosk-activities-marketing",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/dealer-activation-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/digital-brand-activation-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/digital-ooh-advertising-agency",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/digital-signage-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/direct-mail-marketing-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": []
+    },
+    {
+      "sourceKey": "/exhibition-venue-branding-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/experimental-marketing-agency-in-india",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/feet-on-street-marketing-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/flyer-pamphlet-distribution-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/guerilla-marketing-agency-india",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/hypermarket-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/inshop-branding-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/it-park-corporate-activations-bangalore",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/mall-activation-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/metro-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/newspaper-inserts-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/no-parking-boards-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/outdoor-advertising-agency-bangalore",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/outdoor-hoarding-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/petrol-bunk-hoardings",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/product-sampling-agency",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/retail-branding-agency-in-india",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
+        "Contains marketing superlatives (best/top/leading) — approve or soften.",
+        "Card summary derived from the first paragraph — shorten/approve.",
+        "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."
+      ]
+    },
+    {
+      "sourceKey": "/roadshow-advertising-agency",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/school-and-college-activations",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/shop-to-shop-activity-marketing",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/skywalk-advertising-services",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/society-activations-rwa-branding",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/train-advertising-agency",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/tricycle-advertising",
+      "collection": "services",
+      "outcome": "unchanged",
+      "flags": [
+        "Contains marketing superlatives (best/top/leading) — approve or soften."
+      ]
+    },
+    {
+      "sourceKey": "/blog/ad-vantage-blueprint-for-karunya-university-brand-transformation",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Karunya University: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-boosts-slurrp-farms-reach-with-targeted-wet-sampling-campaign",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Slurrp Farm: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-elevates-3m-car-care-brand-visibility-through-in-shop-branding",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for 3M Car Care: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-elevates-glampies-brand-awareness-through-targeted-rwa-digital-display-advertising",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Glampies: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-empowers-young-women-entrepreneurs-through-strategic-ground-activation",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Going to School: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-executes-a-high-impact-sampling-campaign-for-british-biologicals",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for British Biologicals: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-hero-motocorp-powering-the-asli-hero-movement",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Hero MotoCorp: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-jio-mart-driving-digital-commerce-through-whatsapp-shopping",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for JioMart: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/advantage-strengthens-tvs-credits-neighbourhood-presence-in-chennai-through-hyperlocal-brand-activation",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for TVS Credit: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/amplifying-idfc-first-bharat-limited-reach-through-innovative-medical-pouch-advertising",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for IDFC FIRST Bharat: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/atoz-execution-ad-vantage-lights-up-sip-abacus-with-nationwide-flangee-board-branding",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for SIP Abacus: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/best-fos-agency-in-india",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/beyond-a-makeover-what-really-happens-when-retail-store-branding-drives-footfall",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/brand-activation-bangalore",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/branding-agency-bangalore",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/customer-expectations-unveiled-what-they-really-want-from-modern-showroom-experiences",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/driving-buzz-ad-vantage-fuels-excitement-for-tvs-with-a-dynamic-on-ground-activation",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for TVS Motor Company: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/empowering-learning-how-advantage-amplified-buddy-guru-brand-presence-in-bangalore",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Buddy Guru: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/empowering-spring-fit-a-nationwide-dealer-branding-transformation-by-advantage",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Springfit: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/flushing-the-competition-ad-vantage-elevates-toto-retail-presence-with-premium-branding",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for TOTO: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/how-advantage-drives-real-results-with-taxi-wrap-advertising-in-india",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/how-advantage-strengthened-brand-identity-for-dr-mohans-diabetes-specialities-centre",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Dr. Mohan’s Diabetes Specialities Centre: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/how-retail-experience-design-agencies-use-psychology-to-drive-sales",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/how-sustainable-retail-branding-attracts-and-retains-customers",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/how-to-choose-the-right-retail-branding-agency-in-india-a-complete-guide",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/karunya-university-strengthens-its-brand-footprint-in-coimbatore-with-advantage",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Karunya University: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/metro-branding-bengaluru",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/mistakes-to-avoid-when-hiring-outdoor-advertising-companies",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/retail-activation-engagement",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/retail-branding-for-gen-z-what-modern-consumers-expect",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/retail-branding-in-tier2n3indian-cities-common-mistakes-and-smarter-strategies",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/retail-design-expense-or-investment-in-brand-growth",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review.",
+        "Title spacing corrected (“ ?” → “?”)."
+      ]
+    },
+    {
+      "sourceKey": "/blog/strengthening-hero-motocorps-bond-with-mechanics-he-mechanic-pgm-meeting-campaign",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Campaign story for Hero MotoCorp: confirm client approval before promoting under Our Work."
+      ]
+    },
+    {
+      "sourceKey": "/blog/top-fashion-retail-branding-secrets-every-store-should-know",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/turning-festive-season-into-footfall-season-how-smart-retail-branding-wins-big-in-india",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/two-brands-two-strategies-how-in-store-branding-can-make—or-break—your-retail-success",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/what-is-brand-activation-importance-benefits-growth",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/what-is-retail-branding-benefits-customer-engagement",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/when-beauty-meets-purpose-framing-a-retail-branding-strategy-that-works",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends",
+      "collection": "posts",
+      "outcome": "unchanged",
+      "flags": [
+        "Related services assigned by keyword — review."
+      ]
+    },
+    {
+      "sourceKey": "form:enquiry",
+      "collection": "forms",
+      "outcome": "updated",
+      "flags": [
+        "Confirmation and consent wording are new interface copy — approve with privacy policy."
+      ]
+    },
+    {
+      "sourceKey": "/",
+      "collection": "pages",
+      "outcome": "updated",
+      "flags": [
+        "Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval.",
+        "Home composed from source sections; section headings/ordering need approval.",
+        "Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage.",
+        "Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero.",
+        "“From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case."
+      ]
+    },
+    {
+      "sourceKey": "/services",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": []
+    },
+    {
+      "sourceKey": "/about",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": [
+        "Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval.",
+        "Team section excluded (spare-parts biographies / external emails) pending client approval."
+      ]
+    },
+    {
+      "sourceKey": "/our-work",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": [
+        "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
+        "Portfolio photos are 400×284 thumbnails on the source; request high-resolution originals.",
+        "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."
+      ]
+    },
+    {
+      "sourceKey": "/client",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": [
+        "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
+        "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."
+      ]
+    },
+    {
+      "sourceKey": "/contact",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": [
+        "Business hours conflict on source (9–6 vs 10–6); contact-page hours used pending confirmation."
+      ]
+    },
+    {
+      "sourceKey": "/blog",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": []
+    },
+    {
+      "sourceKey": "/privacy-policy",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": [
+        "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
+      ]
+    },
+    {
+      "sourceKey": "/terms-conditions",
+      "collection": "pages",
+      "outcome": "unchanged",
+      "flags": [
+        "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
+      ]
+    },
+    {
+      "sourceKey": "redirect:/index",
+      "collection": "redirects",
+      "outcome": "updated",
+      "flags": []
+    }
+  ]
+}

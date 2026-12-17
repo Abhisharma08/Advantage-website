@@ -3,7 +3,6 @@ import type { Field } from 'payload'
 /** Shared, design-token-limited section settings for every block (master prompt §7). */
 export const sectionSettings: Field = {
   name: 'settings',
-  dbName: 'st',
   type: 'group',
   label: 'Section settings',
   interfaceName: 'SectionSettings',

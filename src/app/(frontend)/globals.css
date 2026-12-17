@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/*
+ * AD Vantage design tokens, derived from the logo (black, slate grey, leaf green #6CB442/#36A848).
+ * Ink text on cool paper; signal green (logo hue, darkened to pass WCAG AA) for actions;
+ * route = the logo's leaf green, used only for decorative route lines and markers (never text).
+ * One family (Archivo) using its width axis: expanded, heavy headings like street signage.
+ */
+@theme {
+  --color-ink: #1d2321;
+  --color-paper: #f7f8f5;
+  --color-white: #ffffff;
+  --color-signal: #23803a;
+  --color-signal-dark: #1a6330;
+  --color-signal-tint: #e8f4e3;
+  --color-route: #6cb442;
+  --color-stone: #5b6360;
+  --color-rule: #d9ded9;
+  --color-danger: #b3261e;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: 1.25 (major third) from 17px body */
+  --text-step--1: 0.875rem;
+  --text-step-0: 1.0625rem;
+  --text-step-1: 1.3125rem;
+  --text-step-2: 1.625rem;
+  --text-step-3: 2.0625rem;
+  --text-step-4: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+  --text-step-5: clamp(2.6rem, 1.6rem + 4.4vw, 4.75rem);
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-step-0);
+    line-height: 1.6;
+    font-variation-settings: 'wdth' 100;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'wdth' 118;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: var(--text-step-5);
+  }
+  h2 {
+    font-size: var(--text-step-4);
+  }
+  h3 {
+    font-size: var(--text-step-2);
+    font-variation-settings: 'wdth' 110;
+  }
+  h4 {
+    font-size: var(--text-step-1);
+    font-weight: 700;
+    font-variation-settings: 'wdth' 105;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-signal-dark);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-signal-tint);
+    color: var(--color-ink);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-route);
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Long-form copy from the CMS */
+  .prose-site > * + * {
+    margin-top: 1em;
+  }
+  .prose-site h2 {
+    font-size: var(--text-step-3);
+    margin-top: 1.8em;
+  }
+  .prose-site h3 {
+    font-size: var(--text-step-2);
+    margin-top: 1.6em;
+  }
+  .prose-site h4 {
+    font-size: var(--text-step-1);
+    margin-top: 1.4em;
+  }
+  .prose-site h2 + *,
+  .prose-site h3 + *,
+  .prose-site h4 + * {
+    margin-top: 0.5em;
+  }
+  .prose-site a {
+    color: var(--color-signal-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .prose-site a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose-site ul,
+  .prose-site ol {
+    padding-left: 1.3em;
+  }
+  .prose-site ul {
+    list-style: square;
+  }
+  .prose-site ul li::marker {
+    color: var(--color-signal);
+  }
+  .prose-site ol {
+    list-style: decimal;
+  }
+  .prose-site li + li {
+    margin-top: 0.35em;
+  }
+  .prose-site blockquote {
+    border-left: 4px solid var(--color-route);
+    padding-left: 1.25rem;
+    font-size: var(--text-step-1);
+  }
+  .prose-site figure img {
+    border-radius: var(--radius-sm);
+  }
+  .prose-site figcaption {
+    font-size: var(--text-step--1);
+    color: var(--color-stone);
+    margin-top: 0.5rem;
+  }
+  .prose-site hr {
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+    margin-block: 2.5rem;
+  }
+  .on-dark .prose-site a {
+    color: #fff;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.35rem;
+    font-weight: 700;
+    font-variation-settings: 'wdth' 110;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms;
+  }
+  .btn-primary {
+    background: var(--color-signal);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-signal-dark);
+  }
+  .btn-secondary {
+    border: 2px solid currentColor;
+  }
+  .btn-secondary:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .link-text {
+    font-weight: 700;
+    color: var(--color-signal-dark);
+    text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

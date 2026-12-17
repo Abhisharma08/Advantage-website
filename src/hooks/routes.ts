@@ -249,7 +249,6 @@ async function upsertDocRedirect(req: PayloadRequest, fromPath: string, collecti
     fromKey,
     toType: 'reference' as const,
     toReference: { relationTo: collection, value: Number(id) } as never,
-    statusCode: '301' as const,
     reason: 'pathChange' as const,
     active: true,
     notes: `Created automatically when the published URL changed (${new Date().toISOString().slice(0, 10)}).`,

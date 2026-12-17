@@ -55,11 +55,12 @@ async function RouteMap({ heading, intro, settings }: { heading?: string | null;
             const stops = [...(hubService ? [hubService] : []), ...groupServices.filter((s) => s.path !== hub)]
             const line = LINE_COLOURS[gi % LINE_COLOURS.length]
             const ring = STOP_RING[gi % STOP_RING.length]
+            const LineHeading = heading ? 'h3' : 'h2'
             return (
               <nav key={group.id} aria-label={`${group.name} services`}>
                 <div className="flex items-center gap-3">
                   <span aria-hidden="true" className={`h-4 w-10 rounded-full ${line}`} />
-                  <h3 className="text-step-2">
+                  <LineHeading className="text-step-2">
                     {hub ? (
                       <Link href={encodePathForUrl(hub)} className="underline-offset-4 hover:underline">
                         {group.name}
@@ -67,7 +68,7 @@ async function RouteMap({ heading, intro, settings }: { heading?: string | null;
                     ) : (
                       group.name
                     )}
-                  </h3>
+                  </LineHeading>
                 </div>
                 {group.description ? <p className="mt-3 text-stone">{group.description}</p> : null}
                 <ol className="relative mt-6 ml-[0.55rem] border-l-0">
@@ -192,7 +193,7 @@ export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGr
             </Link>
           ) : null}
         </div>
-        <WorkFilterClient filters={filters} items={items.map((i) => ({ key: i.key, serviceIds: i.serviceIds, node: <WorkCard item={i} /> }))} />
+        <WorkFilterClient filters={filters} items={items.map((i) => ({ key: i.key, serviceIds: i.serviceIds, node: <WorkCard item={i} headingLevel={block.heading ? 3 : 2} /> }))} />
       </div>
     </Section>
   )
@@ -220,7 +221,7 @@ export async function ArticleFeedBlock({ block, ctx }: BlockProps<'articleFeed'>
         <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {result.docs.map((p) => (
             <li key={p.id}>
-              <PostCard post={p as Post} />
+              <PostCard post={p as Post} headingLevel={block.heading ? 3 : 2} />
             </li>
           ))}
         </ul>

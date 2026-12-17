@@ -157,6 +157,7 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'logoOnDark', type: 'upload', relationTo: 'media', admin: { width: '50%' } },
               ],
             },
+            { name: 'favicon', type: 'upload', relationTo: 'media', admin: { description: 'Square PNG, at least 64×64.' } },
             { name: 'foundingYear', type: 'number', admin: { description: 'Only if verified.' } },
           ],
         },

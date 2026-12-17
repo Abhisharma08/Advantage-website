@@ -15,7 +15,7 @@ import type { AnyNode } from 'domhandler'
 import { canonicalizePath, normalizedKey } from '../../src/lib/routing/normalize'
 import type { BlockNode, FeatureItem, ImageRef, SectionDraft } from './lib/ast'
 import { blockText } from './lib/ast'
-import { blocksFrom, cleanText, imageFrom, inlineFrom, resolveHref, resolveSrc, SOURCE_ORIGIN } from './lib/html'
+import { blocksFrom, cleanText, imageFrom, resolveHref, resolveSrc, SOURCE_ORIGIN } from './lib/html'
 import type { CrawlRecord } from './crawl'
 
 const DATA_DIR = path.resolve(process.cwd(), 'data/source')
@@ -69,10 +69,6 @@ function parseHeroBackgrounds(css: string): Map<string, string> {
     map.set(m[1]!, new URL(url, SOURCE_ORIGIN).toString())
   }
   return map
-}
-
-function textOf($: CheerioAPI, el: Cheerio<AnyNode>): string {
-  return cleanText(el.text())
 }
 
 function ctaFrom($: CheerioAPI, el: Cheerio<AnyNode>): { label: string; href: string } | undefined {

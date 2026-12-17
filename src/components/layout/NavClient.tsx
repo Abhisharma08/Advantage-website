@@ -31,7 +31,12 @@ function DesktopMenu({ item }: { item: Extract<NavItem, { kind: 'menu' }> }) {
   const id = useId()
   const ref = useRef<HTMLLIElement>(null)
   const pathname = usePathname()
-  useEffect(() => setOpen(false), [pathname])
+  const [lastPath, setLastPath] = useState(pathname)
+  if (pathname !== lastPath) {
+    // Close the menu after navigation (state adjustment during render, no effect).
+    setLastPath(pathname)
+    setOpen(false)
+  }
   useEffect(() => {
     if (!open) return
     const onDoc = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
@@ -107,7 +112,11 @@ export function MobileNav({ items, cta, phone }: { items: NavItem[]; cta?: NavLi
   const pathname = usePathname()
   const panelId = useId()
   const buttonRef = useRef<HTMLButtonElement>(null)
-  useEffect(() => setOpen(false), [pathname])
+  const [lastPath, setLastPath] = useState(pathname)
+  if (pathname !== lastPath) {
+    setLastPath(pathname)
+    setOpen(false)
+  }
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     if (!open) return

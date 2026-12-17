@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+media
+data/source/raw
+data/source/media
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.docx

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import React, { useState } from 'react'
 
 function embedUrl(url: string): string | null {
@@ -31,7 +32,7 @@ export function VideoEmbedClient({ url, title, posterUrl }: { url: string; title
         <iframe src={src} title={title} className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
       ) : (
         <button type="button" onClick={() => setActive(true)} className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
-          {posterUrl ? <img src={posterUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" /> : null}
+          {posterUrl ? <Image src={posterUrl} alt="" fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover opacity-60" /> : null}
           <span className="relative grid h-16 w-16 place-items-center rounded-full bg-signal group-hover:bg-signal-dark" aria-hidden="true">
             ▶
           </span>

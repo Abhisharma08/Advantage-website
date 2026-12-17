@@ -83,16 +83,17 @@ export function workFromCase(c: Pick<CaseStudy, 'id' | 'title' | 'path' | 'summa
   }
 }
 
-export function WorkCard({ item }: { item: WorkItem }) {
+export function WorkCard({ item, headingLevel = 3 }: { item: WorkItem; headingLevel?: 2 | 3 }) {
+  const H = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <article className="group relative">
       <Media media={item.cover as never} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-[4/3] h-auto w-full rounded-[var(--radius-sm)] object-cover" />
       {item.clientName ? <p className="mt-4 text-step--1 font-semibold text-signal-dark">{item.clientName}</p> : null}
-      <h3 className="mt-1 text-step-1">
+      <H className="mt-1 text-step-1">
         <Link href={encodePathForUrl(item.path)} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4" data-track="view_case_study">
           {item.title}
         </Link>
-      </h3>
+      </H>
       {item.summary ? <p className="mt-2 line-clamp-2 text-stone">{item.summary}</p> : null}
     </article>
   )

@@ -56,7 +56,6 @@ export function canonicalizePath(input: string): string {
   for (const segment of segments) {
     if (segment === '.' || segment === '..') throw new InvalidPathError('Path traversal segments are not allowed')
   }
-  // eslint-disable-next-line no-control-regex
   if (/[\u0000-\u001f\u007f<>"`\\{}|^]/.test(value)) {
     throw new InvalidPathError('Path contains characters that are not allowed')
   }

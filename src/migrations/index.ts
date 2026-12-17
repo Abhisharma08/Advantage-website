@@ -1,2 +1,15 @@
-// Populated by `pnpm migration:create`. Do not edit by hand.
-export const migrations = []
+import * as migration_20261217_060149_initial from './20261217_060149_initial';
+import * as migration_20261217_060743_add_site_favicon from './20261217_060743_add_site_favicon';
+
+export const migrations = [
+  {
+    up: migration_20261217_060149_initial.up,
+    down: migration_20261217_060149_initial.down,
+    name: '20261217_060149_initial',
+  },
+  {
+    up: migration_20261217_060743_add_site_favicon.up,
+    down: migration_20261217_060743_add_site_favicon.down,
+    name: '20261217_060743_add_site_favicon'
+  },
+];

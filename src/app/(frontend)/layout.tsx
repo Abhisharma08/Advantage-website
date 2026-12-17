@@ -8,14 +8,14 @@ import { Header } from '@/components/layout/Header'
 import { LivePreviewListener } from '@/components/preview/LivePreviewListener'
 import { getGlobal, isDraftMode } from '@/lib/cms/queries'
 import { indexingAllowed } from '@/lib/seo/metadata'
-import { getServerSideURL } from '@/lib/url'
+import { getServerSideURL, mediaSrc } from '@/lib/url'
 import './globals.css'
 
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const [seo, site] = await Promise.all([getGlobal('seo-settings'), getGlobal('site-settings')])
-  const favicon = typeof site.logo === 'object' && site.logo?.sizes?.thumbnail?.url ? site.logo.sizes.thumbnail.url : undefined
+  const favicon = typeof site.favicon === 'object' && site.favicon?.url ? mediaSrc(site.favicon.url) : undefined
   return {
     metadataBase: new URL(getServerSideURL()),
     title: { default: seo.defaultTitle || site.siteName, template: `%s` },
@@ -39,6 +39,8 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         {draft ? (
           <div className="bg-signal-tint px-4 py-2 text-center text-step--1 font-semibold text-ink">
             Preview mode — you are viewing unpublished changes.{' '}
+            {/* Route handler (clears the draft cookie), so a full navigation is required. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/next/exit-preview" className="underline">
               Exit preview
             </a>

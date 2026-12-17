@@ -39,9 +39,13 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
   const [message, setMessage] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const idempotencyKey = useRef<string>(newKey())
-  const startedAt = useRef<number>(Date.now())
+  const startedAt = useRef<number>(0)
   const summaryRef = useRef<HTMLDivElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
 
   useEffect(() => {
     if (status === 'success') successRef.current?.focus()

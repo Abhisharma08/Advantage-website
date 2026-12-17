@@ -1,25 +1,43 @@
 'use client'
 
 import Script from 'next/script'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useSyncExternalStore } from 'react'
 
 import { track } from './track'
 
 const CONSENT_KEY = 'adv-analytics-consent'
 type Consent = 'granted' | 'denied' | null
 
+// Consent lives in localStorage; expose it as an external store (SSR snapshot: "unknown").
+const listeners = new Set<() => void>()
+const consentStore = {
+  subscribe(cb: () => void) {
+    listeners.add(cb)
+    window.addEventListener('storage', cb)
+    return () => {
+      listeners.delete(cb)
+      window.removeEventListener('storage', cb)
+    }
+  },
+  get(): Consent | 'unknown' {
+    return (window.localStorage.getItem(CONSENT_KEY) as Consent) ?? null
+  },
+  set(value: 'granted' | 'denied') {
+    window.localStorage.setItem(CONSENT_KEY, value)
+    listeners.forEach((l) => l())
+  },
+}
+
 /**
  * Loads exactly one analytics mechanism (GTM *or* GA4), only after consent when required,
  * and forwards declarative click events (data-track) without personal data.
  */
 export function Analytics({ mode, gtmId, ga4Id, requireConsent }: { mode: 'none' | 'gtm' | 'ga4'; gtmId?: string | null; ga4Id?: string | null; requireConsent: boolean }) {
-  const [consent, setConsent] = useState<Consent>(null)
-  const [ready, setReady] = useState(false)
+  const stored = useSyncExternalStore(consentStore.subscribe, consentStore.get, () => 'unknown' as const)
+  const ready = stored !== 'unknown'
+  const consent: Consent = stored === 'unknown' ? null : stored
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(CONSENT_KEY) as Consent
-    setConsent(stored)
-    setReady(true)
     // Keep UTM parameters for the session so a later enquiry can be attributed.
     const params = new URLSearchParams(window.location.search)
     for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
@@ -37,10 +55,7 @@ export function Analytics({ mode, gtmId, ga4Id, requireConsent }: { mode: 'none'
 
   if (mode === 'none') return null
   const allowed = !requireConsent || consent === 'granted'
-  const decide = (value: 'granted' | 'denied') => {
-    window.localStorage.setItem(CONSENT_KEY, value)
-    setConsent(value)
-  }
+  const decide = (value: 'granted' | 'denied') => consentStore.set(value)
 
   return (
     <>

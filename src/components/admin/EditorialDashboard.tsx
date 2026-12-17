@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { ServerProps } from 'payload'
 import React from 'react'
 
@@ -34,7 +35,7 @@ export async function EditorialDashboard({ payload, user }: ServerProps) {
           <ul style={{ margin: 0, paddingLeft: 18 }}>
             {drafts.map((d) => (
               <li key={d.collection}>
-                <a href={`/admin/collections/${d.collection}?where[_status][equals]=draft`}>{d.collection}</a>: {d.count}
+                <Link href={`/admin/collections/${d.collection}?where[_status][equals]=draft`}>{d.collection}</Link>: {d.count}
               </li>
             ))}
           </ul>
@@ -46,7 +47,7 @@ export async function EditorialDashboard({ payload, user }: ServerProps) {
           <ul style={{ margin: 0, paddingLeft: 18 }}>
             {recent.docs.map((p) => (
               <li key={p.id}>
-                <a href={`/admin/collections/posts/${p.id}`}>{p.title}</a>
+                <Link href={`/admin/collections/posts/${p.id}`}>{p.title}</Link>
               </li>
             ))}
           </ul>
@@ -56,11 +57,11 @@ export async function EditorialDashboard({ payload, user }: ServerProps) {
         <div style={card}>
           <h3 style={{ marginTop: 0 }}>Leads</h3>
           <p style={{ margin: 0 }}>
-            <a href="/admin/collections/form-submissions?where[status][equals]=new">{newLeads.totalDocs} new</a>
+            <Link href="/admin/collections/form-submissions?where[status][equals]=new">{newLeads.totalDocs} new</Link>
             {failedDeliveries && failedDeliveries.totalDocs > 0 ? (
               <>
                 {' · '}
-                <a href="/admin/collections/delivery-jobs?where[status][in]=failed,dead">{failedDeliveries.totalDocs} delivery problems</a>
+                <Link href="/admin/collections/delivery-jobs?where[status][in]=failed,dead">{failedDeliveries.totalDocs} delivery problems</Link>
               </>
             ) : null}
           </p>

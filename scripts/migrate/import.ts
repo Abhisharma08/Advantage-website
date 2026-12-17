@@ -19,7 +19,7 @@ import * as cheerio from 'cheerio'
 import { getPayload, type CollectionSlug, type Payload, type PayloadRequest } from 'payload'
 
 import { canonicalizePath, normalizedKey } from '../../src/lib/routing/normalize'
-import type { BlockNode, ImageRef, SectionDraft } from './lib/ast'
+import type { BlockNode, SectionDraft } from './lib/ast'
 import { blockText } from './lib/ast'
 import { blocksToLexical, plainParagraphs, relinkLexical, type LexicalDoc } from './lib/lexical'
 import type { MediaManifestEntry } from './media-download'
@@ -244,7 +244,7 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
         {
           blockType: 'textImage',
           heading: s.heading,
-          body: lex(s.body, false),
+          body: lex(s.body.map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)), false),
           media,
           imagePosition: s.imagePosition,
           ...(s.cta ? { cta: internalLink(s.cta.href, s.cta.label) } : {}),
@@ -718,6 +718,7 @@ async function main() {
         description: home.meta.description ?? undefined,
         logo: mediaId('https://advanintegrated.in/images/logo.png') ?? undefined,
         logoOnDark: mediaId('https://advanintegrated.in/images/white-logo.png') ?? undefined,
+        favicon: mediaId('https://advanintegrated.in/images/favicon.png') ?? undefined,
         phone: '+919980168193',
         phoneDisplay: '+91-9980168193',
         whatsapp: '919980168193',

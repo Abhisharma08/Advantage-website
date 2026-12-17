@@ -1136,8 +1136,8 @@
     },
     {
       "path": "/index",
-      "ok": false,
-      "detail": "200 (same resource as /)"
+      "ok": true,
+      "detail": "308 → / (1 hop, final 200)"
     },
     {
       "path": "/mall-activation-services/",
@@ -1156,8 +1156,8 @@
     },
     {
       "path": "/index (redirect record)",
-      "ok": false,
-      "detail": "200 → null"
+      "ok": true,
+      "detail": "308 → /"
     },
     {
       "path": "/unknown-path",

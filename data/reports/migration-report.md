@@ -1,6 +1,6 @@
 # Migration validation report
 
-Generated: 2026-12-17T05:47:14.276Z · HTTP checks against http://localhost:3000
+Generated: 2026-12-17T06:18:28.934Z · HTTP checks against http://localhost:3000
 
 ## Reconciliation
 
@@ -64,11 +64,11 @@ All 89 published pages return 200 with exactly one H1, a title, a meta descripti
 - ✅ /blog/two-brands-two-strategies-how-in-store-branding-can-make%E2%80%94or-break%E2%80%94your-retail-success: 200 (same resource as /blog/two-brands-two-strategies-how-in-store-branding-can-make—or-break—your-retail-success)
 - ✅ /Contact: 308 → /contact (1 hop, final 200)
 - ✅ /experimental-marketing-agency-in-india/: 308 → /experimental-marketing-agency-in-india (1 hop, final 200)
-- ❌ /index: 200 (same resource as /)
+- ✅ /index: 308 → / (1 hop, final 200)
 - ✅ /mall-activation-services/: 308 → /mall-activation-services (1 hop, final 200)
 - ✅ /privacy-policy/: 308 → /privacy-policy (1 hop, final 200)
 - ✅ /METRO-ADVERTISING: 308 → /metro-advertising (1 hop, final 200)
-- ❌ /index (redirect record): 200 → null
+- ✅ /index (redirect record): 308 → /
 - ✅ /unknown-path: status 404 (must be a real 404, not a redirect to home)
 
 ## HTTP: sitemap
@@ -83,7 +83,7 @@ All 89 published pages return 200 with exactly one H1, a title, a meta descripti
 - **pages:/client** (pages): Generic source <title> ("Advan Integrated"); new SEO title needs approval. · Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title.
 - **pages:/our-work** (pages): Generic source <title> ("Advan Integrated"); new SEO title needs approval. · Portfolio photos are 400×284 thumbnails on the source; request high-resolution originals. · Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title.
 - **pages:/about** (pages): Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval. · Team section excluded (spare-parts biographies / external emails) pending client approval.
-- **pages:/** (pages): Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval. · Home composed from source sections; section headings/ordering need approval. · “From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case.
+- **pages:/** (pages): Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval. · Home composed from source sections; section headings/ordering need approval. · Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage. · Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero. · “From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case.
 - **forms:form:enquiry** (forms): Confirmation and consent wording are new interface copy — approve with privacy policy.
 - **posts:/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends** (posts): Related services assigned by keyword — review.
 - **posts:/blog/when-beauty-meets-purpose-framing-a-retail-branding-strategy-that-works** (posts): Related services assigned by keyword — review.

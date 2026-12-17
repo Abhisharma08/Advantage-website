@@ -24,6 +24,8 @@ test.describe('public site', () => {
       ['/Contact', '/contact'],
       ['/mall-activation-services/', '/mall-activation-services'],
       ['/index', '/'],
+      ['/About/', '/about'],
+      ['/BLOG/BEST-FOS-AGENCY-IN-INDIA', '/blog/best-fos-agency-in-India'],
     ]) {
       const r = await request.get(from!, { maxRedirects: 0 })
       expect([301, 308]).toContain(r.status())

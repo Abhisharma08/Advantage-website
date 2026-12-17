@@ -55,12 +55,15 @@ export function inlineToLexical(nodes: InlineNode[], resolveLink?: LinkResolver)
   return out
 }
 
-/** Shift heading levels so the shallowest heading becomes h2 (the template owns h1). */
+/**
+ * Re-ranks heading levels so the shallowest becomes h2 (the template owns h1) and no level is
+ * skipped (h2 → h4 becomes h2 → h3), preserving the relative hierarchy.
+ */
 export function normaliseHeadings(blocks: BlockNode[]): BlockNode[] {
-  const levels = blocks.filter((b) => b.type === 'heading').map((b) => (b as { level: number }).level)
+  const levels = [...new Set(blocks.filter((b) => b.type === 'heading').map((b) => (b as { level: number }).level))].sort((a, b) => a - b)
   if (!levels.length) return blocks
-  const shift = Math.min(...levels) - 2
-  return blocks.map((b) => (b.type === 'heading' ? { ...b, level: Math.min(4, Math.max(2, b.level - shift)) as 2 | 3 | 4 } : b))
+  const rank = new Map(levels.map((l, i) => [l, Math.min(4, 2 + i) as 2 | 3 | 4]))
+  return blocks.map((b) => (b.type === 'heading' ? { ...b, level: rank.get(b.level)! } : b))
 }
 
 export function blocksToLexical(

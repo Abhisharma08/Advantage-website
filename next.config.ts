@@ -39,6 +39,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  // Trailing slashes are normalised by src/proxy.ts together with case, in a single redirect.
+  skipTrailingSlashRedirect: true,
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: mediaHost ? [{ protocol: mediaHost.protocol.replace(':', '') as 'https' | 'http', hostname: mediaHost.hostname }] : [],

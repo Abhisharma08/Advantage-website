@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:49:52.711Z",
+  "generatedAt": "2026-12-17T06:07:42.265Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -26,8 +26,8 @@
       "updated": 1
     },
     "pages": {
-      "updated": 1,
-      "unchanged": 8
+      "updated": 2,
+      "unchanged": 7
     },
     "redirects": {
       "updated": 1
@@ -1082,7 +1082,7 @@
     {
       "sourceKey": "/about",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval.",
         "Team section excluded (spare-parts biographies / external emails) pending client approval."

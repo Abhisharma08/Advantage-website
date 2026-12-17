@@ -15,7 +15,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import * as cheerio from 'cheerio'
 
-import { canonicalizePath, normalizedKey } from '../../src/lib/routing/normalize'
+import { normalizedKey } from '../../src/lib/routing/normalize'
 import { KNOWN_ARTICLE_PATHS, KNOWN_NAV_PATHS } from './lib/known-urls'
 
 const ORIGIN = 'https://advanintegrated.in'

@@ -3422,6 +3422,10 @@ export interface SiteSetting {
   logo?: (number | null) | Media;
   logoOnDark?: (number | null) | Media;
   /**
+   * Square PNG, at least 64×64.
+   */
+  favicon?: (number | null) | Media;
+  /**
    * Only if verified.
    */
   foundingYear?: number | null;
@@ -3606,6 +3610,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   description?: T;
   logo?: T;
   logoOnDark?: T;
+  favicon?: T;
   foundingYear?: T;
   phone?: T;
   phoneDisplay?: T;

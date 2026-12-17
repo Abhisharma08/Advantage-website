@@ -437,7 +437,8 @@ async function main() {
   const homeCards = new Map<string, (typeof homeFeatureItems)[number]>()
   for (const [key, title] of [['retail-branding', /retail/i], ['outdoor-ads', /outdoor/i], ['brand-activation', /activation/i]] as const) {
     const item = homeFeatureItems.find((it) => title.test(it.title))
-    if (item) homeCards.set(key, item)
+    // Source typo: sentences run together without a space (“them.Through”).
+    if (item) homeCards.set(key, { ...item, text: item.text?.replace(/([a-z])\.(?=[A-Z][a-z])/g, '$1. ') ?? item.text })
   }
   const groupIds = new Map<string, number>()
   for (const g of SERVICE_GROUPS) {

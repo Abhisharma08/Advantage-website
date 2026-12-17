@@ -1,6 +1,6 @@
 # Migration validation report
 
-Generated: 2026-12-17T14:30:01.809Z · HTTP checks against http://localhost:3000
+Generated: 2026-12-17T14:44:46.830Z · HTTP checks against http://localhost:3000
 
 ## Reconciliation
 

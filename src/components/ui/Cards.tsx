@@ -3,7 +3,7 @@ import React from 'react'
 
 import type { CaseStudy, Client, Post, Service } from '@/payload-types'
 import { encodePathForUrl } from '@/lib/routing/normalize'
-import { Media } from './Media'
+import { isMediaDoc, Media } from './Media'
 
 export function formatDate(iso?: string | null) {
   if (!iso) return null
@@ -35,6 +35,30 @@ export function PostCard({ post, headingLevel = 3 }: { post: Pick<Post, 'title' 
           </Link>
         </div>
       </div>
+    </article>
+  )
+}
+
+/** Photo tile for a service (cover image, else banner); used on the services hub and service pages. */
+export function ServiceTile({ service, headingLevel = 3 }: { service: Pick<Service, 'title' | 'navigationLabel' | 'summary' | 'path' | 'coverImage' | 'bannerImage'>; headingLevel?: 2 | 3 }) {
+  const img = isMediaDoc(service.coverImage) && !service.coverImage.mimeType?.startsWith('video/') ? service.coverImage : service.bannerImage
+  const H = headingLevel === 2 ? 'h2' : 'h3'
+  return (
+    <article className="group relative">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-ink">
+        {isMediaDoc(img) ? (
+          <div className="absolute inset-0">
+            <Media media={img} fill sizes="(min-width: 1024px) 20rem, 50vw" size="card" className="h-full w-full" imgClassName="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" alt="" />
+          </div>
+        ) : null}
+        <div aria-hidden="true" className="absolute bottom-0 left-0 h-1.5 w-0 bg-route transition-[width] duration-300 group-hover:w-1/3 motion-reduce:transition-none" />
+      </div>
+      <H className="mt-3 text-step-0 leading-snug sm:mt-4 sm:text-step-1">
+        <Link href={encodePathForUrl(service.path ?? '/')} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+          {service.navigationLabel || service.title}
+        </Link>
+      </H>
+      {service.summary ? <p className="mt-1 hidden text-body sm:line-clamp-2">{service.summary}</p> : null}
     </article>
   )
 }

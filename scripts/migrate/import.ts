@@ -733,6 +733,35 @@ async function main() {
     pageDefs.push({ path: '/', title: 'Home', slug: 'home', isHome: true, pageType: 'landing', layout, flags })
   }
   // Services index
+
+  /**
+   * Services hub: group index (photo cards that jump down the page), then one chapter per group —
+   * the page's own text for Retail Branding (with its checklist) and Outdoor Ads, and every
+   * service of Brand Activation / Outdoor Ads as photo tiles.
+   */
+  function servicesHubLayout(p: ExtractedPage, flags: string[]): Array<Record<string, unknown>> {
+    const textImages = p.sections.filter((s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage')
+    const checklist = p.sections.find((s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText')
+    const retail = textImages.find((s) => /retail/i.test(s.heading ?? ''))
+    const outdoor = textImages.find((s) => /outdoor/i.test(s.heading ?? ''))
+    const chapter = (s: Extract<SectionDraft, { kind: 'textImage' }> | undefined, anchorId: string, extra: BlockNode[] = []) =>
+      s ? sectionToBlocks({ ...s, body: [...s.body, ...extra] }, flags, 0).map((b) => ({ ...b, settings: { ...(b.settings as object), anchorId } })) : []
+    const tiles = (key: string, heading: string, intro: string | null | undefined, background: 'default' | 'muted', anchorId?: string) => {
+      const group = groupIds.get(key)
+      return group ? [{ blockType: 'serviceCards', mode: 'group', group, variant: 'tiles', limit: 60, heading, intro: intro ?? undefined, settings: { ...settings(background), ...(anchorId ? { anchorId } : {}) } }] : []
+    }
+    const ba = SERVICE_GROUPS.find((g) => g.key === 'brand-activation')
+    const oa = SERVICE_GROUPS.find((g) => g.key === 'outdoor-ads')
+    return [
+      minimalHero(p.hero.heading ?? 'Services', p.hero.subheading, p.hero.backgroundImage),
+      { blockType: 'serviceCards', mode: 'groups', variant: 'index', settings: settings('default', 'compact') },
+      ...chapter(retail, 'retail-branding', checklist?.body ?? []),
+      ...tiles('brand-activation', ba?.name ?? 'Brand Activation', homeCards.get('brand-activation')?.text, 'muted', 'brand-activation'),
+      ...chapter(outdoor, 'outdoor-ads'),
+      ...tiles('outdoor-ads', `All ${oa?.name ?? 'Outdoor Ads'} services`, null, 'default'),
+    ]
+  }
+
   {
     const p = byPath.get('/services')!
     const flags = [...p.editorialFlags]
@@ -742,7 +771,7 @@ async function main() {
       slug: 'services',
       pageType: 'hub',
       flags,
-      layout: [minimalHero(p.hero.heading ?? 'Services', p.hero.subheading, p.hero.backgroundImage), { blockType: 'serviceCards', mode: 'groups', variant: 'map', settings: settings('default') }, ...attachOrphanHeadings(p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j + 1)))],
+      layout: servicesHubLayout(p, flags),
     })
   }
   // About

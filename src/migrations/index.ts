@@ -4,6 +4,7 @@ import * as migration_20261217_071347_hero_slider from './20261217_071347_hero_s
 import * as migration_20261217_131432_live_site_design from './20261217_131432_live_site_design';
 import * as migration_20261217_135343_live_site_sections from './20261217_135343_live_site_sections';
 import * as migration_20261217_142540_site_map_embed from './20261217_142540_site_map_embed';
+import * as migration_20261217_144207_services_hub_tiles from './20261217_144207_services_hub_tiles';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261217_142540_site_map_embed.up,
     down: migration_20261217_142540_site_map_embed.down,
-    name: '20261217_142540_site_map_embed'
+    name: '20261217_142540_site_map_embed',
+  },
+  {
+    up: migration_20261217_144207_services_hub_tiles.up,
+    down: migration_20261217_144207_services_hub_tiles.down,
+    name: '20261217_144207_services_hub_tiles'
   },
 ];

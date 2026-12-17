@@ -743,7 +743,10 @@ export interface ServiceCardsBlock {
   group?: (number | null) | ServiceGroup;
   services?: (number | Service)[] | null;
   limit?: number | null;
-  variant?: ('cards' | 'list' | 'map') | null;
+  /**
+   * Group index: each card links to the section on this page whose Anchor ID equals the group key (e.g. brand-activation).
+   */
+  variant?: ('tiles' | 'cards' | 'list' | 'map' | 'index') | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;

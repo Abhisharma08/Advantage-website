@@ -3,9 +3,9 @@ import React from 'react'
 
 import type { Media as MediaDoc, Service } from '@/payload-types'
 import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs'
+import { ServiceTile } from '@/components/ui/Cards'
 import { isMediaDoc, Media } from '@/components/ui/Media'
 import { RichText } from '@/components/ui/RichText'
-import { encodePathForUrl } from '@/lib/routing/normalize'
 import { mediaSrc } from '@/lib/url'
 
 /**
@@ -107,27 +107,11 @@ export function MoreServices({ heading, services }: { heading: string; services:
           </Link>
         </div>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
-          {services.map((s) => {
-            const img = isMediaDoc(s.coverImage) && !s.coverImage.mimeType?.startsWith('video/') ? s.coverImage : s.bannerImage
-            return (
-              <li key={s.id} className="group relative">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-ink">
-                  {isMediaDoc(img) ? (
-                    <div className="absolute inset-0">
-                      <Media media={img} fill sizes="(min-width: 1024px) 26rem, 50vw" size="card" className="h-full w-full" imgClassName="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" alt="" />
-                    </div>
-                  ) : null}
-                  <div aria-hidden="true" className="absolute bottom-0 left-0 h-1.5 w-0 bg-route transition-[width] duration-300 group-hover:w-1/3 motion-reduce:transition-none" />
-                </div>
-                <h3 className="mt-3 text-step-0 leading-snug sm:mt-4 sm:text-step-1">
-                  <Link href={encodePathForUrl(s.path ?? '/')} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
-                    {s.navigationLabel || s.title}
-                  </Link>
-                </h3>
-                {s.summary ? <p className="mt-1 hidden line-clamp-2 text-body sm:block">{s.summary}</p> : null}
-              </li>
-            )
-          })}
+          {services.map((s) => (
+            <li key={s.id}>
+              <ServiceTile service={s} />
+            </li>
+          ))}
         </ul>
       </div>
     </section>

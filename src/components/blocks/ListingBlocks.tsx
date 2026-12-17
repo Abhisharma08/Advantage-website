@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 
-import { PostCard, ServiceRow, WorkCard, workFromCase, workFromPost, type WorkItem } from '@/components/ui/Cards'
+import { PostCard, ServiceRow, ServiceTile, WorkCard, workFromCase, workFromPost, type WorkItem } from '@/components/ui/Cards'
 import { Icon } from '@/components/ui/Icon'
 import { isMediaDoc, Media } from '@/components/ui/Media'
 import { RichText } from '@/components/ui/RichText'
@@ -105,6 +105,46 @@ async function RouteMap({ heading, intro, settings }: { heading?: string | null;
 }
 
 /** “What we do” cards (live-site style): photo, overlapping green icon badge, green uppercase title. */
+/** Services-hub index: one photo card per group with its service count, jumping to the group's section. */
+async function GroupIndex({ heading, intro, settings }: { heading?: string | null; intro?: string | null; settings: BlockProps<'serviceCards'>['block']['settings'] }) {
+  const [groups, services] = await Promise.all([listServiceGroups(), listServices({ limit: 200 })])
+  if (!groups.length) return null
+  const count = (g: ServiceGroup) => services.filter((s) => relationId(s.group) === g.id).length
+  const id = heading ? `h-${slugify(heading).slice(0, 40)}` : undefined
+  return (
+    <Section settings={settings} labelledBy={id}>
+      <div className="container-site">
+        <SectionHeading id={id} heading={heading} intro={intro} />
+        <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {groups.map((g) => {
+            const n = count(g)
+            return (
+              <li key={g.id}>
+                <a href={`#${g.key}`} className="group relative isolate flex h-44 flex-col justify-end overflow-hidden rounded-[var(--radius-md)] bg-ink p-6 text-white md:h-72">
+                  {isMediaDoc(g.image) ? (
+                    <div className="absolute inset-0 -z-20">
+                      <Media media={g.image} fill sizes="(min-width: 768px) 30vw, 100vw" size="card" className="h-full w-full" imgClassName="transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" alt="" />
+                    </div>
+                  ) : null}
+                  <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/45 to-night/5" />
+                  <span className="text-step-2 font-bold leading-tight">{g.name}</span>
+                  <span className="mt-1 flex items-center gap-2 text-white/85">
+                    {n} {n === 1 ? 'service' : 'services'}
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span aria-hidden="true" className="absolute bottom-0 left-0 h-1.5 w-1/4 bg-route transition-[width] duration-300 group-hover:w-1/2 motion-reduce:transition-none" />
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </Section>
+  )
+}
+
 async function GroupCards({ heading, intro, settings }: { heading?: string | null; intro?: string | null; settings: BlockProps<'serviceCards'>['block']['settings'] }) {
   const groups = (await listServiceGroups()).filter((g) => hubPath(g))
   if (!groups.length) return null
@@ -145,6 +185,7 @@ async function GroupCards({ heading, intro, settings }: { heading?: string | nul
 }
 
 export async function ServiceCardsBlock({ block }: BlockProps<'serviceCards'>) {
+  if (block.mode === 'groups' && block.variant === 'index') return <GroupIndex heading={block.heading} intro={block.intro} settings={block.settings} />
   if (block.mode === 'groups' && block.variant === 'map') return <RouteMap heading={block.heading} intro={block.intro} settings={block.settings} />
   if (block.mode === 'groups') return <GroupCards heading={block.heading} intro={block.intro} settings={block.settings} />
   const ids = block.mode === 'manual' ? (block.services ?? []).map(relationId).filter((x): x is number => x !== null) : undefined
@@ -157,7 +198,15 @@ export async function ServiceCardsBlock({ block }: BlockProps<'serviceCards'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
         <SectionHeading id={id} heading={block.heading} intro={block.intro} />
-        {block.variant === 'list' ? (
+        {block.variant === 'tiles' ? (
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+            {services.map((s) => (
+              <li key={s.id}>
+                <ServiceTile service={s} headingLevel={block.heading ? 3 : 2} />
+              </li>
+            ))}
+          </ul>
+        ) : block.variant === 'list' ? (
           <ul className="columns-1 gap-10 sm:columns-2 lg:columns-3">
             {services.map((s) => (
               <li key={s.id} className="break-inside-avoid border-t border-rule py-3">

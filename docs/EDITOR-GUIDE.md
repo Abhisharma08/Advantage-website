@@ -40,7 +40,8 @@ Inner pages open with a photo banner behind the title (as on the previous site).
 - **Banner / call to action** with background **Brand** is the green rounded band (“For impressions that are the best”).
 - **Rich text → Button below the text** adds a green pill button under a text section.
 - **Enquiry form → Layout**: *Contact cards left, form right* (home) or *Form left, detailed info cards right* (contact page).
-- **Contact details → Show map**: the Google map loads only when the visitor clicks “Show map” (no Google cookies before that).
+- **Contact details → Show map**: shows the embedded Google map from **Site settings → Address → Google Maps embed link** (Google Maps → Share → Embed a map → copy only the `src` link). Without that link, a “Show map” button loads a map of the address on request.
+- **Service pages** open with the service photo (the cover image, or the first section’s photo/clip) beside the title; the first text section becomes the overview, and “More in {group}” shows sibling services as photo tiles (cover image, else banner image).
 - The header **Request a quote** button opens the enquiry form in a side panel; without JavaScript it links to the contact form.
 - The blog has a search box (`/blog?search=…`); search result views are not indexed by search engines.
 - Client logos show only for clients whose **Approval status** is *Approved*.

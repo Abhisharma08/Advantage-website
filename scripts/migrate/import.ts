@@ -519,7 +519,8 @@ async function main() {
     const groupKey = navGroup.get(page.path)
     if (!groupKey) flags.push('Service not in the source navigation; group not assigned.')
     const override = TITLE_OVERRIDES[page.path] ?? {}
-    const layout = attachOrphanHeadings(page.sections.flatMap((s, j) => sectionToBlocks(s, flags, j)))
+    // Service pages: one calm white canvas (the template supplies its own section rhythm).
+    const layout = attachOrphanHeadings(page.sections.flatMap((s) => sectionToBlocks(s, flags, 0)))
     const hubGroup = SERVICE_GROUPS.find((g) => g.hubPath === page.path)
     const firstImage = page.sections.find((s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage')?.image
     if (/best|top|leading|no\.?\s?1|#1|unbeatable/i.test(JSON.stringify(page.sections))) flags.push('Contains marketing superlatives (best/top/leading) — approve or soften.')
@@ -942,6 +943,9 @@ async function main() {
           postalCode: '560095',
           country: 'IN',
           mapQuery: 'No 57, Huligadrivasa, 17th H Main, KHB Colony, Koramangala 5th Block, Bengaluru 560095',
+          // Embed of the business's Google Maps listing, supplied by AD Vantage (2026-12-17).
+          mapEmbedUrl:
+            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3574.6448506238676!2d77.61816569999999!3d12.935616699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae154e96b4a4bb%3A0x514a685fed5d7e98!2sAD%20Vantage%20Integrated%20Marketing!5e1!3m2!1sen!2sin!4v1797517475452!5m2!1sen!2sin',
         },
         hours: [{ label: 'Monday – Friday', value: '10 am – 6 pm' }],
         marketsServed: [{ label: 'India' }],

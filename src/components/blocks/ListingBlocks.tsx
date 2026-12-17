@@ -231,7 +231,7 @@ export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGr
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
         <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
-          <SectionHeading id={id} heading={block.heading} intro={block.intro} className="mb-0 md:mb-0" />
+          <SectionHeading id={id} heading={block.heading} intro={block.intro} align={block.viewAllLabel ? 'left' : 'center'} className={['mb-0 md:mb-0', block.viewAllLabel ? '' : 'w-full'].join(' ')} />
           {block.viewAllLabel ? (
             <Link href="/our-work" className="link-text shrink-0">
               {block.viewAllLabel}

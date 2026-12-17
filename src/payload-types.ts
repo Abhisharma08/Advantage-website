@@ -3550,9 +3550,13 @@ export interface SiteSetting {
      */
     country?: string | null;
     /**
-     * Text used for the map link / embed (optional)
+     * Text used for the directions / Google Maps links (optional)
      */
     mapQuery?: string | null;
+    /**
+     * Google Maps → Share → Embed a map → copy only the src="…" link (starts with https://www.google.com/maps/embed).
+     */
+    mapEmbedUrl?: string | null;
   };
   hours?:
     | {
@@ -3721,6 +3725,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         postalCode?: T;
         country?: T;
         mapQuery?: T;
+        mapEmbedUrl?: T;
       };
   hours?:
     | T

@@ -1,6 +1,6 @@
 # Migration validation report
 
-Generated: 2026-12-17T13:57:14.527Z · HTTP checks against http://localhost:3000
+Generated: 2026-12-17T14:30:01.809Z · HTTP checks against http://localhost:3000
 
 ## Reconciliation
 
@@ -13,7 +13,7 @@ Generated: 2026-12-17T13:57:14.527Z · HTTP checks against http://localhost:3000
 | publishedRoutes | 89 |
 | redirects | 1 |
 | migrationRecords | 138 |
-| reviewNeeded | 130 |
+| reviewNeeded | 105 |
 | editorModifiedSkipped | 0 |
 | errors | 0 |
 | mediaDownloaded | 307 |
@@ -75,7 +75,7 @@ All 89 published pages return 200 with exactly one H1, a title, a meta descripti
 
 - ✅ 89 page URLs (expected 89), 1 file URLs
 
-## Editorial review queue (130 records)
+## Editorial review queue (105 records)
 
 - **pages:/terms-conditions** (pages): Legal text migrated verbatim; requires client/legal review (do not invent clauses).
 - **pages:/privacy-policy** (pages): Legal text migrated verbatim; requires client/legal review (do not invent clauses).
@@ -182,28 +182,3 @@ All 89 published pages return 200 with exactly one H1, a title, a meta descripti
 - **clients:client:story:3M Car Care** (clients): Client named in campaign article; confirm permission for public case-study use.
 - **clients:client:story:Slurrp Farm** (clients): Client named in campaign article; confirm permission for public case-study use.
 - **clients:client:story:Karunya University** (clients): Client named in campaign article; confirm permission for public case-study use.
-- **clients:client:examroom** (clients): Client logo/name needs usage approval.
-- **clients:client:ss** (clients): Client logo/name needs usage approval.
-- **clients:client:jbm** (clients): Client logo/name needs usage approval.
-- **clients:client:wowmomo** (clients): Client logo/name needs usage approval.
-- **clients:client:woodzon** (clients): Client logo/name needs usage approval.
-- **clients:client:wipro** (clients): Client logo/name needs usage approval.
-- **clients:client:wildbean** (clients): Client logo/name needs usage approval.
-- **clients:client:tvs** (clients): Client logo/name needs usage approval.
-- **clients:client:timken** (clients): Client logo/name needs usage approval.
-- **clients:client:taggd** (clients): Client logo/name needs usage approval.
-- **clients:client:revolt** (clients): Client logo/name needs usage approval.
-- **clients:client:raymond** (clients): Client logo/name needs usage approval.
-- **clients:client:plumgood** (clients): Client logo/name needs usage approval.
-- **clients:client:nbc** (clients): Client logo/name needs usage approval.
-- **clients:client:jbl-logo** (clients): Client logo/name needs usage approval.
-- **clients:client:hul** (clients): Client logo/name needs usage approval.
-- **clients:client:hikoki** (clients): Client logo/name needs usage approval.
-- **clients:client:hewlet** (clients): Client logo/name needs usage approval.
-- **clients:client:hearzap** (clients): Client logo/name needs usage approval.
-- **clients:client:ei** (clients): Client logo/name needs usage approval.
-- **clients:client:continental** (clients): Client logo/name needs usage approval.
-- **clients:client:ariseNshine** (clients): Client logo/name needs usage approval.
-- **clients:client:agrimlogo** (clients): Client logo/name needs usage approval.
-- **clients:client:virgo_logo** (clients): Client logo/name needs usage approval.
-- **clients:client:vegacity** (clients): Client logo/name needs usage approval.

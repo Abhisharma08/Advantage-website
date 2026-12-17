@@ -26,7 +26,7 @@ export function WorkFilterClient({ filters, items }: { filters: Array<{ id: numb
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} projects
       </p>
-      <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={['grid gap-x-8 gap-y-12 sm:grid-cols-2', items.length >= 3 ? 'lg:grid-cols-3' : ''].join(' ')}>
         {shown.map((i) => (
           <li key={i.key}>{i.node}</li>
         ))}

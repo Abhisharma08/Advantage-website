@@ -296,7 +296,18 @@ export async function ContactDetailsBlock({ block }: BlockProps<'contactDetails'
         {block.showHours !== false && settings.hours?.length ? (
           <p className="mt-2 text-step--1 text-stone">{settings.hours.map((h) => `${h.label}: ${h.value}`).join(' · ')}</p>
         ) : null}
-        {block.showMap && q ? (
+        {block.showMap && settings.address?.mapEmbedUrl ? (
+          <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-paper ring-1 ring-rule sm:aspect-[16/7]">
+            <iframe
+              src={settings.address.mapEmbedUrl}
+              title={`Map: ${settings.siteName} office in Google Maps`}
+              className="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        ) : block.showMap && q ? (
           <div className="mt-8">
             <MapEmbedClient query={q} title={`Map: ${settings.siteName} office`} />
           </div>

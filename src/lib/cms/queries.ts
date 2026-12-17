@@ -197,7 +197,7 @@ export const listServices = cached(
       limit: opts.limit ?? 100,
       depth: 1,
       overrideAccess: false,
-      select: { title: true, navigationLabel: true, summary: true, coverImage: true, path: true, group: true, order: true },
+      select: { title: true, navigationLabel: true, summary: true, coverImage: true, bannerImage: true, path: true, group: true, order: true },
     })
     if (opts.ids?.length) {
       const order = new Map(opts.ids.map((id, i) => [id, i]))

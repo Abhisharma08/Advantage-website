@@ -114,7 +114,14 @@ const contactFields: Field[] = [
         ],
       },
       { name: 'country', type: 'text', defaultValue: 'IN', admin: { description: 'ISO country code' } },
-      { name: 'mapQuery', type: 'text', admin: { description: 'Text used for the map link / embed (optional)' } },
+      { name: 'mapQuery', type: 'text', admin: { description: 'Text used for the directions / Google Maps links (optional)' } },
+      {
+        name: 'mapEmbedUrl',
+        type: 'text',
+        label: 'Google Maps embed link',
+        admin: { description: 'Google Maps → Share → Embed a map → copy only the src="…" link (starts with https://www.google.com/maps/embed).' },
+        validate: (v: unknown) => !v || /^https:\/\/www\.google\.com\/maps\/embed\?/.test(String(v)) || 'Paste the link that starts with https://www.google.com/maps/embed?',
+      },
     ],
   },
   {

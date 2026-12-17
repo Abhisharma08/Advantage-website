@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:14:21.730Z",
+  "generatedAt": "2026-12-17T14:26:04.829Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -27,8 +27,7 @@
       "updated": 1
     },
     "pages": {
-      "unchanged": 7,
-      "updated": 2
+      "unchanged": 9
     },
     "redirects": {
       "updated": 1
@@ -1030,7 +1029,7 @@
     {
       "sourceKey": "/services",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
@@ -1055,7 +1054,7 @@
     {
       "sourceKey": "/client",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."

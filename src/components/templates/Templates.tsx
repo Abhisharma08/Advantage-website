@@ -7,15 +7,16 @@ import { EnquiryFormBlock } from '@/components/blocks/ConversionBlocks'
 import { PortfolioGridBlock } from '@/components/blocks/ListingBlocks'
 import type { LayoutBlock } from '@/components/blocks/types'
 import type { Crumb } from '@/components/ui/Breadcrumbs'
-import { formatDate, PostCard, ServiceRow } from '@/components/ui/Cards'
+import { formatDate, PostCard } from '@/components/ui/Cards'
 import { JsonLd } from '@/components/ui/JsonLd'
-import { Media } from '@/components/ui/Media'
+import { isMediaDoc, Media } from '@/components/ui/Media'
 import { RichText } from '@/components/ui/RichText'
 import { SectionHeading } from '@/components/ui/Section'
 import { getFormByKey, getGlobal, listPosts, listServices, relationId, type RoutedCollection } from '@/lib/cms/queries'
 import { encodePathForUrl } from '@/lib/routing/normalize'
 import { articleJsonLd, breadcrumbJsonLd, organizationJsonLd, serviceJsonLd } from '@/lib/seo/jsonld'
 import type { CaseStudy, Page, Post, Service, ServiceGroup } from '@/payload-types'
+import { MoreServices, ServiceHero, ServiceOverview } from './ServiceSections'
 import { PageBanner } from '@/components/ui/PageBanner'
 
 type Ctx = { path: string; pageNumber: number; search?: string }
@@ -39,11 +40,11 @@ function serviceCrumbs(service: Service): Crumb[] {
   return crumbs
 }
 
-async function DefaultEnquiry({ collection, doc, path }: { collection: RoutedCollection; doc: Service | Post | CaseStudy; path: string }) {
+async function DefaultEnquiry({ collection, doc, path, heading }: { collection: RoutedCollection; doc: Service | Post | CaseStudy; path: string; heading?: string }) {
   const form = await getFormByKey('enquiry')
   if (!form) return null
   return EnquiryFormBlock({
-    block: { blockType: 'enquiryForm', heading: form.title, form: form.id, showContactDetails: true, settings: { anchorId: 'enquiry', background: 'muted', spacing: 'default' } } as never,
+    block: { blockType: 'enquiryForm', heading: heading ?? form.title, form: form.id, showContactDetails: true, settings: { anchorId: 'enquiry', background: 'default', spacing: 'default' } } as never,
     ctx: { collection, doc, path, pageNumber: 1, isFirst: false },
   })
 }
@@ -64,41 +65,46 @@ export async function PageTemplate({ page, ctx }: { page: Page; ctx: Ctx }) {
 
 export async function ServiceTemplate({ service, ctx }: { service: Service; ctx: Ctx }) {
   const crumbs = serviceCrumbs(service)
-  const blocks = (service.layout ?? []) as LayoutBlock[]
+  const allBlocks = (service.layout ?? []) as LayoutBlock[]
   const site = await getGlobal('site-settings')
+  const group = typeof service.group === 'object' && service.group ? service.group : null
   const groupId = relationId(service.group)
   const siblings = groupId ? (await listServices({ groupId, limit: 60 })).filter((s) => s.id !== service.id) : []
   const explicitRelated = (service.relatedServices ?? []).filter((s): s is Service => typeof s === 'object')
   const related = (explicitRelated.length ? explicitRelated : siblings).slice(0, 6)
-  const hasPortfolio = blocks.some((b) => b.blockType === 'portfolioGrid')
-  const hasForm = blocks.some((b) => b.blockType === 'enquiryForm')
+  const hasPortfolio = allBlocks.some((b) => b.blockType === 'portfolioGrid')
+  const hasForm = allBlocks.some((b) => b.blockType === 'enquiryForm')
   const blockCtx = { doc: service, collection: 'services' as const, path: ctx.path, pageNumber: 1, isFirst: false }
+  const label = service.navigationLabel || service.title
+
+  // Hero photo: the cover, else the first section's photo/clip. When the first section is a
+  // text-and-image whose media is now in the hero, it is shown as a typographic overview instead.
+  const first = allBlocks[0]
+  const firstMedia = first?.blockType === 'textImage' ? first.media : null
+  const heroMedia = isMediaDoc(service.coverImage) ? service.coverImage : isMediaDoc(firstMedia) ? firstMedia : (service.bannerImage ?? site.defaultBanner)
+  const firstIsOverview =
+    first?.blockType === 'textImage' && (!isMediaDoc(firstMedia) || (isMediaDoc(heroMedia) && firstMedia.id === heroMedia.id))
+  const blocks = firstIsOverview ? allBlocks.slice(1) : allBlocks
+  const hasH1 = layoutHasH1(allBlocks)
 
   return (
     <>
       <JsonLd data={[serviceJsonLd(service, site), breadcrumbJsonLd(crumbs)].filter(Boolean) as Array<Record<string, unknown>>} />
-      {!layoutHasH1(blocks) ? (
-        <PageBanner title={service.title} subtitle={service.summary} media={service.bannerImage ?? site.defaultBanner} crumbs={crumbs}>
-          <div className="mt-8">
-            <a href="#enquiry" className="btn btn-primary btn-more" data-cta-location="service-header">
-              Request a quote
-            </a>
-          </div>
-        </PageBanner>
-      ) : null}
+      {!hasH1 ? <ServiceHero title={service.title} summary={service.summary} media={heroMedia} crumbs={crumbs} phone={site.phone} phoneDisplay={site.phoneDisplay} /> : null}
+      {firstIsOverview && first?.blockType === 'textImage' ? <ServiceOverview block={first} /> : null}
       {service.formats?.length || service.deliverables?.length ? (
         <section className="bg-paper py-12">
           <div className="container-site grid gap-10 md:grid-cols-2">
             {service.formats?.length ? (
               <div>
                 <h2 className="text-step-2">Formats</h2>
-                <ul className="prose-site mt-4">{service.formats.map((f, i) => <li key={f.id ?? i}>{f.label}</li>)}</ul>
+                <ul className="checklist mt-4">{service.formats.map((f, i) => <li key={f.id ?? i}>{f.label}</li>)}</ul>
               </div>
             ) : null}
             {service.deliverables?.length ? (
               <div>
                 <h2 className="text-step-2">What we deliver</h2>
-                <ul className="prose-site mt-4">{service.deliverables.map((f, i) => <li key={f.id ?? i}>{f.label}</li>)}</ul>
+                <ul className="checklist mt-4">{service.deliverables.map((f, i) => <li key={f.id ?? i}>{f.label}</li>)}</ul>
               </div>
             ) : null}
           </div>
@@ -107,25 +113,12 @@ export async function ServiceTemplate({ service, ctx }: { service: Service; ctx:
       <RenderBlocks blocks={blocks} ctx={{ doc: service, collection: 'services', path: ctx.path, pageNumber: 1 }} />
       {!hasPortfolio
         ? await PortfolioGridBlock({
-            block: { blockType: 'portfolioGrid', heading: 'Related work', mode: 'related', limit: 3, settings: { background: 'muted', spacing: 'default' } } as never,
+            block: { blockType: 'portfolioGrid', heading: `${label} work`, mode: 'related', limit: 3, viewAllLabel: 'See all work', settings: { background: 'default', spacing: 'default' } } as never,
             ctx: blockCtx,
           })
         : null}
-      {related.length ? (
-        <section aria-labelledby="related-services" className="bg-white py-14 md:py-20">
-          <div className="container-site">
-            <SectionHeading id="related-services" heading="Related services" />
-            <ul className="grid gap-x-10 md:grid-cols-2">
-              {related.map((s) => (
-                <li key={s.id}>
-                  <ServiceRow service={s} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
-      {!hasForm ? await DefaultEnquiry({ collection: 'services', doc: service, path: ctx.path }) : null}
+      <MoreServices heading={explicitRelated.length ? 'Related services' : group?.name ? `More in ${group.name}` : 'Related services'} services={related} />
+      {!hasForm ? await DefaultEnquiry({ collection: 'services', doc: service, path: ctx.path, heading: `Request a quote for ${label}` }) : null}
     </>
   )
 }

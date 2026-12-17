@@ -31,8 +31,8 @@ export async function Header() {
   const phone = header.showContactShortcuts && settings.phone ? { href: `tel:${settings.phone}`, label: settings.phoneDisplay ?? settings.phone } : null
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-white/95 backdrop-blur [--header-h:4.5rem]">
-      <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-rule bg-white [--header-h:4.5rem]">
+      <div className="container-site flex h-[4.5rem] items-center justify-between gap-4 xl:gap-6">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${settings.siteName} home`}>
           {logo?.url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -41,7 +41,7 @@ export async function Header() {
             <span className="text-step-1 font-extrabold [font-variation-settings:'wdth'_120]">{settings.siteName}</span>
           )}
         </Link>
-        <DesktopNav items={items} />
+        <DesktopNav items={items} cta={cta} />
         <div className="flex items-center gap-3">
           {phone ? (
             <a href={phone.href} className="hidden font-semibold xl:inline" data-track="click_to_call" data-cta-location="header">
@@ -49,7 +49,7 @@ export async function Header() {
             </a>
           ) : null}
           {cta ? (
-            <Link href={cta.href} className="btn btn-primary hidden sm:inline-flex" data-cta-location="header">
+            <Link href={cta.href} className="btn btn-primary hidden whitespace-nowrap sm:inline-flex lg:px-4 xl:px-[1.35rem]" data-cta-location="header">
               {cta.label}
             </Link>
           ) : null}

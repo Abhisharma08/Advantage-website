@@ -30,11 +30,23 @@ function A({ link, className, onClick, current }: { link: NavLink; className?: s
   )
 }
 
-/** Desktop disclosure menu (button + region), closes on Escape / outside click / navigation. */
-function DesktopMenu({ item }: { item: Extract<NavItem, { kind: 'menu' }> }) {
+/** Column count for a group's links: keeps short groups compact and long groups balanced. */
+function linkColumns(count: number) {
+  if (count > 16) return 'grid-cols-2 xl:grid-cols-3'
+  if (count > 6) return 'grid-cols-2'
+  return 'grid-cols-1'
+}
+
+/**
+ * Desktop mega menu (disclosure pattern). The panel spans the full header width (anchored to
+ * the sticky header, not the button) so it never overflows the viewport; columns are sized by
+ * how many services each group has. Closes on Escape, outside click, backdrop click or navigation.
+ */
+function DesktopMenu({ item, cta }: { item: Extract<NavItem, { kind: 'menu' }>; cta?: NavLink | null }) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const ref = useRef<HTMLLIElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
   const [lastPath, setLastPath] = useState(pathname)
   if (pathname !== lastPath) {
@@ -48,7 +60,7 @@ function DesktopMenu({ item }: { item: Extract<NavItem, { kind: 'menu' }> }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
-        ref.current?.querySelector('button')?.focus()
+        buttonRef.current?.focus()
       }
     }
     document.addEventListener('mousedown', onDoc)
@@ -58,67 +70,98 @@ function DesktopMenu({ item }: { item: Extract<NavItem, { kind: 'menu' }> }) {
       document.removeEventListener('keydown', onKey)
     }
   }, [open])
+
+  const sectionActive = item.groups.some((g) => (g.href && isActive(pathname, g.href)) || g.links.some((l) => isActive(pathname, l.href)))
+  // Proportional tracks: a group gets one track per link column it needs (min 1).
+  const tracks = item.groups.map((g) => (g.links.length > 16 ? 3 : g.links.length > 6 ? 2 : 1))
+  const template = tracks.map((t) => `minmax(0, ${t}fr)`).join(' ')
+
   return (
-    <li ref={ref} className="relative">
+    // Not `relative`: the panel positions against the sticky header so it can span its full width.
+    <li ref={ref}>
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
         className={[
-          'relative flex min-h-11 items-center gap-1.5 px-3 font-semibold hover:text-signal-dark',
-          item.groups.some((g) => (g.href && isActive(pathname, g.href)) || g.links.some((l) => isActive(pathname, l.href)))
-            ? 'after:absolute after:inset-x-3 after:-bottom-[0.95rem] after:h-1 after:rounded-full after:bg-route'
-            : '',
+          'relative flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 font-semibold hover:text-signal-dark xl:px-3',
+          open ? 'text-signal-dark' : '',
+          sectionActive ? 'after:absolute after:inset-x-2 after:-bottom-[0.95rem] after:h-1 after:rounded-full after:bg-route xl:after:inset-x-3' : '',
         ].join(' ')}
       >
         {item.label}
-        <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`}>
+        <svg aria-hidden="true" viewBox="0 0 12 12" className={`h-3 w-3 shrink-0 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}>
           <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
         </svg>
       </button>
-      <div id={id} hidden={!open} className="absolute top-full left-1/2 z-50 mt-2 w-[min(64rem,92vw)] -translate-x-1/2 rounded-[var(--radius-md)] border border-rule bg-white p-8 shadow-[0_24px_48px_-24px_rgba(27,42,34,0.35)]">
-        <div className="grid gap-8" style={{ gridTemplateColumns: `repeat(${Math.min(item.groups.length, 3)}, minmax(0, 1fr))` }}>
-          {item.groups.map((g) => (
-            <div key={g.heading}>
-              <p className="mb-3 border-b-2 border-route pb-2 font-bold">
-                {g.href ? (
-                  <Link href={g.href} className="hover:text-signal-dark hover:underline">
-                    {g.heading}
+      {open ? <div aria-hidden="true" className="fixed inset-x-0 top-[4.5rem] bottom-0 -z-10 bg-ink/30" onClick={() => setOpen(false)} /> : null}
+      <div
+        id={id}
+        hidden={!open}
+        className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-rule bg-white shadow-[0_24px_48px_-24px_rgba(29,35,33,0.35)]"
+      >
+        <div className="container-site py-8 xl:py-10">
+          <div className="grid gap-x-10 gap-y-8" style={{ gridTemplateColumns: template }}>
+            {item.groups.map((g) => (
+              <section key={g.heading} aria-labelledby={`${id}-${g.heading}`}>
+                <p id={`${id}-${g.heading}`} className="flex items-baseline justify-between gap-3 border-b-2 border-route pb-2.5">
+                  {g.href ? (
+                    <Link href={g.href} className="font-bold hover:text-signal-dark hover:underline">
+                      {g.heading}
+                    </Link>
+                  ) : (
+                    <span className="font-bold">{g.heading}</span>
+                  )}
+                  {g.links.length ? <span className="text-step--1 text-stone">{g.links.length}</span> : null}
+                </p>
+                {g.links.length ? (
+                  <ul className={['mt-3 grid gap-x-6', linkColumns(g.links.length)].join(' ')}>
+                    {g.links.map((l) => (
+                      <li key={l.href}>
+                        <A
+                          link={l}
+                          current={isActive(pathname, l.href)}
+                          className="block rounded-[var(--radius-sm)] py-1.5 text-step--1 leading-snug hover:text-signal-dark hover:underline aria-[current=page]:font-bold aria-[current=page]:text-signal-dark"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ) : g.href ? (
+                  <Link href={g.href} className="link-text mt-4 inline-block text-step--1">
+                    Explore {g.heading.toLowerCase()}
                   </Link>
-                ) : (
-                  g.heading
-                )}
-              </p>
-              <ul className={g.links.length > 12 ? 'columns-2 gap-6' : ''}>
-                {g.links.map((l) => (
-                  <li key={l.href} className="break-inside-avoid">
-                    <A link={l} current={isActive(pathname, l.href)} className="block py-1 text-step--1 hover:text-signal-dark hover:underline aria-[current=page]:font-bold aria-[current=page]:text-signal-dark" />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                ) : null}
+              </section>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
+            <Link href="/services" className="link-text text-step--1">
+              View all services
+            </Link>
+            {cta ? <A link={cta} className="btn btn-primary" /> : null}
+          </div>
         </div>
       </div>
     </li>
   )
 }
 
-export function DesktopNav({ items }: { items: NavItem[] }) {
+export function DesktopNav({ items, cta }: { items: NavItem[]; cta?: NavLink | null }) {
   const pathname = usePathname()
   return (
     <nav aria-label="Main" className="hidden lg:block">
       <ul className="flex items-center">
         {items.map((item) =>
           item.kind === 'menu' ? (
-            <DesktopMenu key={item.label} item={item} />
+            <DesktopMenu key={item.label} item={item} cta={cta} />
           ) : (
             <li key={item.label}>
               <A
                 link={item}
                 current={isActive(pathname, item.href)}
-                className="relative flex min-h-11 items-center px-3 font-semibold hover:text-signal-dark aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-[0.95rem] aria-[current=page]:after:h-1 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-route"
+                className="relative flex min-h-11 items-center whitespace-nowrap px-2 font-semibold hover:text-signal-dark xl:px-3 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-2 xl:aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-[0.95rem] aria-[current=page]:after:h-1 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-route"
               />
             </li>
           ),
@@ -163,20 +206,44 @@ export function MobileNav({ items, cta, phone }: { items: NavItem[]; cta?: NavLi
                 <li key={item.label} className="py-2">
                   <details>
                     <summary className="flex min-h-12 cursor-pointer items-center justify-between text-step-1 font-bold">{item.label}</summary>
-                    <div className="space-y-5 pt-2 pb-4">
+                    <ul className="divide-y divide-rule border-y border-rule pb-1">
                       {item.groups.map((g) => (
-                        <div key={g.heading}>
-                          <p className="font-bold">{g.href ? <Link href={g.href}>{g.heading}</Link> : g.heading}</p>
-                          <ul className="mt-2 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-                            {g.links.map((l) => (
-                              <li key={l.href}>
-                                <A link={l} className="block py-2 text-stone hover:text-ink" />
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        <li key={g.heading}>
+                          {g.links.length ? (
+                            // Each service group collapses on its own so the menu stays short.
+                            <details className="group/sub" open={g.links.some((l) => isActive(pathname, l.href))}>
+                              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">
+                                <span>{g.heading}</span>
+                                <span className="flex items-center gap-2 text-step--1 font-semibold text-stone">
+                                  {g.links.length}
+                                  <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-open/sub:rotate-180 motion-reduce:transition-none">
+                                    <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                                  </svg>
+                                </span>
+                              </summary>
+                              <ul className="grid grid-cols-1 gap-x-4 pb-3 min-[420px]:grid-cols-2">
+                                {g.href ? (
+                                  <li className="min-[420px]:col-span-2">
+                                    <Link href={g.href} className="link-text flex min-h-11 items-center">
+                                      All {g.heading.toLowerCase()} services
+                                    </Link>
+                                  </li>
+                                ) : null}
+                                {g.links.map((l) => (
+                                  <li key={l.href}>
+                                    <A link={l} current={isActive(pathname, l.href)} className="flex min-h-11 items-center text-ink/80 hover:text-ink aria-[current=page]:font-bold aria-[current=page]:text-signal-dark" />
+                                  </li>
+                                ))}
+                              </ul>
+                            </details>
+                          ) : g.href ? (
+                            <Link href={g.href} className="flex min-h-12 items-center font-bold">
+                              {g.heading}
+                            </Link>
+                          ) : null}
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </details>
                 </li>
               ) : (

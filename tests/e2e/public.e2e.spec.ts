@@ -57,6 +57,28 @@ test.describe('public site', () => {
     expect(article.some((d: { '@type'?: string }) => d['@type'] === 'BlogPosting')).toBe(true)
   })
 
+  test('services mega menu stays inside the viewport and is keyboard operable', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop only')
+    for (const width of [1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/metro-advertising')
+      const button = page.getByRole('button', { name: 'Services' })
+      await button.click()
+      const panel = page.locator(`[id="${await button.getAttribute('aria-controls')}"]`)
+      await expect(panel).toBeVisible()
+      const box = (await panel.boundingBox())!
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(width + 1)
+      await expect(panel.getByRole('link', { name: 'Metro Branding' })).toHaveAttribute('aria-current', 'page')
+      await expect(panel.getByRole('link', { name: /Explore retail branding/i })).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(panel).toBeHidden()
+      await expect(button).toBeFocused()
+      const navHeight = await page.locator('nav[aria-label="Main"]').evaluate((n) => n.getBoundingClientRect().height)
+      expect(navHeight).toBeLessThan(60) // top-level items stay on one line
+    }
+  })
+
   test('mobile menu is keyboard operable', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only')
     await page.goto('/')
@@ -64,6 +86,12 @@ test.describe('public site', () => {
     await button.focus()
     await page.keyboard.press('Enter')
     await expect(page.getByRole('navigation', { name: 'Main (mobile)' })).toBeVisible()
+    const mobileNav = page.getByRole('navigation', { name: 'Main (mobile)' })
+    await mobileNav.locator('summary', { hasText: 'Services' }).click()
+    await mobileNav.locator('summary', { hasText: 'Outdoor Ads' }).click()
+    await expect(mobileNav.getByRole('link', { name: 'Metro Branding' })).toBeVisible()
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(1)
     await page.keyboard.press('Escape')
     await expect(page.getByRole('navigation', { name: 'Main (mobile)' })).toBeHidden()
     await expect(button).toBeFocused()

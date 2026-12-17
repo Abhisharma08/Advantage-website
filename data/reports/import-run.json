@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:02:50.834Z",
+  "generatedAt": "2026-12-17T14:14:21.730Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -12,8 +12,7 @@
       "updated": 3
     },
     "clients": {
-      "updated": 25,
-      "unchanged": 16
+      "unchanged": 41
     },
     "testimonials": {
       "unchanged": 3
@@ -28,7 +27,8 @@
       "updated": 1
     },
     "pages": {
-      "unchanged": 9
+      "unchanged": 7,
+      "updated": 2
     },
     "redirects": {
       "updated": 1
@@ -62,151 +62,151 @@
     {
       "sourceKey": "client:vegacity",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:virgo_logo",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:agrimlogo",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:ariseNshine",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:continental",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:ei",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:hearzap",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:hewlet",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:hikoki",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:hul",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:jbl-logo",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:nbc",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:plumgood",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:raymond",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:revolt",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:taggd",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:timken",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:tvs",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:wildbean",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:wipro",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:woodzon",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:wowmomo",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:jbm",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:ss",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
       "sourceKey": "client:examroom",
       "collection": "clients",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
@@ -1030,7 +1030,7 @@
     {
       "sourceKey": "/services",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": []
     },
     {
@@ -1055,7 +1055,7 @@
     {
       "sourceKey": "/client",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title."

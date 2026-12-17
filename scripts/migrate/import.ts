@@ -252,7 +252,13 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
         {
           blockType: 'textImage',
           heading: deShout(s.heading, flags),
-          body: lex(s.body.map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)), false),
+          body: lex(
+            s.body
+              // Drop a paragraph that only repeats the button label (e.g. “Call us : +91…” above the same button).
+              .filter((b) => !(s.cta && b.type === 'paragraph' && blockText([b]).replace(/\s+/g, ' ').trim() === s.cta.label.replace(/\s+/g, ' ').trim()))
+              .map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)),
+            false,
+          ),
           media,
           imagePosition: s.imagePosition,
           ...(s.cta ? { cta: internalLink(s.cta.href, s.cta.label) } : {}),

@@ -31,6 +31,7 @@ export const HeroBlock: Block = {
           options: [
             { label: 'Split (text + image)', value: 'split' },
             { label: 'Full-bleed image', value: 'fullBleed' },
+            { label: 'Slider (full-bleed, multiple slides)', value: 'slider' },
             { label: 'Text only', value: 'minimal' },
           ],
           admin: { width: '50%' },
@@ -62,6 +63,44 @@ export const HeroBlock: Block = {
     },
     linkGroup({ name: 'primaryCta', label: 'Primary button' }),
     linkGroup({ name: 'secondaryCta', label: 'Secondary button' }),
+    {
+      type: 'collapsible',
+      label: 'Slider',
+      admin: {
+        condition: (_, s) => s?.variant === 'slider',
+        description: 'The fields above are slide 1 (it carries the page H1). Add further slides here; drag to reorder.',
+      },
+      fields: [
+        {
+          name: 'slides',
+          type: 'array',
+          labels: { singular: 'Slide', plural: 'Additional slides' },
+          maxRows: 5,
+          admin: { initCollapsed: true },
+          fields: [
+            { name: 'eyebrow', type: 'text', admin: { description: 'Short label above the heading, e.g. the service name.' } },
+            { name: 'heading', type: 'text', required: true },
+            { name: 'intro', type: 'textarea' },
+            { name: 'media', type: 'upload', relationTo: 'media', required: true, admin: { description: 'Landscape photo, at least 1600 px wide. Set the focal point on the image.' } },
+            linkGroup({ name: 'primaryCta', label: 'Primary button' }),
+            linkGroup({ name: 'secondaryCta', label: 'Secondary button' }),
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'autoplay',
+              type: 'checkbox',
+              defaultValue: true,
+              label: 'Advance automatically',
+              admin: { width: '50%', description: 'Always paused for visitors who prefer reduced motion, and while hovered or focused.' },
+            },
+            { name: 'interval', type: 'number', defaultValue: 7, min: 4, max: 20, label: 'Seconds per slide', admin: { width: '50%' } },
+          ],
+        },
+      ],
+    },
     sectionSettings,
   ],
 }

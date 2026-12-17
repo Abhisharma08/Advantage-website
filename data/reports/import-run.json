@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:42:53.977Z",
+  "generatedAt": "2026-12-17T07:15:31.985Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -18,8 +18,7 @@
       "unchanged": 3
     },
     "services": {
-      "unchanged": 38,
-      "updated": 2
+      "unchanged": 40
     },
     "posts": {
       "unchanged": 40
@@ -28,8 +27,8 @@
       "updated": 1
     },
     "pages": {
-      "updated": 2,
-      "unchanged": 7
+      "updated": 1,
+      "unchanged": 8
     },
     "redirects": {
       "updated": 1
@@ -463,7 +462,7 @@
     {
       "sourceKey": "/brand-activation-services",
       "collection": "services",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Heading case normalised: “For impressions that are THE BEST” → sentence case.",
         "Heading case normalised: “OUR BRAND ACTIVATION STRATEGIES” → sentence case.",
@@ -640,7 +639,7 @@
     {
       "sourceKey": "/outdoor-advertising-agency-bangalore",
       "collection": "services",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Contains marketing superlatives (best/top/leading) — approve or soften."
       ]
@@ -1075,13 +1074,14 @@
         "Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage.",
         "Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero.",
         "Home “About Us” now pairs the source copy with the About page “Our story” photo; CTA label “More about AD Vantage” is new.",
+        "Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new.",
         "“From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case."
       ]
     },
     {
       "sourceKey": "/services",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {

@@ -79,6 +79,24 @@ test.describe('public site', () => {
     }
   })
 
+  test('home hero slider is an accessible carousel', async ({ page }) => {
+    await page.goto('/')
+    const carousel = page.locator('[aria-roledescription="carousel"]')
+    await expect(carousel).toHaveCount(1)
+    const slides = carousel.locator('[aria-roledescription="slide"]')
+    expect(await slides.count()).toBeGreaterThan(1)
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(slides.first()).toHaveAttribute('aria-hidden', 'false')
+    await page.getByRole('button', { name: 'Next slide' }).click()
+    await expect(slides.nth(1)).toHaveAttribute('aria-hidden', 'false')
+    await expect(slides.first()).toHaveAttribute('inert', '')
+    await expect(page.locator('[aria-roledescription="carousel"] [aria-live]')).toHaveAttribute('aria-live', 'polite')
+    await page.getByRole('button', { name: 'Previous slide' }).click()
+    await expect(slides.first()).toHaveAttribute('aria-hidden', 'false')
+    await page.getByRole('button', { name: 'Stop automatic slide show' }).click()
+    await expect(page.getByRole('button', { name: 'Start automatic slide show' })).toBeVisible()
+  })
+
   test('mobile menu is keyboard operable', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only')
     await page.goto('/')

@@ -303,7 +303,7 @@ export interface HeroBlock {
    */
   useAsPageHeading?: boolean | null;
   intro?: string | null;
-  variant?: ('split' | 'fullBleed' | 'minimal') | null;
+  variant?: ('split' | 'fullBleed' | 'slider' | 'minimal') | null;
   alignment?: ('left' | 'center') | null;
   /**
    * Image (focal point is set on the media item). Ignored for text-only heroes.
@@ -315,6 +315,28 @@ export interface HeroBlock {
   video?: (number | null) | Media;
   primaryCta?: CMSLink;
   secondaryCta?: CMSLink;
+  slides?:
+    | {
+        /**
+         * Short label above the heading, e.g. the service name.
+         */
+        eyebrow?: string | null;
+        heading: string;
+        intro?: string | null;
+        /**
+         * Landscape photo, at least 1600 px wide. Set the focal point on the image.
+         */
+        media: number | Media;
+        primaryCta?: CMSLink;
+        secondaryCta?: CMSLink;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Always paused for visitors who prefer reduced motion, and while hovered or focused.
+   */
+  autoplay?: boolean | null;
+  interval?: number | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
@@ -2231,6 +2253,19 @@ export interface HeroBlockSelect<T extends boolean = true> {
   video?: T;
   primaryCta?: T | CMSLinkSelect<T>;
   secondaryCta?: T | CMSLinkSelect<T>;
+  slides?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        intro?: T;
+        media?: T;
+        primaryCta?: T | CMSLinkSelect<T>;
+        secondaryCta?: T | CMSLinkSelect<T>;
+        id?: T;
+      };
+  autoplay?: T;
+  interval?: T;
   settings?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;

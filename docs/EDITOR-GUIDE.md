@@ -28,6 +28,10 @@ The dashboard shows drafts awaiting review, recently updated articles and (for a
 
 ![Live preview](images/admin-live-preview.png)
 
+## Home page slider
+
+The home page Hero section uses the **Slider** variant. The hero's own fields are slide 1 (it carries the page H1). Open **Slider → Additional slides** to add, reorder (drag) or remove slides (up to 5 extra). Each slide needs a heading and a landscape photo at least 1600 px wide — set the focal point on the photo. Turn **Advance automatically** off to make the slider manual, or change **Seconds per slide**. Visitors can always pause, go back or pick a slide; auto-rotation stops while the slider is hovered or focused and never runs for people who prefer reduced motion. Any other page can use the Slider variant too.
+
 ## Create a service
 
 1. **Services → Create new**. Fill **Title** (page H1, e.g. “Metro Branding in India”), **Navigation label** (short name used in menus, e.g. “Metro Branding”) and a 1–2 sentence **Summary** (used on cards).

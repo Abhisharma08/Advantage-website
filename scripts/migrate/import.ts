@@ -77,6 +77,10 @@ async function importMedia() {
     if (existing.docs[0]) {
       mediaBySrc.set(entry.url, existing.docs[0].id)
       stats.existing++
+      const override = ALT_OVERRIDES[entry.url]
+      if (override && existing.docs[0].alt !== override && !DRY) {
+        await payload.update({ collection: 'media', id: existing.docs[0].id, data: { alt: override }, overrideAccess: true, context: CTX })
+      }
       continue
     }
     if (DRY) {
@@ -85,7 +89,7 @@ async function importMedia() {
     }
     const decorative = isDecorativeIcon(entry.url)
     const clientKey = entry.url.match(/\/client\/([^/.]+)\./)?.[1]
-    const alt = clientKey && CLIENT_LOGOS[clientKey] ? `${CLIENT_LOGOS[clientKey]} logo` : entry.alt || humanise(entry.url)
+    const alt = ALT_OVERRIDES[entry.url] ?? (clientKey && CLIENT_LOGOS[clientKey] ? `${CLIENT_LOGOS[clientKey]} logo` : entry.alt || humanise(entry.url))
     try {
       const doc = await payload.create({
         collection: 'media',
@@ -290,6 +294,38 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
     case 'video':
       return []
   }
+}
+
+/** Home hero slides: real service-page copy + authentic campaign photos from those pages. */
+const HERO_SLIDES = [
+  {
+    eyebrow: 'Metro Branding in India',
+    heading: 'Your message, metro-wide impact.',
+    image: 'https://advanintegrated.in/images/blog/bengaluru_metro_1.webp',
+    path: '/metro-advertising',
+    cta: 'Explore metro branding',
+  },
+  {
+    eyebrow: 'Inshop Branding Services',
+    heading: 'Here style meets substance.',
+    image: 'https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp',
+    path: '/inshop-branding-services',
+    cta: 'Explore in-shop branding',
+  },
+  {
+    eyebrow: 'Dealership Activations',
+    heading: 'Empower your dealers. Hike your sales.',
+    image: 'https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp',
+    path: '/dealer-activation-services',
+    cta: 'Explore dealer activation',
+  },
+] as const
+
+/** Descriptive alt text for photos whose source alt/filename was not descriptive. */
+const ALT_OVERRIDES: Record<string, string> = {
+  'https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp': 'Revolt showroom with in-shop branding, display stands and motorcycles',
+  'https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp': 'Visitors at Seagate and Prama product stands during a dealer event',
+  'https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp': 'Roadside pole branding for India Wood and Hettich leading to an exhibition venue',
 }
 
 const ACRONYMS = new Set(['OOH', 'DOOH', 'FOS', 'RWA', 'BTL', 'ATL', 'TVS', 'JBL', 'HUL', 'IT', '3D', 'AD', 'MICE', 'NGO', 'UTM', 'PGM', 'SIP', 'TOTO', 'IDFC', 'HP'])
@@ -571,10 +607,20 @@ async function main() {
         blockType: 'hero',
         heading: video?.heading ?? home.hero.heading ?? 'AD Vantage',
         intro: video?.text ?? undefined,
-        variant: 'fullBleed',
+        variant: 'slider',
         alignment: 'left',
         useAsPageHeading: true,
         media: mediaId('https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp') ?? undefined,
+        // Additional slides: each uses a service page's own heading/tagline and campaign photo.
+        slides: HERO_SLIDES.map((sl) => ({
+          eyebrow: sl.eyebrow,
+          heading: sl.heading,
+          media: mediaId(sl.image),
+          primaryCta: internalLink(sl.path, sl.cta),
+          secondaryCta: internalLink('/contact', 'Request a quote'),
+        })).filter((sl) => sl.media),
+        autoplay: true,
+        interval: 7,
         video: mediaId(video?.src) ?? undefined,
         primaryCta: internalLink('/contact', 'Request a quote'),
         secondaryCta: internalLink('/our-work', 'See our work'),
@@ -607,6 +653,7 @@ async function main() {
     if (logos) layout.push({ blockType: 'logoCloud', heading: logos.heading, mode: 'featured', limit: 30, settings: settings() })
     layout.push({ blockType: 'articleFeed', heading: 'From the blog', mode: 'recent', displayType: 'insight', limit: 3, settings: settings('muted') })
     if (cta) layout.push({ blockType: 'cta', heading: cta.heading, text: cta.text ? cta.text.charAt(0) + cta.text.slice(1).toLowerCase() : undefined, buttons: [{ link: { ...internalLink('/contact', 'Request a quote'), appearance: 'primary' } }], showContactShortcuts: true, settings: settings('dark') })
+    flags.push('Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new.')
     flags.push('“From the blog” section heading is new; “LETS WORK TOGETHER” recased to sentence case.')
     pageDefs.push({ path: '/', title: 'Home', slug: 'home', isHome: true, pageType: 'landing', layout, flags })
   }

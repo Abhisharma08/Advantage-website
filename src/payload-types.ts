@@ -596,6 +596,7 @@ export interface RichTextBlock {
     };
     [k: string]: unknown;
   };
+  cta?: CMSLink;
   width?: ('prose' | 'wide') | null;
   settings?: SectionSettings;
   id?: string | null;
@@ -636,7 +637,28 @@ export interface TextImageBlock {
     };
     [k: string]: unknown;
   } | null;
-  media: number | Media;
+  /**
+   * Photo or short video. Leave empty to show the side panel below instead.
+   */
+  media?: (number | null) | Media;
+  /**
+   * Tinted panel, e.g. a heading and a checklist. Shown when no photo is set.
+   */
+  aside?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   imagePosition?: ('right' | 'left') | null;
   cta?: CMSLink;
   settings?: SectionSettings;
@@ -649,6 +671,10 @@ export interface TextImageBlock {
  * via the `definition` "FeatureListBlock".
  */
 export interface FeatureListBlock {
+  /**
+   * Small green label above the heading (optional).
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   intro?: {
     root: {
@@ -665,6 +691,7 @@ export interface FeatureListBlock {
     };
     [k: string]: unknown;
   } | null;
+  style?: ('grid' | 'list' | 'panel' | 'tintCards' | 'bordered') | null;
   columns?: ('2' | '3' | '4') | null;
   items?:
     | {
@@ -1381,10 +1408,15 @@ export interface Post {
  * via the `definition` "EnquiryFormBlock".
  */
 export interface EnquiryFormBlock {
+  /**
+   * Small green label above the heading (optional).
+   */
+  eyebrow?: string | null;
   heading?: string | null;
   intro?: string | null;
   form: number | Form;
   showContactDetails?: boolean | null;
+  layout?: ('detailsLeft' | 'formLeft') | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
@@ -1468,6 +1500,7 @@ export interface Form {
  * via the `definition` "ContactDetailsBlock".
  */
 export interface ContactDetailsBlock {
+  eyebrow?: string | null;
   heading?: string | null;
   intro?: string | null;
   showHours?: boolean | null;
@@ -2308,6 +2341,7 @@ export interface SectionSettingsSelect<T extends boolean = true> {
  */
 export interface RichTextBlockSelect<T extends boolean = true> {
   content?: T;
+  cta?: T | CMSLinkSelect<T>;
   width?: T;
   settings?: T | SectionSettingsSelect<T>;
   id?: T;
@@ -2322,6 +2356,7 @@ export interface TextImageBlockSelect<T extends boolean = true> {
   heading?: T;
   body?: T;
   media?: T;
+  aside?: T;
   imagePosition?: T;
   cta?: T | CMSLinkSelect<T>;
   settings?: T | SectionSettingsSelect<T>;
@@ -2333,8 +2368,10 @@ export interface TextImageBlockSelect<T extends boolean = true> {
  * via the `definition` "FeatureListBlock_select".
  */
 export interface FeatureListBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   intro?: T;
+  style?: T;
   columns?: T;
   items?:
     | T
@@ -2526,10 +2563,12 @@ export interface ArticleFeedBlockSelect<T extends boolean = true> {
  * via the `definition` "EnquiryFormBlock_select".
  */
 export interface EnquiryFormBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   intro?: T;
   form?: T;
   showContactDetails?: T;
+  layout?: T;
   settings?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;
@@ -2539,6 +2578,7 @@ export interface EnquiryFormBlockSelect<T extends boolean = true> {
  * via the `definition` "ContactDetailsBlock_select".
  */
 export interface ContactDetailsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   heading?: T;
   intro?: T;
   showHours?: T;

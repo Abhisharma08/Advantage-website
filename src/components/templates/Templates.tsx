@@ -18,7 +18,7 @@ import { articleJsonLd, breadcrumbJsonLd, organizationJsonLd, serviceJsonLd } fr
 import type { CaseStudy, Page, Post, Service, ServiceGroup } from '@/payload-types'
 import { PageBanner } from '@/components/ui/PageBanner'
 
-type Ctx = { path: string; pageNumber: number }
+type Ctx = { path: string; pageNumber: number; search?: string }
 
 export function pageCrumbs(page: Page): Crumb[] {
   const chain: Crumb[] = []
@@ -57,7 +57,7 @@ export async function PageTemplate({ page, ctx }: { page: Page; ctx: Ctx }) {
       {page.isHome ? <JsonLd data={organizationJsonLd(site)} /> : <JsonLd data={breadcrumbJsonLd(crumbs)} />}
       {page.path === '/contact' || page.path === '/about' ? <JsonLd data={organizationJsonLd(site)} /> : null}
       {!layoutHasH1(blocks) ? <PageBanner title={page.title} media={site.defaultBanner} crumbs={crumbs} /> : null}
-      <RenderBlocks blocks={blocks} ctx={{ doc: page, collection: 'pages', path: ctx.path, pageNumber: ctx.pageNumber, crumbs: page.isHome ? undefined : crumbs }} />
+      <RenderBlocks blocks={blocks} ctx={{ doc: page, collection: 'pages', path: ctx.path, pageNumber: ctx.pageNumber, search: ctx.search, crumbs: page.isHome ? undefined : crumbs }} />
     </>
   )
 }
@@ -168,6 +168,15 @@ export async function PostTemplate({ post, ctx }: { post: Post; ctx: Ctx }) {
           </div>
           <aside className="space-y-8 lg:col-span-4" aria-label="More from the blog">
             <div className="overflow-hidden rounded-[var(--radius-md)] ring-1 ring-signal/40 lg:sticky lg:top-24">
+              <form action="/blog" method="get" role="search" className="flex gap-2 border-b border-rule bg-white p-4">
+                <label htmlFor="blog-search" className="sr-only">
+                  Search the blog
+                </label>
+                <input id="blog-search" name="search" type="search" maxLength={80} placeholder="Search blogs…" className="min-w-0 flex-1 rounded-[var(--radius-sm)] border border-ink/25 px-3 py-2" />
+                <button type="submit" className="btn btn-primary min-h-10 px-4 py-2 text-step--1">
+                  Search
+                </button>
+              </form>
               <h2 className="bg-signal px-5 py-3 text-step-0 font-medium text-white">Recent posts</h2>
               <ul className="divide-y divide-rule bg-white">
                 {recent.docs.map((p) => (

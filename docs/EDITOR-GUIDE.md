@@ -32,6 +32,19 @@ The dashboard shows drafts awaiting review, recently updated articles and (for a
 
 Inner pages open with a photo banner behind the title (as on the previous site). Pages use a **Hero** section with the **Banner** variant; services, articles and case studies use the **Banner image** field in the sidebar. If no banner is set, the **Default banner** from Site settings → Identity is used. Choose wide, dark-enough photos — the title is white.
 
+## Section styles (live-site layouts)
+
+- **Feature list → Style**: *Grid of cards*; *List* (icon beside title, e.g. service pages); *Green panel* (e.g. “Our brand activation strategies”); *Tinted cards beside the intro* (About → Mission / Vision); *Cards with green edge beside a photo* (About → Our Story). Each has an optional green **Eyebrow** label.
+- **Text & image → Side panel**: leave the photo empty and fill the side panel to show a tinted checklist box instead.
+- Bulleted lists in content sections show as green ticks; lists of six or more flow into columns.
+- **Banner / call to action** with background **Brand** is the green rounded band (“For impressions that are the best”).
+- **Rich text → Button below the text** adds a green pill button under a text section.
+- **Enquiry form → Layout**: *Contact cards left, form right* (home) or *Form left, detailed info cards right* (contact page).
+- **Contact details → Show map**: the Google map loads only when the visitor clicks “Show map” (no Google cookies before that).
+- The header **Request a quote** button opens the enquiry form in a side panel; without JavaScript it links to the contact form.
+- The blog has a search box (`/blog?search=…`); search result views are not indexed by search engines.
+- Client logos show only for clients whose **Approval status** is *Approved*.
+
 ## Home page slider
 
 The home page Hero section uses the **Slider** variant. The hero's own fields are slide 1 (it carries the page H1). Open **Slider → Additional slides** to add, reorder (drag) or remove slides (up to 5 extra). Each slide needs a heading and a landscape photo at least 1600 px wide — set the focal point on the photo. Turn **Advance automatically** off to make the slider manual, or change **Seconds per slide**. Visitors can always pause, go back or pick a slide; auto-rotation stops while the slider is hovered or focused and never runs for people who prefer reduced motion. Any other page can use the Slider variant too.

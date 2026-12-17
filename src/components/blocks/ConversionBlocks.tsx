@@ -2,7 +2,8 @@ import React from 'react'
 
 import { EnquiryFormClient, type FormFieldDef } from '@/components/forms/EnquiryFormClient'
 import { RichText } from '@/components/ui/RichText'
-import { Section } from '@/components/ui/Section'
+import { MapEmbedClient } from './MapEmbedClient'
+import { Section, SectionHeading } from '@/components/ui/Section'
 import { getForm, getGlobal, listServices, relationId } from '@/lib/cms/queries'
 import { slugify } from '@/lib/routing/normalize'
 import type { Service, SiteSetting } from '@/payload-types'
@@ -128,6 +129,75 @@ export function ContactCards({ settings }: { settings: SiteSetting }) {
   )
 }
 
+const INFO_ICONS = {
+  address: 'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+  ...CARD_ICONS,
+} as const
+
+/** Contact-page info cards (live-site style): alternating warm / green tints with hours. */
+export function ContactInfoCards({ settings }: { settings: SiteSetting }) {
+  const a = settings.address
+  const hours = settings.hours?.length ? settings.hours.map((h) => `${h.label}, ${h.value}`).join(' · ') : null
+  const cards = [
+    a?.street ? { key: 'address' as const, title: 'Address', note: null, value: [a.street, [a.locality, a.postalCode].filter(Boolean).join(' – ')].filter(Boolean).join(', '), href: null, track: undefined } : null,
+    settings.phone ? { key: 'phone' as const, title: 'Phone', note: hours ? `Assistance hours: ${hours}` : null, value: settings.phoneDisplay ?? settings.phone, href: `tel:${settings.phone}`, track: 'click_to_call' } : null,
+    settings.email ? { key: 'mail' as const, title: 'Email', note: hours ? `Assistance hours: ${hours}` : null, value: settings.email, href: `mailto:${settings.email}`, track: undefined } : null,
+    settings.whatsapp
+      ? {
+          key: 'whatsapp' as const,
+          title: 'WhatsApp',
+          note: hours ? `We are online: ${hours}` : null,
+          value: settings.phoneDisplay ?? settings.whatsapp,
+          href: `https://wa.me/${settings.whatsapp}${settings.whatsappMessage ? `?text=${encodeURIComponent(settings.whatsappMessage)}` : ''}`,
+          track: 'click_whatsapp',
+        }
+      : null,
+  ].filter((x): x is NonNullable<typeof x> => x !== null)
+  return (
+    <ul className="space-y-4">
+      {cards.map((c, i) => (
+        <li key={c.key} className={['rounded-[var(--radius-sm)] px-6 py-5', i % 2 === 0 ? 'bg-[#fff6ef]' : 'bg-signal-tint'].join(' ')}>
+          <p className="flex items-center gap-3 font-semibold text-ink">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+              <path d={INFO_ICONS[c.key]} />
+            </svg>
+            {c.title}:
+          </p>
+          {c.note ? <p className="mt-2 text-step--1 text-body">{c.note}</p> : null}
+          {c.href ? (
+            <a
+              href={c.href}
+              className="mt-1 block text-step-1 font-semibold text-ink hover:text-signal hover:underline"
+              {...(c.key === 'whatsapp' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              {...(c.track ? { 'data-track': c.track, 'data-cta-location': 'contact-info' } : {})}
+            >
+              {c.value}
+              {c.key === 'whatsapp' ? <span className="sr-only"> (opens in a new tab)</span> : null}
+            </a>
+          ) : (
+            <p className="mt-2 text-body">{c.value}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Server helper: props for the enquiry form client from a form definition. */
+export async function enquiryFormProps(form: NonNullable<Awaited<ReturnType<typeof getForm>>>) {
+  const offered = (form.services ?? []).map(relationId).filter((x): x is number => x !== null)
+  const services = await listServices({ ids: offered.length ? offered : undefined, limit: 200 })
+  const fields: FormFieldDef[] = (form.fields ?? []).map((f) => ({
+    name: f.name as FormFieldDef['name'],
+    label: f.label,
+    required: Boolean(f.required),
+    width: (f.width ?? 'full') as 'full' | 'half',
+    placeholder: f.placeholder,
+    options: (f.options ?? []).map((o) => o.label),
+  }))
+  return { formKey: form.key, fields, services: services.map((s) => s.title), submitLabel: form.submitLabel ?? 'Send enquiry', consentText: form.consentText }
+}
+
 export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>) {
   const formId = relationId(block.form)
   const form = formId ? await getForm(formId) : null
@@ -160,10 +230,32 @@ export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>
       defaultService={defaultService}
     />
   )
+  if (block.layout === 'formLeft') {
+    // Contact page (live-site style): label, heading, intro and form on the left; info cards right.
+    return (
+      <Section settings={block.settings} labelledBy={id}>
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            {block.eyebrow ? <span className="eyebrow">{block.eyebrow}</span> : null}
+            {block.heading ? <h2 id={id}>{block.heading}</h2> : null}
+            {block.intro ? <p className="mt-3 text-body">{block.intro}</p> : null}
+            <div className="mt-8 [&_button[type=submit]]:w-full">{formNode}</div>
+          </div>
+          {settings ? (
+            <aside className="lg:col-span-5" aria-label="Contact details">
+              <ContactInfoCards settings={settings} />
+            </aside>
+          ) : null}
+        </div>
+      </Section>
+    )
+  }
+
   return (
     <Section settings={{ ...block.settings, background: block.settings?.background === 'muted' ? 'default' : block.settings?.background }} labelledBy={id}>
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-14">
         <div className={settings ? 'lg:col-span-5' : 'lg:col-span-12'}>
+          {block.eyebrow ? <span className="eyebrow">{block.eyebrow}</span> : null}
           {block.heading ? <h2 id={id}>{block.heading}</h2> : null}
           {block.intro ? <p className="mt-4 font-medium uppercase tracking-[0.04em] text-ink">{block.intro}</p> : null}
           {settings ? (
@@ -193,21 +285,29 @@ export async function ContactDetailsBlock({ block }: BlockProps<'contactDetails'
   const settings = await getGlobal('site-settings')
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
   const q = settings.address?.mapQuery
+  const a = settings.address
+  const address = [a?.street, [a?.locality, a?.postalCode].filter(Boolean).join(' – ')].filter(Boolean).join(', ')
+  // “Find us” section (live-site style): centred label, heading, address, map and two buttons.
   return (
     <Section settings={block.settings} labelledBy={id}>
-      <div className="container-site grid gap-12 md:grid-cols-2">
-        <div>
-          {block.heading ? <h2 id={id} className="mb-6 text-step-3">{block.heading}</h2> : null}
-          {block.intro ? <p className="mb-6 measure text-stone">{block.intro}</p> : null}
-          <ContactList settings={settings} showHours={block.showHours !== false} showWhatsApp={block.showWhatsApp !== false} />
-        </div>
+      <div className="container-site text-center">
+        <SectionHeading id={id} heading={block.heading} eyebrow={block.eyebrow} intro={block.intro} className="mb-6 md:mb-6" />
+        {address ? <address className="not-italic text-body">{address}</address> : null}
+        {block.showHours !== false && settings.hours?.length ? (
+          <p className="mt-2 text-step--1 text-stone">{settings.hours.map((h) => `${h.label}: ${h.value}`).join(' · ')}</p>
+        ) : null}
         {block.showMap && q ? (
-          <div className="flex flex-col justify-end gap-3">
-            <a className="btn btn-secondary self-start" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`} target="_blank" rel="noopener noreferrer">
-              Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a className="btn btn-secondary self-start" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`} target="_blank" rel="noopener noreferrer">
+          <div className="mt-8">
+            <MapEmbedClient query={q} title={`Map: ${settings.siteName} office`} />
+          </div>
+        ) : null}
+        {q ? (
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a className="btn btn-primary" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`} target="_blank" rel="noopener noreferrer">
               Get directions<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="btn btn-primary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`} target="_blank" rel="noopener noreferrer">
+              View Google Maps listing<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         ) : null}

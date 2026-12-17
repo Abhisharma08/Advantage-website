@@ -20,7 +20,7 @@ const csp = [
   `media-src 'self'${mediaHost ? ` ${mediaHost.origin}` : ''}`,
   "font-src 'self' data:",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-  'frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://challenges.cloudflare.com',
+  'frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://challenges.cloudflare.com https://www.google.com',
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

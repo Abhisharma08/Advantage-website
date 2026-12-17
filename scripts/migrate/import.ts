@@ -268,6 +268,8 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
       return [
         {
           blockType: 'featureList',
+          // Live-site layouts: “strategies” on a green panel; icon lists beside an illustration.
+          style: /strateg/i.test(s.heading ?? '') ? 'panel' : s.image ? 'list' : 'grid',
           heading: deShout(s.heading, flags),
           intro: s.intro.length ? lex(s.intro, false) : undefined,
           columns: s.items.length % 4 === 0 ? '4' : '3',
@@ -283,12 +285,14 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
     case 'projects':
       return [{ blockType: 'portfolioGrid', heading: s.heading ?? 'Our projects', mode: 'related', limit: 3, viewAllLabel: s.cta?.label ?? undefined, settings: settings('muted') }]
     case 'logos':
-      return [{ blockType: 'logoCloud', heading: s.heading, intro: s.intro, mode: 'all', limit: 40, settings: settings('default') }]
+      return [{ blockType: 'logoCloud', heading: s.heading, intro: s.intro, mode: 'all', limit: 40, settings: settings('brand') }]
     case 'team':
       flags.push('Team section excluded (spare-parts biographies / external emails) pending client approval.')
       return []
-    case 'testimonials':
     case 'cta':
+      // Resolved against the preceding section by attachOrphanHeadings (button or green band).
+      return s.buttons?.length ? [{ blockType: '__cta', buttons: s.buttons }] : []
+    case 'testimonials':
     case 'contactDetails':
     case 'video':
       return []
@@ -354,6 +358,18 @@ function attachOrphanHeadings(layout: Array<Record<string, unknown>>): Array<Rec
     const b = layout[i]!
     const next = layout[i + 1]
     const children = (b.content as { root?: { children?: Array<{ type: string; children?: Array<{ text?: string }> }> } } | undefined)?.root?.children
+    // Source button rows: after a heading-only text → green CTA band; after other text → its button.
+    if (next?.blockType === '__cta' && b.blockType === 'richText') {
+      const buttons = (next.buttons as Array<{ label: string; href: string }>).map((x) => ({ link: { ...internalLink(x.href, x.label), appearance: 'secondary' } }))
+      if (children?.length === 1 && children[0]!.type === 'heading') {
+        out.push({ blockType: 'cta', heading: (children[0]!.children ?? []).map((c) => c.text ?? '').join(''), buttons, settings: settings('brand', 'compact') })
+      } else {
+        out.push({ ...b, cta: buttons[0]!.link })
+      }
+      i++
+      continue
+    }
+    if (b.blockType === '__cta') continue
     if (b.blockType === 'richText' && children?.length === 1 && children[0]!.type === 'heading' && next && !next.heading && ['featureList', 'gallery', 'portfolioGrid'].includes(String(next.blockType))) {
       next.heading = (children[0]!.children ?? []).map((c) => c.text ?? '').join('')
       continue
@@ -725,7 +741,44 @@ async function main() {
   {
     const p = byPath.get('/about')!
     const flags = [...p.editorialFlags]
-    pageDefs.push({ path: '/about', title: p.hero.heading ?? 'About Us', slug: 'about', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'About Us', null, p.hero.backgroundImage), ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j))] })
+    // Live layout: intro beside Mission / Vision cards; “Our Story” cards beside the team photo.
+    const intro = p.sections[0]
+    const story = p.sections.find((s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage')
+    const layout: Array<Record<string, unknown>> = []
+    if (intro?.kind === 'richText') {
+      const body = intro.body
+      const h2 = body.findIndex((b) => b.type === 'heading' && b.level === 2)
+      const firstH4 = body.findIndex((b) => b.type === 'heading' && b.level === 4)
+      const eyebrow = h2 > 0 ? blockText(body.slice(0, h2)) : undefined
+      const items: Array<{ title: string; text: string }> = []
+      for (let k = firstH4; k >= 0 && k < body.length; k++) {
+        const b = body[k]!
+        if (b.type === 'heading' && b.level === 4) items.push({ title: blockText([b]), text: '' })
+        else if (b.type === 'paragraph' && items.length) items[items.length - 1]!.text = [items[items.length - 1]!.text, blockText([b])].filter(Boolean).join(' ')
+        else if (b.type === 'heading') break
+      }
+      layout.push({
+        blockType: 'featureList',
+        style: 'tintCards',
+        eyebrow,
+        heading: h2 >= 0 ? blockText([body[h2]!]) : 'About us',
+        intro: lex(body.slice(h2 + 1, firstH4 > 0 ? firstH4 : undefined), false),
+        items,
+        settings: settings(),
+      })
+    }
+    if (story) {
+      const items: Array<{ title: string; text: string }> = [{ title: story.heading ?? 'How we got started', text: '' }]
+      for (const b of story.body) {
+        if (b.type === 'heading') items.push({ title: blockText([b]), text: '' })
+        else if (b.type === 'paragraph') items[items.length - 1]!.text = [items[items.length - 1]!.text, blockText([b])].filter(Boolean).join(' ')
+      }
+      layout.push({ blockType: 'featureList', style: 'bordered', heading: 'Our Story', items: items.filter((x) => x.text), sideImage: mediaId(story.image.src) ?? undefined, settings: settings('muted') })
+    }
+    const logos = p.sections.find((s) => s.kind === 'logos')
+    if (logos) layout.push(...sectionToBlocks(logos, flags, 2))
+    if (p.sections.some((s) => s.kind === 'team')) flags.push('Team section excluded pending client approval of names/photos.')
+    pageDefs.push({ path: '/about', title: p.hero.heading ?? 'About Us', slug: 'about', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'About Us', null, p.hero.backgroundImage), ...layout] })
   }
   // Our work
   {
@@ -756,7 +809,10 @@ async function main() {
   {
     const p = byPath.get('/contact')!
     const flags = [...p.editorialFlags, 'Business hours conflict on source (9–6 vs 10–6); contact-page hours used pending confirmation.']
-    const intro = p.sections.flatMap((s) => (s.kind === 'richText' ? s.body : [])).find((b) => b.type === 'paragraph')
+    const body = p.sections.flatMap((s) => (s.kind === 'richText' ? s.body : []))
+    const h2 = body.findIndex((b) => b.type === 'heading')
+    const eyebrow = h2 > 0 ? blockText(body.slice(0, h2)) : undefined
+    const intro = body.slice(h2 + 1).find((b) => b.type === 'paragraph')
     pageDefs.push({
       path: '/contact',
       title: p.hero.heading ?? 'Contact',
@@ -764,9 +820,11 @@ async function main() {
       pageType: 'standard',
       flags,
       layout: [
-        minimalHero(p.hero.heading ?? 'Contact', intro ? blockText([intro]) : null, p.hero.backgroundImage),
-        ...(formId && formId > 0 ? [{ blockType: 'enquiryForm', heading: 'Get in Touch', form: formId, showContactDetails: true, settings: { ...settings('muted'), anchorId: 'enquiry' } }] : []),
-        { blockType: 'contactDetails', heading: 'Visit Our Office in Bengaluru', showHours: true, showWhatsApp: true, showMap: true, settings: settings() },
+        minimalHero(p.hero.heading ?? 'Contact', null, p.hero.backgroundImage),
+        ...(formId && formId > 0
+          ? [{ blockType: 'enquiryForm', layout: 'formLeft', eyebrow, heading: h2 >= 0 ? blockText([body[h2]!]) : 'Get in Touch', intro: intro ? blockText([intro]) : undefined, form: formId, showContactDetails: true, settings: { ...settings(), anchorId: 'enquiry' } }]
+          : []),
+        { blockType: 'contactDetails', eyebrow: 'Find us', heading: 'Visit Our Office in Bengaluru', showHours: false, showWhatsApp: true, showMap: true, settings: settings() },
       ],
     })
   }

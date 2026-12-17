@@ -3,13 +3,18 @@ import React from 'react'
 
 import { resolveHref } from '@/components/ui/CMSLink'
 import { isMediaDoc } from '@/components/ui/Media'
-import { getGlobal } from '@/lib/cms/queries'
+import { ContactCards, enquiryFormProps } from '@/components/blocks/ConversionBlocks'
+import { EnquiryFormClient } from '@/components/forms/EnquiryFormClient'
+import { QuoteDrawer } from '@/components/forms/QuoteDrawer'
+import { RichText } from '@/components/ui/RichText'
+import { getFormByKey, getGlobal } from '@/lib/cms/queries'
 import { mediaSrc } from '@/lib/url'
 import { HeaderShell } from './HeaderShell'
 import { DesktopNav, MobileNav, type NavItem, type NavLink } from './NavClient'
 
 export async function Header() {
-  const [header, settings] = await Promise.all([getGlobal('header'), getGlobal('site-settings')])
+  const [header, settings, quoteForm] = await Promise.all([getGlobal('header'), getGlobal('site-settings'), getFormByKey('enquiry')])
+  const formProps = quoteForm ? await enquiryFormProps(quoteForm) : null
   const items: NavItem[] = (header.navItems ?? [])
     .map((item): NavItem | null => {
       if (item.kind === 'menu') {
@@ -56,7 +61,18 @@ export async function Header() {
               {phone.label}
             </a>
           ) : null}
-          {cta ? (
+          {cta && formProps && quoteForm ? (
+            <QuoteDrawer label={cta.label} href={cta.href} title={quoteForm.title}>
+              <h2 className="text-step-3">{quoteForm.title}</h2>
+              <div className="mt-6 [&_.col-span-2.sm\:col-span-1]:col-span-2 [&_button[type=submit]]:w-full">
+                <EnquiryFormClient {...formProps} confirmation={<RichText data={quoteForm.confirmationMessage} />} pageType="drawer" ctaLocation="header-drawer" />
+              </div>
+              <h2 className="mt-10 text-step-2">Get in touch</h2>
+              <div className="mt-5">
+                <ContactCards settings={settings} />
+              </div>
+            </QuoteDrawer>
+          ) : cta ? (
             <Link href={cta.href} className="btn btn-primary hidden whitespace-nowrap sm:inline-flex lg:px-4 xl:px-[1.35rem]" data-cta-location="header">
               {cta.label}
             </Link>

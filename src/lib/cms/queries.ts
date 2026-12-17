@@ -216,6 +216,7 @@ export type PostListOptions = {
   serviceId?: number | null
   ids?: number[]
   excludeId?: number | null
+  search?: string
 }
 
 export const listPosts = cached(
@@ -228,6 +229,7 @@ export const listPosts = cached(
     if (opts.serviceId) where.push({ relatedServices: { in: [opts.serviceId] } })
     if (opts.ids?.length) where.push({ id: { in: opts.ids } })
     if (opts.excludeId) where.push({ id: { not_equals: opts.excludeId } })
+    if (opts.search) where.push({ or: [{ title: { like: opts.search } }, { excerpt: { like: opts.search } }] })
     return payload.find({
       collection: 'posts',
       where: where.length ? { and: where } : undefined,

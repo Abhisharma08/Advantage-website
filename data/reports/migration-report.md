@@ -1,6 +1,6 @@
 # Migration validation report
 
-Generated: 2026-12-17T13:45:10.175Z · HTTP checks against http://localhost:3000
+Generated: 2026-12-17T13:57:14.527Z · HTTP checks against http://localhost:3000
 
 ## Reconciliation
 
@@ -82,7 +82,7 @@ All 89 published pages return 200 with exactly one H1, a title, a meta descripti
 - **pages:/contact** (pages): Business hours conflict on source (9–6 vs 10–6); contact-page hours used pending confirmation.
 - **pages:/client** (pages): Generic source <title> ("Advan Integrated"); new SEO title needs approval. · Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title.
 - **pages:/our-work** (pages): Generic source <title> ("Advan Integrated"); new SEO title needs approval. · Portfolio photos are 400×284 thumbnails on the source; request high-resolution originals. · Source <title> was generic (“Advan Integrated”); fallback title used — write an approved SEO title.
-- **pages:/about** (pages): Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval. · Team section excluded (spare-parts biographies / external emails) pending client approval.
+- **pages:/about** (pages): Team section (Tarun Gandhi, Harish Kothari) contains biographies about spare-parts operations and external-domain emails (tarun.gandhi@sparecare.in, harish.kothari@sparecare.in); excluded from public migration pending approval. · Team section excluded pending client approval of names/photos.
 - **pages:/** (pages): Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval. · Home composed from source sections; section headings/ordering need approval. · Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage. · Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero. · Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new. · Home follows the live-site section order (hero, creative-spark band, What we do, About, Our Work, logos, contact form).
 - **forms:form:enquiry** (forms): Confirmation and consent wording are new interface copy — approve with privacy policy.
 - **posts:/blog/why-customers-love-brands-that-stay-fresh-with-retail-branding-trends** (posts): Related services assigned by keyword — review.

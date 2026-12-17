@@ -247,22 +247,48 @@ export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGr
 export async function ArticleFeedBlock({ block, ctx }: BlockProps<'articleFeed'>) {
   const limit = block.limit ?? 3
   const page = block.paginate ? ctx.pageNumber : 1
+  const search = block.paginate ? ctx.search : undefined
   const result = await listPosts({
     page,
     limit,
+    search,
     displayType: block.displayType ?? 'all',
     categoryId: block.mode === 'category' ? relationId(block.category) : null,
     serviceId: block.mode === 'service' ? relationId(block.service) : null,
     ids: block.mode === 'manual' ? (block.posts ?? []).map(relationId).filter((x): x is number => x !== null) : undefined,
   })
-  if (!result.docs.length) return null
+  if (!result.docs.length && !search) return null
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
   const base = ctx.path === '/' ? '' : ctx.path
-  const pageHref = (n: number) => encodePathForUrl(n === 1 ? ctx.path : `${base}/page/${n}`)
+  const pageHref = (n: number) => encodePathForUrl(n === 1 ? ctx.path : `${base}/page/${n}`) + (search ? `?search=${encodeURIComponent(search)}` : '')
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
         <SectionHeading id={id} heading={block.heading} intro={block.intro} />
+        {block.paginate ? (
+          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <form action={encodePathForUrl(ctx.path)} method="get" role="search" className="flex w-full max-w-md gap-2">
+              <label htmlFor="feed-search" className="sr-only">
+                Search articles
+              </label>
+              <input id="feed-search" name="search" type="search" defaultValue={search} maxLength={80} placeholder="Search blogs…" className="min-w-0 flex-1 rounded-full border border-ink/25 bg-white px-5 py-2.5" />
+              <button type="submit" className="btn btn-primary min-h-11 px-5 py-2">
+                Search
+              </button>
+            </form>
+            {search ? (
+              <p role="status" className="text-body">
+                {result.totalDocs} {result.totalDocs === 1 ? 'article' : 'articles'} for “{search}”.{' '}
+                <Link href={encodePathForUrl(ctx.path)} className="link-text">
+                  Show all articles
+                </Link>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+        {search && !result.docs.length ? (
+          <p className="rounded-[var(--radius-md)] bg-signal-tint px-6 py-8 text-center text-body">No articles match “{search}”. Try a shorter word, such as “retail” or “metro”.</p>
+        ) : null}
         <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {result.docs.map((p) => (
             <li key={p.id}>

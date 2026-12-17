@@ -9,7 +9,14 @@ import { resolvePath } from '@/lib/routing/resolve'
 import { buildMetadata } from '@/lib/seo/metadata'
 import type { CaseStudy, Page as PageDoc, Post, Service } from '@/payload-types'
 
-type Props = { params: Promise<{ segments?: string[] }> }
+type Props = { params: Promise<{ segments?: string[] }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
+
+/** Blog search term (?search=…), trimmed and length-limited. */
+function searchTerm(sp: Record<string, string | string[] | undefined>): string | undefined {
+  const raw = Array.isArray(sp.search) ? sp.search[0] : sp.search
+  const term = raw?.trim().slice(0, 80)
+  return term ? term : undefined
+}
 
 /**
  * Rendered per request. All CMS reads go through the tagged data cache (unstable_cache), so
@@ -20,20 +27,24 @@ type Props = { params: Promise<{ segments?: string[] }> }
  */
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { segments } = await params
+  const search = searchTerm(await searchParams)
   const res = await resolvePath(segments)
   if (res.kind !== 'content') return {}
   const [seo, site] = await Promise.all([getGlobal('seo-settings'), getGlobal('site-settings')])
-  return buildMetadata({ doc: res.doc, collection: res.collection, path: res.path, seo, site, draft: await isDraftMode(), pageNumber: res.pageNumber })
+  const meta = buildMetadata({ doc: res.doc, collection: res.collection, path: res.path, seo, site, draft: await isDraftMode(), pageNumber: res.pageNumber })
+  // Search result views are not separate indexable pages.
+  return search ? { ...meta, robots: { index: false, follow: true } } : meta
 }
 
-export default async function RoutePage({ params }: Props) {
+export default async function RoutePage({ params, searchParams }: Props) {
   const { segments } = await params
+  const search = searchTerm(await searchParams)
   const res = await resolvePath(segments)
   if (res.kind === 'redirect') permanentRedirect(encodePathForUrl(res.to))
   if (res.kind === 'notFound') notFound()
-  const ctx = { path: res.path, pageNumber: res.pageNumber }
+  const ctx = { path: res.path, pageNumber: res.pageNumber, search }
   switch (res.collection) {
     case 'pages':
       return <PageTemplate page={res.doc as PageDoc} ctx={ctx} />

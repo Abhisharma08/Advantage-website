@@ -132,6 +132,7 @@ export const RichTextBlock: Block = {
   admin: { group: 'Content' },
   fields: [
     { name: 'content', type: 'richText', editor: contentEditor, required: true },
+    linkGroup({ name: 'cta', label: 'Button below the text (optional)' }),
     {
       name: 'width',
       type: 'select',
@@ -154,7 +155,21 @@ export const TextImageBlock: Block = {
     { name: 'eyebrow', type: 'text' },
     { name: 'heading', type: 'text' },
     { name: 'body', type: 'richText', editor: contentEditor },
-    { name: 'media', type: 'upload', relationTo: 'media', required: true },
+    {
+      name: 'media',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Photo or short video. Leave empty to show the side panel below instead.' },
+      validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) =>
+        value || siblingData?.aside ? true : 'Add a photo/video or a side panel',
+    },
+    {
+      name: 'aside',
+      type: 'richText',
+      editor: simpleEditor,
+      label: 'Side panel (instead of a photo)',
+      admin: { description: 'Tinted panel, e.g. a heading and a checklist. Shown when no photo is set.' },
+    },
     {
       name: 'imagePosition',
       type: 'select',
@@ -175,8 +190,21 @@ export const FeatureListBlock: Block = {
   labels: { singular: 'Feature list', plural: 'Feature lists' },
   admin: { group: 'Content' },
   fields: [
+    { name: 'eyebrow', type: 'text', admin: { description: 'Small green label above the heading (optional).' } },
     { name: 'heading', type: 'text' },
     { name: 'intro', type: 'richText', editor: simpleEditor },
+    {
+      name: 'style',
+      type: 'select',
+      defaultValue: 'grid',
+      options: [
+        { label: 'Grid of cards (icon above title)', value: 'grid' },
+        { label: 'List (icon beside title)', value: 'list' },
+        { label: 'Green panel (white icons and text)', value: 'panel' },
+        { label: 'Tinted cards beside the intro (e.g. Mission / Vision)', value: 'tintCards' },
+        { label: 'Cards with green edge beside a photo (e.g. Our Story)', value: 'bordered' },
+      ],
+    },
     {
       name: 'columns',
       type: 'select',

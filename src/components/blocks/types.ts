@@ -10,6 +10,8 @@ export type BlockContext = {
   collection: RoutedCollection
   path: string
   pageNumber: number
+  /** Blog search term (paginated article feeds only). */
+  search?: string
   /** Breadcrumb trail for the page (shown in banner heroes). */
   crumbs?: Crumb[]
   /** Whether this block is the first on the page (above the fold). */

@@ -13,7 +13,12 @@ export function RichTextBlock({ block }: BlockProps<'richText'>) {
   return (
     <Section settings={block.settings}>
       <div className="container-site">
-        <RichText data={block.content} className={block.width === 'wide' ? 'max-w-5xl' : 'measure'} />
+        <RichText data={block.content} className={['checklist', block.width === 'wide' ? 'max-w-5xl' : 'measure'].join(' ')} />
+        {block.cta && (block.cta.url || block.cta.reference) ? (
+          <div className="mt-7">
+            <CMSLink link={block.cta} appearance="primary" className="btn-more" data-cta-location="rich-text" />
+          </div>
+        ) : null}
       </div>
     </Section>
   )
@@ -32,13 +37,18 @@ export function TextImageBlock({ block }: BlockProps<'textImage'>) {
               {block.heading}
             </h2>
           ) : null}
-          <RichText data={block.body} className="mt-5 measure [.on-dark_&]:text-white/90" />
-          <div className="mt-6">
-            <CMSLink link={block.cta} appearance="text" data-cta-location="text-image" />
+          <RichText data={block.body} className="checklist mt-5 measure [.on-dark_&]:text-white/90" />
+          <div className="mt-7">
+            <CMSLink link={block.cta} appearance="primary" className="btn-more" data-cta-location="text-image" />
           </div>
         </div>
         <div className={['md:col-span-6', imageLeft ? 'md:order-1' : ''].join(' ')}>
-          {isMediaDoc(block.media) && block.media.mimeType?.startsWith('video/') ? (
+          {!isMediaDoc(block.media) && block.aside ? (
+            // Tinted side panel (live-site “We will gladly do these for you” checklist).
+            <div className="checklist rounded-[var(--radius-md)] bg-signal-tint px-8 py-9 ring-1 ring-route/25 [&_p:first-child]:text-step-2 [&_p:first-child]:font-semibold [&_p:first-child]:text-ink">
+              <RichText data={block.aside} />
+            </div>
+          ) : isMediaDoc(block.media) && block.media.mimeType?.startsWith('video/') ? (
             // Short campaign clip: muted loop like the live site; controls let visitors pause it.
             <video
               className="aspect-video w-full rounded-[var(--radius-md)] bg-night object-cover"
@@ -64,30 +74,160 @@ export function TextImageBlock({ block }: BlockProps<'textImage'>) {
 
 const COLS: Record<string, string> = { '2': 'md:grid-cols-2', '3': 'md:grid-cols-2 lg:grid-cols-3', '4': 'md:grid-cols-2 lg:grid-cols-4' }
 
+type FeatureItem = NonNullable<BlockProps<'featureList'>['block']['items']>[number]
+
+/** Item icon: uploaded icon artwork, or one from the controlled icon set. */
+function FeatureIcon({ item, tone }: { item: FeatureItem; tone: 'plain' | 'onGreen' | 'tile' }) {
+  if (isMediaDoc(item.image) && (item.image.width ?? 999) <= 256) {
+    if (tone === 'tile') {
+      return (
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[var(--radius-md)] bg-ink">
+          <Media media={item.image} sizes="40px" imgClassName="h-8 w-8 object-contain" alt="" />
+        </span>
+      )
+    }
+    return <Media media={item.image} sizes="48px" imgClassName="h-11 w-11 shrink-0 object-contain" alt="" />
+  }
+  if (item.icon) {
+    return (
+      <span className={tone === 'onGreen' ? 'text-white' : 'text-route'}>
+        <Icon name={item.icon} className="h-10 w-10 shrink-0" />
+      </span>
+    )
+  }
+  return null
+}
+
 export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
+  const items = block.items ?? []
   const hasSide = isMediaDoc(block.sideImage)
+  const style = block.style ?? 'grid'
+
+  // Live-site “strategies” style: two-column list on a green panel, white icons and text.
+  if (style === 'panel') {
+    return (
+      <Section settings={block.settings} labelledBy={id}>
+        <div className="container-site">
+          <SectionHeading id={id} heading={block.heading} eyebrow={block.eyebrow} />
+          <ul className="grid gap-x-10 gap-y-7 rounded-[var(--radius-md)] bg-gradient-to-b from-[#3f9f17] to-signal px-6 py-8 text-white sm:px-10 md:grid-cols-2 md:py-10">
+            {items.map((item, i) => (
+              <li key={item.id ?? i} className="flex gap-5">
+                <FeatureIcon item={item} tone="onGreen" />
+                <div>
+                  <h3 className="text-step-1 font-semibold text-white">{item.title}</h3>
+                  {item.text ? <p className="mt-1 text-step--1 text-white">{item.text}</p> : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+    )
+  }
+
+  // Intro on the left, tinted cards (alternating green / warm) on the right — e.g. Mission & Vision.
+  if (style === 'tintCards') {
+    return (
+      <Section settings={block.settings} labelledBy={id}>
+        <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            {block.eyebrow ? <span className="eyebrow">{block.eyebrow}</span> : null}
+            {block.heading ? <h2 id={id}>{block.heading}</h2> : null}
+            <RichText data={block.intro} className="mt-5" />
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {items.map((item, i) => (
+              <li
+                key={item.id ?? i}
+                className={[
+                  'rounded-[var(--radius-md)] p-7',
+                  i % 2 === 0 ? 'rounded-bl-[3rem] bg-signal-tint sm:self-start' : 'bg-[#fff6ef] sm:mt-8',
+                ].join(' ')}
+              >
+                <h3 className="text-step-1 font-semibold">{item.title}</h3>
+                {item.text ? <p className="mt-2 text-body">{item.text}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+    )
+  }
+
+  // Cards with a green left edge beside a photo — e.g. Our Story.
+  if (style === 'bordered') {
+    return (
+      <Section settings={block.settings} labelledBy={id}>
+        <div className="container-site">
+          <SectionHeading id={id} heading={block.heading} eyebrow={block.eyebrow} />
+          <div className={['grid gap-8', hasSide ? 'lg:grid-cols-2' : ''].join(' ')}>
+            <ul className="space-y-5">
+              {items.map((item, i) => (
+                <li key={item.id ?? i} className="border-l-4 border-route bg-white px-6 py-6 shadow-[0_14px_36px_-26px_rgba(5,7,72,0.5)]">
+                  <h3 className="text-step-1 font-semibold">{item.title}</h3>
+                  {item.text ? <p className="mt-3 text-body">{item.text}</p> : null}
+                </li>
+              ))}
+            </ul>
+            {hasSide ? <Media media={block.sideImage} sizes="(min-width: 1024px) 45vw, 100vw" size="feature" imgClassName="h-full w-full rounded-[var(--radius-md)] object-cover" /> : null}
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  // Icon beside title and text (live-site service feature lists).
+  if (style === 'list') {
+    return (
+      <Section settings={block.settings} labelledBy={id}>
+        <div className={['container-site grid gap-12', hasSide ? 'lg:grid-cols-2 lg:items-center' : ''].join(' ')}>
+          <div>
+            {block.eyebrow ? <span className="eyebrow">{block.eyebrow}</span> : null}
+            {block.heading ? <h2 id={id} className="text-step-3">{block.heading}</h2> : null}
+            <RichText data={block.intro} className="mt-4 text-stone" />
+            <ul className={['mt-8 grid gap-x-10 gap-y-6', hasSide ? '' : 'md:grid-cols-2'].join(' ')}>
+              {items.map((item, i) => (
+                <li key={item.id ?? i} className="flex gap-4">
+                  <FeatureIcon item={item} tone="plain" />
+                  <div>
+                    <h3 className="text-step-1 font-semibold">{item.title}</h3>
+                    {item.text ? <p className="mt-1 text-step--1 leading-relaxed text-body">{item.text}</p> : null}
+                    <div className="mt-2">
+                      <CMSLink link={item.link} appearance="text" />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {hasSide ? (
+            <div className="lg:sticky lg:top-24">
+              <Media media={block.sideImage} sizes="(min-width: 1024px) 45vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
+            </div>
+          ) : null}
+        </div>
+      </Section>
+    )
+  }
+
+  // Default: grid of cards.
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className={['container-site', hasSide ? 'grid gap-12 lg:grid-cols-12' : ''].join(' ')}>
         <div className={hasSide ? 'lg:col-span-7' : ''}>
-          <SectionHeading id={id} heading={block.heading} className="mb-0 md:mb-0" />
-          <RichText data={block.intro} className="mt-4 measure text-stone" />
+          <SectionHeading id={id} heading={block.heading} eyebrow={block.eyebrow} align={hasSide ? 'left' : 'center'} className="mb-0 md:mb-0" />
+          <RichText data={block.intro} className={['mt-4 text-stone', hasSide ? '' : 'mx-auto max-w-3xl text-center'].join(' ')} />
           <ul className={['mt-10 grid gap-x-10 gap-y-10', hasSide ? 'md:grid-cols-2' : (COLS[block.columns ?? '3'] ?? COLS['3'])].join(' ')}>
-            {(block.items ?? []).map((item, i) => (
+            {items.map((item, i) => (
               <li key={item.id ?? i} className="border-t border-rule pt-6 [.on-dark_&]:border-white/25">
-                {isMediaDoc(item.image) && (item.image.width ?? 999) <= 256 ? (
-                  // Small icon artwork (often white-on-transparent): shown on a dark tile so it is always visible.
-                  <span className="mb-5 grid h-14 w-14 place-items-center rounded-[var(--radius-md)] bg-ink">
-                    <Media media={item.image} sizes="40px" imgClassName="h-8 w-8 object-contain" alt="" />
-                  </span>
-                ) : isMediaDoc(item.image) ? (
+                {isMediaDoc(item.image) && (item.image.width ?? 999) > 256 ? (
                   <Media media={item.image} sizes="(min-width: 1024px) 30vw, 100vw" size="card" imgClassName="mb-5 aspect-[4/3] h-auto w-full rounded-[var(--radius-sm)] object-cover" alt="" />
-                ) : item.icon ? (
-                  <span className="mb-5 grid h-14 w-14 place-items-center rounded-[var(--radius-md)] bg-signal-tint text-signal-dark [.on-dark_&]:bg-white/10 [.on-dark_&]:text-route">
-                    <Icon name={item.icon} className="h-7 w-7" />
-                  </span>
-                ) : null}
+                ) : (
+                  <div className="mb-5">
+                    <FeatureIcon item={item} tone="tile" />
+                  </div>
+                )}
                 <h3 className="text-step-1">{item.title}</h3>
                 {item.text ? <p className="mt-2 text-stone [.on-dark_&]:text-white/80">{item.text}</p> : null}
                 <div className="mt-3">
@@ -301,6 +441,26 @@ export function DividerBlock({ block }: BlockProps<'divider'>) {
 
 export function CtaBlock({ block, contact }: BlockProps<'cta'> & { contact?: { phone?: string | null; phoneDisplay?: string | null; whatsapp?: string | null; email?: string | null } | null }) {
   const id = `h-${slugify(block.heading).slice(0, 40)}`
+  if (block.settings?.background === 'brand') {
+    // Live-site green call-to-action band: centred white heading and an outline pill.
+    return (
+      <section id={block.settings?.anchorId || undefined} aria-labelledby={id} className="py-10 md:py-14">
+        <div className="container-site">
+          <div className="on-dark mx-auto max-w-3xl rounded-[var(--radius-md)] bg-gradient-to-b from-[#3f9f17] to-signal px-6 py-8 text-center text-white">
+            <h2 id={id} className="text-step-2 font-medium text-white">
+              {block.heading}
+            </h2>
+            {block.text ? <p className="mt-2 text-white">{block.text}</p> : null}
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              {(block.buttons ?? []).map((b, i) => (
+                <CMSLink key={b.id ?? i} link={b.link} appearance="secondary" className="btn-more text-white" data-cta-location="cta-band" />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
   const dark = (block.settings?.background ?? 'dark') === 'dark'
   return (
     <section id={block.settings?.anchorId || undefined} aria-labelledby={id} className={[dark ? 'bg-ink text-white on-dark' : 'bg-signal-tint', 'py-16 md:py-20'].join(' ')}>

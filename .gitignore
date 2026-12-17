@@ -58,3 +58,5 @@ node_modules/
 /data/reports/*.log
 /test.env
 .env.test
+/test-results/
+/playwright-report/

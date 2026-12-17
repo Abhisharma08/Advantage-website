@@ -6,7 +6,9 @@ import { seoTab } from '@/fields/seo'
 import { createdByField, sourceField } from '@/fields/source'
 import { publishedAtField, routedCollectionBase } from './shared'
 
-const protectHome: CollectionBeforeDeleteHook = async ({ id, req }) => {
+const protectHome: CollectionBeforeDeleteHook = async ({ id, req, context }) => {
+  // Trusted server tooling (test reset) may pass allowHomeDelete; never reachable from the API.
+  if (context?.allowHomeDelete && !req.user) return
   const doc = await req.payload.findByID({ collection: 'pages', id, depth: 0, overrideAccess: true, req, draft: true })
   if (doc?.isHome) throw new APIError('The home page cannot be deleted.', 400)
 }

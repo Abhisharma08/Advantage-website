@@ -1,6 +1,8 @@
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
+import type { Post } from '@/payload-types'
+
 let instance: Payload | null = null
 
 export async function testPayload(): Promise<Payload> {
@@ -8,7 +10,7 @@ export async function testPayload(): Promise<Payload> {
   return instance
 }
 
-const CTX = { disableRevalidate: true }
+const CTX = { disableRevalidate: true, allowHomeDelete: true }
 
 /** Removes all content created by tests (idempotent). */
 export async function resetContent(payload: Payload) {
@@ -26,7 +28,7 @@ export async function makeUser(payload: Payload, role: 'admin' | 'editor' | 'aut
   return { ...user, collection: 'users' as const }
 }
 
-export function lexicalText(text: string) {
+export function lexicalText(text: string): Post['body'] {
   return {
     root: {
       type: 'root',
@@ -36,5 +38,19 @@ export function lexicalText(text: string) {
       version: 1,
       children: [{ type: 'paragraph', version: 1, direction: 'ltr', format: '', indent: 0, textFormat: 0, children: [{ type: 'text', text, format: 0, detail: 0, mode: 'normal', style: '', version: 1 }] }],
     },
+  } as Post['body']
+}
+
+/** Asserts a Payload ValidationError on `field` whose detailed message matches `pattern`. */
+export async function expectFieldError(promise: Promise<unknown>, field: string, pattern: RegExp) {
+  try {
+    await promise
+  } catch (err) {
+    const errors = ((err as { data?: { errors?: Array<{ path: string; message: string }> } }).data?.errors ?? []) as Array<{ path: string; message: string }>
+    const match = errors.find((e) => e.path === field)
+    if (!match) throw new Error(`Expected a validation error on "${field}", got: ${(err as Error).message}`)
+    if (!pattern.test(match.message)) throw new Error(`Validation message "${match.message}" does not match ${pattern}`)
+    return
   }
+  throw new Error('Expected the operation to be rejected')
 }

@@ -1,0 +1,74 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+const TEMPLATES = ['/', '/services', '/metro-advertising', '/our-work', '/blog', '/blog/metro-branding-bengaluru', '/contact', '/about']
+
+test.describe('public site', () => {
+  for (const path of TEMPLATES) {
+    test(`${path} renders with one H1, metadata and no serious a11y violations`, async ({ page }) => {
+      const res = await page.goto(path)
+      expect(res?.status()).toBe(200)
+      await expect(page.locator('h1')).toHaveCount(1)
+      await expect(page).toHaveTitle(/.+/)
+      expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toMatch(/^https?:\/\//)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow).toBeLessThanOrEqual(1)
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+      const serious = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      expect(serious.map((v) => `${v.id}: ${v.nodes.length} nodes`)).toEqual([])
+    })
+  }
+
+  test('legacy variants redirect once to the canonical URL; unknown paths are 404', async ({ request }) => {
+    for (const [from, to] of [
+      ['/Contact', '/contact'],
+      ['/mall-activation-services/', '/mall-activation-services'],
+      ['/index', '/'],
+    ]) {
+      const r = await request.get(from!, { maxRedirects: 0 })
+      expect([301, 308]).toContain(r.status())
+      expect(new URL(r.headers().location!, 'http://x').pathname).toBe(to)
+    }
+    const nf = await request.get('/definitely-not-a-page', { maxRedirects: 0 })
+    expect(nf.status()).toBe(404)
+  })
+
+  test('sitemap lists canonical routes and robots blocks non-production', async ({ request }) => {
+    const sm = await request.get('/sitemap.xml')
+    expect(sm.status()).toBe(200)
+    const xml = await sm.text()
+    expect(xml).toContain('/metro-advertising</loc>')
+    expect(xml).toContain('/blog/best-fos-agency-in-India</loc>')
+    expect(xml).not.toContain('/admin')
+    const robots = await (await request.get('/robots.txt')).text()
+    expect(robots).toMatch(/Disallow: \//)
+  })
+
+  test('structured data is valid JSON with the verified organisation', async ({ page }) => {
+    await page.goto('/')
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents()
+    const parsed = blocks.map((b) => JSON.parse(b))
+    expect(JSON.stringify(parsed)).toContain('AD Vantage Integrated Marketing')
+    expect(JSON.stringify(parsed)).not.toMatch(/aggregateRating|review/i)
+    await page.goto('/blog/metro-branding-bengaluru')
+    const article = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((b) => JSON.parse(b)).flat()
+    expect(article.some((d: { '@type'?: string }) => d['@type'] === 'BlogPosting')).toBe(true)
+  })
+
+  test('mobile menu is keyboard operable', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobile only')
+    await page.goto('/')
+    const button = page.getByRole('button', { name: 'Menu' })
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('navigation', { name: 'Main (mobile)' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('navigation', { name: 'Main (mobile)' })).toBeHidden()
+    await expect(button).toBeFocused()
+  })
+
+  test('preview requires an authenticated editor', async ({ request }) => {
+    const r = await request.get('/next/preview?collection=pages&id=1', { maxRedirects: 0 })
+    expect(r.status()).toBe(401)
+  })
+})

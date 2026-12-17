@@ -48,12 +48,6 @@ export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.n
       : { ok: false, status: 400, error: 'Invalid submission.', category: 'validation' }
   }
   const input = envelope.data
-  if (input.startedAt && now - input.startedAt < MIN_FILL_MS) {
-    return { ok: false, status: 400, error: 'Submission rejected. Please try again.', category: 'spam' }
-  }
-  if (!(await verifyTurnstile(input.turnstileToken))) {
-    return { ok: false, status: 400, error: 'Please complete the verification challenge.', category: 'spam' }
-  }
 
   const forms = await payload.find({
     collection: 'forms',
@@ -110,6 +104,13 @@ export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.n
 
   if (Object.keys(fieldErrors).length) {
     return { ok: false, status: 422, error: 'Please correct the highlighted fields.', fieldErrors, category: 'validation' }
+  }
+  // Anti-spam checks run after field validation so people always see what to fix first.
+  if (input.startedAt && now - input.startedAt < MIN_FILL_MS) {
+    return { ok: false, status: 400, error: 'This was sent too quickly to be checked. Wait a moment and send it again.', category: 'spam' }
+  }
+  if (!(await verifyTurnstile(input.turnstileToken))) {
+    return { ok: false, status: 400, error: 'Complete the verification check, then send again.', category: 'spam' }
   }
 
   const dedupeKey = hashIdentifier(`${input.formKey}:${input.idempotencyKey}`)

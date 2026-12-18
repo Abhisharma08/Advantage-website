@@ -1009,7 +1009,6 @@ async function main() {
       ...home.editorialFlags,
       'Home composed from source sections; section headings/ordering need approval.',
       'Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage.',
-      'Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero.',
     ]
     const video = home.sections.find(
       (s): s is Extract<SectionDraft, { kind: 'video' }> => s.kind === 'video',
@@ -1056,6 +1055,7 @@ async function main() {
         })).filter((sl) => sl.media),
         autoplay: true,
         interval: 7,
+        // Showreel: web version made by `pnpm migrate:media:video` (plays over the photo on larger screens).
         video: mediaId(video?.src) ?? undefined,
         primaryCta: internalLink(
           video?.cta?.href ?? '/contact',

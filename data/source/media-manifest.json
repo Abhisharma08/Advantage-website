@@ -38,13 +38,12 @@
     },
     "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4": {
       "url": "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4",
-      "file": null,
-      "sha256": null,
-      "bytes": 0,
-      "mime": null,
-      "status": "rejected",
-      "alt": "",
-      "error": "Too large"
+      "file": "media/images/ad-vantage-promo-vdo.720p.mp4",
+      "sha256": "a2f399dfdae9576f3648a994c1f7bc1c7b6be8cd99b2096e08248198c8380944",
+      "bytes": 9549689,
+      "mime": "video/mp4",
+      "status": "ok",
+      "alt": "AD Vantage showreel: metro branding across Bengaluru"
     },
     "https://advanintegrated.in/images/advanintegrated.webp": {
       "url": "https://advanintegrated.in/images/advanintegrated.webp",

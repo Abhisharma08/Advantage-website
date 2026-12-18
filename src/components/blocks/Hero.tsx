@@ -6,6 +6,7 @@ import { mediaSrc } from '@/lib/url'
 import type { HeroBlock as HeroBlockType } from '@/payload-types'
 import { PageBanner } from '@/components/ui/PageBanner'
 import { HeroSliderClient } from './HeroSliderClient'
+import { HeroVideoClient } from './HeroVideoClient'
 import type { BlockProps } from './types'
 
 type CTA = HeroBlockType['primaryCta']
@@ -44,24 +45,6 @@ function FullBleedSlide({
   return (
     <div className="on-dark relative isolate flex h-full min-h-[34rem] flex-col overflow-hidden bg-night text-white sm:min-h-[min(88vh,48rem)]">
       <div className="absolute inset-0 -z-20">
-        {videoDoc ? (
-          <video
-            className="h-full w-full object-cover motion-reduce:hidden"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={
-              isMediaDoc(media)
-                ? mediaSrc(media.sizes?.hero?.url ?? media.url) || undefined
-                : undefined
-            }
-            aria-hidden="true"
-          >
-            <source src={mediaSrc(videoDoc.url)} type={videoDoc.mimeType ?? 'video/mp4'} />
-          </video>
-        ) : null}
         {isMediaDoc(media) ? (
           <Media
             media={media}
@@ -69,8 +52,11 @@ function FullBleedSlide({
             priority={priority}
             sizes="100vw"
             size="hero"
-            className={['h-full w-full', videoDoc ? 'hidden motion-reduce:block' : ''].join(' ')}
+            className="h-full w-full"
           />
+        ) : null}
+        {videoDoc?.url ? (
+          <HeroVideoClient src={mediaSrc(videoDoc.url)} type={videoDoc.mimeType ?? 'video/mp4'} />
         ) : null}
       </div>
       <div aria-hidden="true" className="photo-band-overlay absolute inset-0 -z-10" />

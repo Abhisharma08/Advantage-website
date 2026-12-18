@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:33:29.454Z",
+  "generatedAt": "2026-12-18T08:52:43.662Z",
   "mode": "write",
   "media": {
-    "created": 0,
+    "created": 1,
     "existing": 307,
     "failed": 0,
     "skippedMissingFile": 0
@@ -27,7 +27,8 @@
       "updated": 1
     },
     "pages": {
-      "unchanged": 9
+      "updated": 1,
+      "unchanged": 8
     },
     "redirects": {
       "updated": 1
@@ -35,7 +36,6 @@
   },
   "relinkedDocuments": 0,
   "missingMedia": [
-    "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4",
     "https://advanintegrated.in/images/blog/apollo_fos.jpg",
     "https://advanintegrated.in/images/service/the-best-outdoor-hoarding-ads-in-india-dial-91-8610810262.webp"
   ],
@@ -1016,12 +1016,11 @@
     {
       "sourceKey": "/",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval.",
         "Home composed from source sections; section headings/ordering need approval.",
         "Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage.",
-        "Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero.",
         "Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new.",
         "Home follows the live-site section order (hero, creative-spark band, What we do, About, Our Work, logos, contact form)."
       ]

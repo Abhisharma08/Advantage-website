@@ -1567,7 +1567,11 @@ async function main() {
       context: CTX,
       data: {
         siteName: 'AD Vantage Integrated Marketing',
-        description: home.meta.description ?? undefined,
+        // The organisation description (structured data, llms.txt) without the search-snippet call to action.
+        description:
+          home.meta.description
+            ?.replace(/\s*(Request a quote|See details|Call now|Contact us)\.?/gi, '')
+            .trim() || undefined,
         logo: mediaId('https://advanintegrated.in/images/logo.png') ?? undefined,
         logoOnDark: mediaId('https://advanintegrated.in/images/white-logo.png') ?? undefined,
         favicon: mediaId('https://advanintegrated.in/images/favicon.png') ?? undefined,

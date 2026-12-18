@@ -14,8 +14,14 @@ const bust =
     return doc
   }
 
-const publisherUpdate = { read: anyone, update: ({ req }: { req: { user: unknown } }) => isPublisher(req.user as never) }
-const adminUpdate = { read: anyone, update: ({ req }: { req: { user: unknown } }) => isAdmin(req.user as never) }
+const publisherUpdate = {
+  read: anyone,
+  update: ({ req }: { req: { user: unknown } }) => isPublisher(req.user as never),
+}
+const adminUpdate = {
+  read: anyone,
+  update: ({ req }: { req: { user: unknown } }) => isAdmin(req.user as never),
+}
 
 const navLink = linkGroup({ name: 'link', required: true })
 
@@ -48,7 +54,10 @@ export const Header: GlobalConfig = {
             },
           ],
         },
-        { ...linkGroup({ name: 'link' }), admin: { condition: (_: unknown, s: Record<string, unknown>) => s?.kind !== 'menu' } },
+        {
+          ...linkGroup({ name: 'link' }),
+          admin: { condition: (_: unknown, s: Record<string, unknown>) => s?.kind !== 'menu' },
+        },
         {
           name: 'groups',
           type: 'array',
@@ -62,7 +71,12 @@ export const Header: GlobalConfig = {
       ],
     },
     linkGroup({ name: 'quoteCta', label: 'Quote button' }),
-    { name: 'showContactShortcuts', type: 'checkbox', defaultValue: true, label: 'Show phone & WhatsApp shortcuts (from Site settings)' },
+    {
+      name: 'showContactShortcuts',
+      type: 'checkbox',
+      defaultValue: true,
+      label: 'Show phone & WhatsApp shortcuts (from Site settings)',
+    },
   ],
 }
 
@@ -85,7 +99,11 @@ export const Footer: GlobalConfig = {
       ],
     },
     { name: 'legalLinks', type: 'array', fields: [navLink] },
-    { name: 'copyright', type: 'text', admin: { description: 'Shown after © and the current year.' } },
+    {
+      name: 'copyright',
+      type: 'text',
+      admin: { description: 'Shown after © and the current year.' },
+    },
   ],
 }
 
@@ -93,12 +111,28 @@ const contactFields: Field[] = [
   {
     type: 'row',
     fields: [
-      { name: 'phone', type: 'text', admin: { width: '33%', description: 'E.164, e.g. +919980168193' } },
-      { name: 'phoneDisplay', type: 'text', admin: { width: '33%', description: 'As displayed, e.g. +91-9980168193' } },
-      { name: 'whatsapp', type: 'text', admin: { width: '33%', description: 'Number for wa.me links (digits only)' } },
+      {
+        name: 'phone',
+        type: 'text',
+        admin: { width: '33%', description: 'E.164, e.g. +919980168193' },
+      },
+      {
+        name: 'phoneDisplay',
+        type: 'text',
+        admin: { width: '33%', description: 'As displayed, e.g. +91-9980168193' },
+      },
+      {
+        name: 'whatsapp',
+        type: 'text',
+        admin: { width: '33%', description: 'Number for wa.me links (digits only)' },
+      },
     ],
   },
-  { name: 'whatsappMessage', type: 'text', admin: { description: 'Pre-filled WhatsApp message (optional)' } },
+  {
+    name: 'whatsappMessage',
+    type: 'text',
+    admin: { description: 'Pre-filled WhatsApp message (optional)' },
+  },
   { name: 'email', type: 'email' },
   {
     name: 'address',
@@ -113,14 +147,29 @@ const contactFields: Field[] = [
           { name: 'postalCode', type: 'text', admin: { width: '33%' } },
         ],
       },
-      { name: 'country', type: 'text', defaultValue: 'IN', admin: { description: 'ISO country code' } },
-      { name: 'mapQuery', type: 'text', admin: { description: 'Text used for the directions / Google Maps links (optional)' } },
+      {
+        name: 'country',
+        type: 'text',
+        defaultValue: 'IN',
+        admin: { description: 'ISO country code' },
+      },
+      {
+        name: 'mapQuery',
+        type: 'text',
+        admin: { description: 'Text used for the directions / Google Maps links (optional)' },
+      },
       {
         name: 'mapEmbedUrl',
         type: 'text',
         label: 'Google Maps embed link',
-        admin: { description: 'Google Maps → Share → Embed a map → copy only the src="…" link (starts with https://www.google.com/maps/embed).' },
-        validate: (v: unknown) => !v || /^https:\/\/www\.google\.com\/maps\/embed\?/.test(String(v)) || 'Paste the link that starts with https://www.google.com/maps/embed?',
+        admin: {
+          description:
+            'Google Maps → Share → Embed a map → copy only the src="…" link (starts with https://www.google.com/maps/embed).',
+        },
+        validate: (v: unknown) =>
+          !v ||
+          /^https:\/\/www\.google\.com\/maps\/embed\?/.test(String(v)) ||
+          'Paste the link that starts with https://www.google.com/maps/embed?',
       },
     ],
   },
@@ -143,7 +192,11 @@ const contactFields: Field[] = [
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
-  admin: { group: GROUP, description: 'Verified business information. Updating it here updates the header, footer, contact page and structured data.' },
+  admin: {
+    group: GROUP,
+    description:
+      'Verified business information. Updating it here updates the header, footer, contact page and structured data.',
+  },
   access: publisherUpdate,
   hooks: { afterChange: [bust('site-settings')] },
   fields: [
@@ -154,18 +207,42 @@ export const SiteSettings: GlobalConfig = {
           label: 'Identity',
           fields: [
             { name: 'siteName', type: 'text', required: true },
-            { name: 'legalName', type: 'text', admin: { description: 'Registered company name (verify before publishing in structured data).' } },
+            {
+              name: 'legalName',
+              type: 'text',
+              admin: {
+                description:
+                  'Registered company name (verify before publishing in structured data).',
+              },
+            },
             { name: 'tagline', type: 'text' },
             { name: 'description', type: 'textarea' },
             {
               type: 'row',
               fields: [
                 { name: 'logo', type: 'upload', relationTo: 'media', admin: { width: '50%' } },
-                { name: 'logoOnDark', type: 'upload', relationTo: 'media', admin: { width: '50%' } },
+                {
+                  name: 'logoOnDark',
+                  type: 'upload',
+                  relationTo: 'media',
+                  admin: { width: '50%' },
+                },
               ],
             },
-            { name: 'favicon', type: 'upload', relationTo: 'media', admin: { description: 'Square PNG, at least 64×64.' } },
-            { name: 'defaultBanner', type: 'upload', relationTo: 'media', admin: { description: 'Photo behind page titles when a page has no banner of its own.' } },
+            {
+              name: 'favicon',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: 'Square PNG, at least 64×64.' },
+            },
+            {
+              name: 'defaultBanner',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description: 'Photo behind page titles when a page has no banner of its own.',
+              },
+            },
             { name: 'foundingYear', type: 'number', admin: { description: 'Only if verified.' } },
           ],
         },
@@ -173,16 +250,33 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'Markets & social',
           fields: [
-            { name: 'marketsServed', type: 'array', fields: [{ name: 'label', type: 'text', required: true }] },
+            {
+              name: 'marketsServed',
+              type: 'array',
+              fields: [{ name: 'label', type: 'text', required: true }],
+            },
             {
               name: 'socialLinks',
               type: 'array',
               fields: [
-                { name: 'platform', type: 'select', required: true, options: ['linkedin', 'instagram', 'facebook', 'youtube', 'x'].map((v) => ({ label: v, value: v })) },
+                {
+                  name: 'platform',
+                  type: 'select',
+                  required: true,
+                  options: ['linkedin', 'instagram', 'facebook', 'youtube', 'x'].map((v) => ({
+                    label: v,
+                    value: v,
+                  })),
+                },
                 { name: 'url', type: 'text', required: true, validate: validateUrl },
               ],
             },
-            { name: 'corporateProfile', type: 'upload', relationTo: 'media', filterOptions: { mimeType: { equals: 'application/pdf' } } },
+            {
+              name: 'corporateProfile',
+              type: 'upload',
+              relationTo: 'media',
+              filterOptions: { mimeType: { equals: 'application/pdf' } },
+            },
           ],
         },
         {
@@ -228,10 +322,28 @@ export const SeoSettings: GlobalConfig = {
     { name: 'defaultDescription', type: 'textarea' },
     { name: 'defaultOgImage', type: 'upload', relationTo: 'media' },
     {
+      name: 'aiCrawlers',
+      type: 'select',
+      label: 'AI crawlers',
+      defaultValue: 'allow',
+      options: [
+        { label: 'Allow all (AI search, answers and model training)', value: 'allow' },
+        { label: 'Allow AI search and answers; block model training', value: 'blockTraining' },
+        { label: 'Block all AI crawlers', value: 'blockAll' },
+      ],
+      admin: {
+        description:
+          'Rules added to robots.txt. Blocking AI search crawlers also removes the site from AI answer engines.',
+      },
+    },
+    {
       name: 'allowIndexing',
       type: 'checkbox',
       defaultValue: false,
-      admin: { description: 'Production only. Staging must stay non-indexable and password-protected. The SITE_ALLOW_INDEXING environment variable must also be true.' },
+      admin: {
+        description:
+          'Production only. Staging must stay non-indexable and password-protected. The SITE_ALLOW_INDEXING environment variable must also be true.',
+      },
     },
     {
       type: 'collapsible',
@@ -251,16 +363,23 @@ export const SeoSettings: GlobalConfig = {
         {
           name: 'gtmId',
           type: 'text',
-          validate: (v: unknown) => (!v || /^GTM-[A-Z0-9]{4,10}$/.test(String(v)) ? true : 'Format: GTM-XXXXXXX'),
+          validate: (v: unknown) =>
+            !v || /^GTM-[A-Z0-9]{4,10}$/.test(String(v)) ? true : 'Format: GTM-XXXXXXX',
           admin: { condition: (d) => d?.analyticsMode === 'gtm' },
         },
         {
           name: 'ga4Id',
           type: 'text',
-          validate: (v: unknown) => (!v || /^G-[A-Z0-9]{4,12}$/.test(String(v)) ? true : 'Format: G-XXXXXXXXXX'),
+          validate: (v: unknown) =>
+            !v || /^G-[A-Z0-9]{4,12}$/.test(String(v)) ? true : 'Format: G-XXXXXXXXXX',
           admin: { condition: (d) => d?.analyticsMode === 'ga4' },
         },
-        { name: 'requireConsent', type: 'checkbox', defaultValue: true, label: 'Load analytics only after visitor consent' },
+        {
+          name: 'requireConsent',
+          type: 'checkbox',
+          defaultValue: true,
+          label: 'Load analytics only after visitor consent',
+        },
         { name: 'googleSiteVerification', type: 'text' },
       ],
     },

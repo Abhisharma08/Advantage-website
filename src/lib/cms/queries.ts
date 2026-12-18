@@ -121,6 +121,25 @@ export const listPublishedRoutes = unstable_cache(
   { tags: [ROUTES_TAG] },
 )
 
+/** Published pages (title, path, description) for llms.txt. */
+export const listPages = unstable_cache(
+  async () => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'pages',
+      where: { _status: { equals: 'published' } },
+      limit: 200,
+      depth: 0,
+      overrideAccess: false,
+      sort: 'title',
+      select: { title: true, path: true, isHome: true, pageType: true, meta: true },
+    })
+    return res.docs
+  },
+  ['published-pages'],
+  { tags: [collectionTag('pages'), CONTENT_TAG] },
+)
+
 /* ---------------- documents ---------------- */
 
 export const getRoutedDocument = cache(

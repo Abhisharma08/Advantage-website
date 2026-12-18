@@ -113,3 +113,14 @@ Work in a draft (*Save draft*): the public page keeps showing the published vers
 ## Media
 
 Upload JPEG/PNG/WebP/AVIF/GIF, PDF or MP4 (SVG is not accepted). Always write **alt text** that describes the image, or tick *Decorative*. Set the **focal point** so crops keep the subject. Record rights/consent under *Rights & provenance*; migrated images are marked *unverified* until confirmed.
+
+## robots.txt and llms.txt
+
+Both are generated automatically and update when you publish:
+
+- **/robots.txt** tells search engines what to crawl. On the live site it allows all public pages, hides the admin, API and blog search results, and points to the sitemap. Any non-production copy blocks everything.
+- **/llms.txt** is a plain-text guide for AI assistants (ChatGPT, Claude, Perplexity and others): company summary and contact details, every service grouped, the main pages and the 15 latest articles, with links. It is built from published content only. The summary comes from **Site settings → Description**; each line uses the page’s summary or SEO description.
+- **SEO settings → AI crawlers** controls AI bots in robots.txt: *Allow all* (default), *Allow AI search and answers; block model training*, or *Block all AI crawlers* (also hides llms.txt).
+
+Both appear only when the site is indexable (SEO settings → *Allow indexing* and the production environment setting).
+

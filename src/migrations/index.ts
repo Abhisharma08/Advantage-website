@@ -8,6 +8,7 @@ import * as migration_20261217_144207_services_hub_tiles from './20261217_144207
 import * as migration_20261218_071047_media_owner from './20261218_071047_media_owner';
 import * as migration_20261218_074917_rich_text_document from './20261218_074917_rich_text_document';
 import * as migration_20261218_081343_testimonial_carousel from './20261218_081343_testimonial_carousel';
+import * as migration_20261218_083032_ai_crawlers from './20261218_083032_ai_crawlers';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261218_081343_testimonial_carousel.up,
     down: migration_20261218_081343_testimonial_carousel.down,
-    name: '20261218_081343_testimonial_carousel'
+    name: '20261218_081343_testimonial_carousel',
+  },
+  {
+    up: migration_20261218_083032_ai_crawlers.up,
+    down: migration_20261218_083032_ai_crawlers.down,
+    name: '20261218_083032_ai_crawlers'
   },
 ];

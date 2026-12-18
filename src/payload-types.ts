@@ -3608,6 +3608,10 @@ export interface SeoSetting {
   defaultDescription?: string | null;
   defaultOgImage?: (number | null) | Media;
   /**
+   * Rules added to robots.txt. Blocking AI search crawlers also removes the site from AI answer engines.
+   */
+  aiCrawlers?: ('allow' | 'blockTraining' | 'blockAll') | null;
+  /**
    * Production only. Staging must stay non-indexable and password-protected. The SITE_ALLOW_INDEXING environment variable must also be true.
    */
   allowIndexing?: boolean | null;
@@ -3768,6 +3772,7 @@ export interface SeoSettingsSelect<T extends boolean = true> {
   defaultTitle?: T;
   defaultDescription?: T;
   defaultOgImage?: T;
+  aiCrawlers?: T;
   allowIndexing?: T;
   analyticsMode?: T;
   gtmId?: T;

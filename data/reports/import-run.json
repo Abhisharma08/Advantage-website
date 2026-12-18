@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:14:10.866Z",
+  "generatedAt": "2026-12-18T08:33:29.454Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -27,8 +27,7 @@
       "updated": 1
     },
     "pages": {
-      "updated": 1,
-      "unchanged": 8
+      "unchanged": 9
     },
     "redirects": {
       "updated": 1
@@ -1017,7 +1016,7 @@
     {
       "sourceKey": "/",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval.",
         "Home composed from source sections; section headings/ordering need approval.",

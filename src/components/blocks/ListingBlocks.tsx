@@ -26,6 +26,7 @@ import {
 import { encodePathForUrl, slugify } from '@/lib/routing/normalize'
 import type { CaseStudy, Post, Service, ServiceGroup } from '@/payload-types'
 import type { BlockProps } from './types'
+import { TestimonialCarouselClient } from './TestimonialCarouselClient'
 import { WorkFilterClient } from './WorkFilterClient'
 
 const LINE_COLOURS = ['bg-signal', 'bg-route', 'bg-stone'] as const
@@ -544,6 +545,32 @@ export async function TestimonialsBlock({ block }: BlockProps<'testimonials'>) {
   const items = await listTestimonials(ids) // approved only (access control)
   if (!items.length) return null
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
+  if (block.variant === 'carousel') {
+    // A navy panel on a white band: stands apart from dark and tinted sections on either side.
+    return (
+      <section
+        id={block.settings?.anchorId || undefined}
+        aria-labelledby={id}
+        className="bg-white py-14 md:py-20"
+      >
+        <div className="container-site">
+          <div className="on-dark relative isolate overflow-hidden rounded-[var(--radius-md)] bg-ink px-6 py-12 sm:px-10 md:py-16 lg:px-16">
+            <span aria-hidden="true" className="absolute top-0 left-0 h-full w-1.5 bg-route" />
+            <TestimonialCarouselClient
+              heading={block.heading}
+              headingId={id}
+              items={items.map((t) => ({
+                id: t.id,
+                quote: t.quote,
+                name: t.attributionName,
+                detail: [t.role, t.company].filter(Boolean).join(', ') || null,
+              }))}
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">

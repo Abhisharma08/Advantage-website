@@ -1140,7 +1140,7 @@ export interface TestimonialsBlock {
    * Only approved testimonials are displayed publicly.
    */
   testimonials?: (number | Testimonial)[] | null;
-  variant?: ('grid' | 'list') | null;
+  variant?: ('carousel' | 'grid' | 'list') | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;

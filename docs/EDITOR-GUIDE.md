@@ -34,6 +34,8 @@ Inner pages open with a photo banner behind the title. Pages use a **Hero** sect
 
 ## Section styles
 
+- **Testimonial list → Variant**: *Carousel* shows one quote at a time in a navy panel with previous/next buttons (it never moves on its own); *Grid* and *List* show all quotes. Only approved testimonials appear.
+
 - **Rich text → Width**: *Readable column* (centred), *Wide*, or *Long document with contents list* — used on the legal pages: an “On this page” list of the H2 headings beside the text (collapsible on phones). Use H2 for each main section so it appears in the list.
 
 - **Feature list → Style**: *Grid of cards*; *List* (icon beside title, e.g. service pages); *Green panel* (e.g. “Our brand activation strategies”); *Tinted cards beside the intro* (About → Mission / Vision); *Cards with green edge beside a photo* (About → Our Story). Each has an optional green **Eyebrow** label.

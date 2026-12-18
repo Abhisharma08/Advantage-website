@@ -1127,7 +1127,7 @@ async function main() {
         blockType: 'testimonials',
         heading: testimonialsSection.heading?.replace(/\bclients says\b/i, 'clients say'), // source typo
         testimonials: testimonialIds,
-        variant: 'grid',
+        variant: 'carousel',
         settings: settings(),
       })
     if (logos)

@@ -135,6 +135,7 @@ export const TestimonialsBlock: Block = {
       type: 'select',
       defaultValue: 'grid',
       options: [
+        { label: 'Carousel (highlighted band)', value: 'carousel' },
         { label: 'Grid', value: 'grid' },
         { label: 'List', value: 'list' },
       ],

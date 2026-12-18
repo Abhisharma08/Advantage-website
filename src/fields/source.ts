@@ -2,7 +2,7 @@ import type { Field } from 'payload'
 
 import { fieldStaff } from '@/access'
 
-/** Source provenance for migrated records (master prompt §3, §5). Hidden from public reads. */
+/** Source provenance for migrated records. Hidden from public reads. */
 export const sourceField: Field = {
   name: 'source',
   type: 'group',
@@ -10,7 +10,8 @@ export const sourceField: Field = {
   access: { read: fieldStaff },
   admin: {
     position: 'sidebar',
-    description: 'Where this record came from. Set by the importer; editors normally leave it untouched.',
+    description:
+      'Where this record came from. Set by the importer; editors normally leave it untouched.',
   },
   fields: [
     { name: 'sourceUrl', type: 'text', admin: { readOnly: true } },
@@ -37,6 +38,6 @@ export const createdByField: Field = {
   name: 'createdBy',
   type: 'relationship',
   relationTo: 'users',
-  access: { read: fieldStaff, update: () => false },
+  access: { read: fieldStaff, create: () => false, update: () => false },
   admin: { position: 'sidebar', readOnly: true },
 }

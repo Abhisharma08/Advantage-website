@@ -30,7 +30,11 @@ export function Section({
   const bg = BG[settings?.background ?? 'default'] ?? BG.default
   const space = SPACE[settings?.spacing ?? 'default'] ?? SPACE.default
   return (
-    <Tag id={settings?.anchorId || undefined} className={[bg, space, className].filter(Boolean).join(' ')} aria-labelledby={labelledBy}>
+    <Tag
+      id={settings?.anchorId || undefined}
+      className={[bg, space, className].filter(Boolean).join(' ')}
+      aria-labelledby={labelledBy}
+    >
       {children}
     </Tag>
   )
@@ -53,11 +57,21 @@ export function SectionHeading({
 }) {
   if (!heading && !intro) return null
   return (
-    // Live-site style: centred navy heading with an optional green label and intro.
-    <div className={['mb-10 md:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className].filter(Boolean).join(' ')}>
+    // centred navy heading with an optional green label and intro.
+    <div
+      className={[
+        'mb-10 md:mb-12',
+        align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
       {heading ? <h2 id={id}>{heading}</h2> : null}
-      {intro ? <p className={['section-intro', align === 'center' ? 'mx-auto' : ''].join(' ')}>{intro}</p> : null}
+      {intro ? (
+        <p className={['section-intro', align === 'center' ? 'mx-auto' : ''].join(' ')}>{intro}</p>
+      ) : null}
     </div>
   )
 }

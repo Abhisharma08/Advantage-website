@@ -7,11 +7,21 @@ import {
 import React from 'react'
 
 import { encodePathForUrl, slugify } from '@/lib/routing/normalize'
+import { safeHref } from './CMSLink'
 import { Media } from './Media'
 
-const internalDocToHref = ({ linkNode }: { linkNode: { fields: { doc?: { value?: unknown } | null } } }) => {
+const internalDocToHref = ({
+  linkNode,
+}: {
+  linkNode: { fields: { doc?: { value?: unknown } | null } }
+}) => {
   const value = linkNode.fields.doc?.value
-  if (value && typeof value === 'object' && 'path' in value && typeof (value as { path?: unknown }).path === 'string') {
+  if (
+    value &&
+    typeof value === 'object' &&
+    'path' in value &&
+    typeof (value as { path?: unknown }).path === 'string'
+  ) {
     return encodePathForUrl((value as { path: string }).path)
   }
   return '#'
@@ -19,12 +29,34 @@ const internalDocToHref = ({ linkNode }: { linkNode: { fields: { doc?: { value?:
 
 function textOf(node: { children?: unknown[]; text?: string }): string {
   if (typeof node.text === 'string') return node.text
-  return (node.children ?? []).map((c) => textOf(c as { children?: unknown[]; text?: string })).join('')
+  return (node.children ?? [])
+    .map((c) => textOf(c as { children?: unknown[]; text?: string }))
+    .join('')
 }
+
+type LinkConverterArgs = {
+  node: { children?: unknown[]; fields?: { linkType?: string; url?: string } }
+  nodesToJSX: (a: { nodes: unknown[] }) => React.ReactNode[]
+}
+
+/** Custom links with an unsafe scheme (e.g. `javascript:`) render as plain text. */
+function guardLink(convert: unknown) {
+  const fn = convert as (args: LinkConverterArgs) => React.ReactNode
+  return function SafeLink(args: LinkConverterArgs) {
+    const f = args.node.fields
+    if (f?.linkType === 'custom' && !safeHref(f.url))
+      return <>{args.nodesToJSX({ nodes: args.node.children ?? [] })}</>
+    return fn(args)
+  }
+}
+
+const linkConverters = LinkJSXConverter({ internalDocToHref: internalDocToHref as never })
 
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
-  ...LinkJSXConverter({ internalDocToHref: internalDocToHref as never }),
+  ...linkConverters,
+  link: guardLink(linkConverters.link) as never,
+  autolink: guardLink(linkConverters.autolink) as never,
   heading: ({ node, nodesToJSX }) => {
     const Tag = node.tag as 'h2' | 'h3' | 'h4'
     const id = slugify(textOf(node as never)).slice(0, 60) || undefined
@@ -33,19 +65,39 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   upload: ({ node }) => {
     const value = node.value
     if (typeof value !== 'object' || !value) return null
-    const caption = (node.fields as { caption?: string } | undefined)?.caption ?? (value as { caption?: string }).caption
+    const caption =
+      (node.fields as { caption?: string } | undefined)?.caption ??
+      (value as { caption?: string }).caption
     return (
       <figure>
-        <Media media={value as never} sizes="(min-width: 1024px) 720px, 100vw" size="feature" imgClassName="h-auto w-full" />
+        <Media
+          media={value as never}
+          sizes="(min-width: 1024px) 720px, 100vw"
+          size="feature"
+          imgClassName="h-auto w-full"
+        />
         {caption ? <figcaption>{caption}</figcaption> : null}
       </figure>
     )
   },
 })
 
-export function RichText({ data, className }: { data: SerializedEditorState | null | undefined | unknown; className?: string }) {
+export function RichText({
+  data,
+  className,
+}: {
+  data: SerializedEditorState | null | undefined | unknown
+  className?: string
+}) {
   if (!data || typeof data !== 'object' || !('root' in (data as object))) return null
-  return <LexicalRichText data={data as SerializedEditorState} converters={converters} className={['prose-site', className].filter(Boolean).join(' ')} disableContainer={false} />
+  return (
+    <LexicalRichText
+      data={data as SerializedEditorState}
+      converters={converters}
+      className={['prose-site', className].filter(Boolean).join(' ')}
+      disableContainer={false}
+    />
+  )
 }
 
 /** Plain text from a Lexical document (for excerpts and structured data). */

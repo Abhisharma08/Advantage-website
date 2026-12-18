@@ -42,11 +42,3 @@ Additional verification performed during development:
 ## Visual design pass (2026-12-17)
 
 Audited every template at 1440 px and 390 px (`scripts/qa/visual-audit.ts`) and fixed: display/prose type hierarchy, route-map balance (line rows + multi-column stations), invisible white feature icons (dark tiles), orphan and ALL-CAPS source headings, 16:9 cards, footer grid, active navigation state, stacked mobile hero, and one AA contrast failure found by axe (hero intro on brand green, 4.35:1 → white). Re-verified on a clean production build: lint/types clean, 39/39 integration, 30/30 e2e (axe 0 serious/critical), migration validation PASS, Lighthouse perf 98–100 / a11y 100 / best practices 100 / CLS 0.
-
-## Live-site design alignment (2026-12-17)
-
-Captured all 89 live pages (desktop) + 10 key pages (mobile) with `pnpm qa:source-screenshots` and aligned the design system and templates to them. During production QA a real caching defect was found and fixed: after publishing, the first request was served the previous page (pre-rendered cache, stale-while-revalidate). Public pages now render per request on top of the tagged data cache; verified by replaying the publish sequence (first request fresh for new and edited pages) and by the e2e editor workflow. Results on a clean production build: lint/types clean; 39/39 integration; 33/33 e2e (axe 0 serious/critical); all 4 migrations apply to an empty DB; migration validation PASS; Lighthouse performance 98–100 (mobile) / 100 (desktop), accessibility 100, best practices 100, CLS ≤ 0.001.
-
-### Live-site section styles (2026-12-17)
-
-About (Mission/Vision tinted cards, Our Story green-edge cards), contact page (form left + info cards, click-to-load map, directions buttons), green CTA band, green “strategies” panel, icon lists, green-tick checklists, header quote drawer (native modal dialog), blog search. Clean production build: lint/types clean; 39/39 integration; 33/33 e2e; migration validation PASS; all 5 migrations apply to an empty database; Lighthouse performance 98–100 mobile / 100 desktop, accessibility 100, best practices 100.

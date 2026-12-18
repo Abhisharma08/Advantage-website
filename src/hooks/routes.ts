@@ -1,5 +1,5 @@
 /**
- * Route ownership (master prompt §4):
+ * Route ownership:
  * - `computePath` derives the canonical path, rejects reserved/system routes and refuses
  *   paths already owned by a different document (any routed collection, any status).
  * - `syncRoute` runs after every write, inspects the stored *published* main document and
@@ -17,8 +17,21 @@ import {
 } from 'payload'
 
 import { ROUTE_PREFIX, type RouteStrategy } from '@/fields/route'
-import { CONTENT_TAG, ROUTES_TAG, SITEMAP_TAG, collectionTag, docTag, revalidate } from '@/lib/cms/revalidate'
-import { canonicalizePath, InvalidPathError, isReservedPath, joinPath, normalizedKey } from '@/lib/routing/normalize'
+import {
+  CONTENT_TAG,
+  ROUTES_TAG,
+  SITEMAP_TAG,
+  collectionTag,
+  docTag,
+  revalidate,
+} from '@/lib/cms/revalidate'
+import {
+  canonicalizePath,
+  InvalidPathError,
+  isReservedPath,
+  joinPath,
+  normalizedKey,
+} from '@/lib/routing/normalize'
 
 export const ROUTED_COLLECTIONS = ['pages', 'services', 'posts', 'case-studies'] as const
 export type RoutedCollection = (typeof ROUTED_COLLECTIONS)[number]
@@ -37,13 +50,20 @@ type RoutedDoc = {
 
 const MAX_PARENT_DEPTH = 5
 
-async function parentPath(req: PayloadRequest, parent: RoutedDoc['parent'], selfId?: number | string): Promise<string> {
+async function parentPath(
+  req: PayloadRequest,
+  parent: RoutedDoc['parent'],
+  selfId?: number | string,
+): Promise<string> {
   let current = parent
   const segments: string[] = []
   for (let depth = 0; current && depth < MAX_PARENT_DEPTH; depth++) {
     const id = typeof current === 'object' ? current.id : current
     if (selfId !== undefined && String(id) === String(selfId)) {
-      throw new ValidationError({ collection: 'pages', errors: [{ path: 'parent', message: 'A page cannot be its own parent' }] })
+      throw new ValidationError({
+        collection: 'pages',
+        errors: [{ path: 'parent', message: 'A page cannot be its own parent' }],
+      })
     }
     const doc = (await req.payload.findByID({
       collection: 'pages',
@@ -61,7 +81,10 @@ async function parentPath(req: PayloadRequest, parent: RoutedDoc['parent'], self
   return joinPath(...segments)
 }
 
-export function computePath(strategy: RouteStrategy, collection: RoutedCollection): CollectionBeforeValidateHook {
+export function computePath(
+  strategy: RouteStrategy,
+  collection: RoutedCollection,
+): CollectionBeforeValidateHook {
   return async ({ data, originalDoc, req }) => {
     if (!data) return data
     const merged = { ...(originalDoc ?? {}), ...data } as RoutedDoc
@@ -72,11 +95,17 @@ export function computePath(strategy: RouteStrategy, collection: RoutedCollectio
       } else {
         const slug = (merged.slug ?? '').trim()
         if (!slug) return data // required-field validation reports this
-        const prefix = strategy === 'page' ? await parentPath(req, merged.parent, merged.id) : ROUTE_PREFIX[strategy]
+        const prefix =
+          strategy === 'page'
+            ? await parentPath(req, merged.parent, merged.id)
+            : ROUTE_PREFIX[strategy]
         path = joinPath(prefix, slug)
       }
       if (path !== '/' && isReservedPath(path)) {
-        throw new ValidationError({ collection, errors: [{ path: 'slug', message: `"${path}" is reserved for the system` }] })
+        throw new ValidationError({
+          collection,
+          errors: [{ path: 'slug', message: `"${path}" is reserved for the system` }],
+        })
       }
     } catch (e) {
       if (e instanceof InvalidPathError) {
@@ -97,10 +126,18 @@ export function computePath(strategy: RouteStrategy, collection: RoutedCollectio
       req,
     })
     const owner = owned.docs[0]
-    if (owner && !(owner.ownerCollection === collection && String(owner.ownerId) === String(selfId))) {
+    if (
+      owner &&
+      !(owner.ownerCollection === collection && String(owner.ownerId) === String(selfId))
+    ) {
       throw new ValidationError({
         collection,
-        errors: [{ path: 'slug', message: `The URL ${path} is already used by another ${owner.ownerCollection} document` }],
+        errors: [
+          {
+            path: 'slug',
+            message: `The URL ${path} is already used by another ${owner.ownerCollection} document`,
+          },
+        ],
       })
     }
     // 2) Unpublished documents in any routed collection claiming the same path
@@ -110,7 +147,9 @@ export function computePath(strategy: RouteStrategy, collection: RoutedCollectio
         where: {
           and: [
             { pathKey: { equals: key } },
-            ...(other === collection && selfId !== undefined ? [{ id: { not_equals: selfId } }] : []),
+            ...(other === collection && selfId !== undefined
+              ? [{ id: { not_equals: selfId } }]
+              : []),
           ],
         },
         limit: 5,
@@ -123,7 +162,12 @@ export function computePath(strategy: RouteStrategy, collection: RoutedCollectio
       if (clash.totalDocs > 0) {
         throw new ValidationError({
           collection,
-          errors: [{ path: 'slug', message: `The URL ${path} is already claimed by another ${other} document` }],
+          errors: [
+            {
+              path: 'slug',
+              message: `The URL ${path} is already claimed by another ${other} document`,
+            },
+          ],
         })
       }
     }
@@ -131,7 +175,12 @@ export function computePath(strategy: RouteStrategy, collection: RoutedCollectio
     if (strategy === 'page' && merged.isHome) {
       const homes = await req.payload.find({
         collection: 'pages',
-        where: { and: [{ isHome: { equals: true } }, ...(selfId !== undefined ? [{ id: { not_equals: selfId } }] : [])] },
+        where: {
+          and: [
+            { isHome: { equals: true } },
+            ...(selfId !== undefined ? [{ id: { not_equals: selfId } }] : []),
+          ],
+        },
         limit: 1,
         depth: 0,
         draft: true,
@@ -139,7 +188,10 @@ export function computePath(strategy: RouteStrategy, collection: RoutedCollectio
         req,
       })
       if (homes.totalDocs > 0) {
-        throw new ValidationError({ collection, errors: [{ path: 'isHome', message: 'Another page is already the home page' }] })
+        throw new ValidationError({
+          collection,
+          errors: [{ path: 'isHome', message: 'Another page is already the home page' }],
+        })
       }
     }
     data.path = path
@@ -148,7 +200,11 @@ export function computePath(strategy: RouteStrategy, collection: RoutedCollectio
   }
 }
 
-async function storedPublished(req: PayloadRequest, collection: RoutedCollection, id: number | string): Promise<RoutedDoc | null> {
+async function storedPublished(
+  req: PayloadRequest,
+  collection: RoutedCollection,
+  id: number | string,
+): Promise<RoutedDoc | null> {
   const doc = (await req.payload.db.findOne({
     collection,
     where: { id: { equals: id } },
@@ -163,7 +219,9 @@ export function syncRoute(collection: RoutedCollection): CollectionAfterChangeHo
     const published = await storedPublished(req, collection, doc.id)
     const existing = await req.payload.find({
       collection: 'route-registry',
-      where: { and: [{ ownerCollection: { equals: collection } }, { ownerId: { equals: String(doc.id) } }] },
+      where: {
+        and: [{ ownerCollection: { equals: collection } }, { ownerId: { equals: String(doc.id) } }],
+      },
       limit: 1,
       depth: 0,
       overrideAccess: true,
@@ -206,7 +264,13 @@ export function syncRoute(collection: RoutedCollection): CollectionAfterChangeHo
       if (entry.published && normalizedKey(previousPath) !== key && !context?.skipAutoRedirect) {
         await upsertDocRedirect(req, previousPath, collection, doc.id)
       }
-      await req.payload.update({ collection: 'route-registry', id: entry.id, data, overrideAccess: true, req })
+      await req.payload.update({
+        collection: 'route-registry',
+        id: entry.id,
+        data,
+        overrideAccess: true,
+        req,
+      })
     } else {
       await req.payload.create({ collection: 'route-registry', data, overrideAccess: true, req })
     }
@@ -222,7 +286,10 @@ export function syncRoute(collection: RoutedCollection): CollectionAfterChangeHo
       await req.payload.update({
         collection: 'redirects',
         id: r.id,
-        data: { active: false, notes: `${r.notes ? `${r.notes}\n` : ''}Deactivated: ${path} is now a published ${collection} route.` },
+        data: {
+          active: false,
+          notes: `${r.notes ? `${r.notes}\n` : ''}Deactivated: ${path} is now a published ${collection} route.`,
+        },
         overrideAccess: true,
         req,
         context: { skipRedirectValidation: true },
@@ -234,7 +301,12 @@ export function syncRoute(collection: RoutedCollection): CollectionAfterChangeHo
   }
 }
 
-async function upsertDocRedirect(req: PayloadRequest, fromPath: string, collection: RoutedCollection, id: number | string) {
+async function upsertDocRedirect(
+  req: PayloadRequest,
+  fromPath: string,
+  collection: RoutedCollection,
+  id: number | string,
+) {
   const fromKey = normalizedKey(fromPath)
   const existing = await req.payload.find({
     collection: 'redirects',
@@ -254,7 +326,13 @@ async function upsertDocRedirect(req: PayloadRequest, fromPath: string, collecti
     notes: `Created automatically when the published URL changed (${new Date().toISOString().slice(0, 10)}).`,
   }
   if (existing.docs[0]) {
-    await req.payload.update({ collection: 'redirects', id: existing.docs[0].id, data, overrideAccess: true, req })
+    await req.payload.update({
+      collection: 'redirects',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      req,
+    })
   } else {
     await req.payload.create({ collection: 'redirects', data, overrideAccess: true, req })
   }
@@ -264,11 +342,19 @@ export function releaseRoute(collection: RoutedCollection): CollectionAfterDelet
   return async ({ doc, req }) => {
     await req.payload.delete({
       collection: 'route-registry',
-      where: { and: [{ ownerCollection: { equals: collection } }, { ownerId: { equals: String(doc.id) } }] },
+      where: {
+        and: [{ ownerCollection: { equals: collection } }, { ownerId: { equals: String(doc.id) } }],
+      },
       overrideAccess: true,
       req,
     })
-    await revalidate(req, [CONTENT_TAG, ROUTES_TAG, SITEMAP_TAG, collectionTag(collection), docTag(collection, doc.id)])
+    await revalidate(req, [
+      CONTENT_TAG,
+      ROUTES_TAG,
+      SITEMAP_TAG,
+      collectionTag(collection),
+      docTag(collection, doc.id),
+    ])
     return doc
   }
 }

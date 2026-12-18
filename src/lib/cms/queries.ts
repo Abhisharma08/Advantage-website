@@ -84,7 +84,13 @@ export const getRedirect = cache((key: string) =>
         const id = typeof ref.value === 'object' ? ref.value.id : ref.value
         const owner = await payload.find({
           collection: 'route-registry',
-          where: { and: [{ ownerCollection: { equals: ref.relationTo } }, { ownerId: { equals: String(id) } }, { published: { equals: true } }] },
+          where: {
+            and: [
+              { ownerCollection: { equals: ref.relationTo } },
+              { ownerId: { equals: String(id) } },
+              { published: { equals: true } },
+            ],
+          },
           limit: 1,
           depth: 0,
           overrideAccess: true,
@@ -117,67 +123,88 @@ export const listPublishedRoutes = unstable_cache(
 
 /* ---------------- documents ---------------- */
 
-export const getRoutedDocument = cache(async (collection: RoutedCollection, id: string | number): Promise<RoutedDoc | null> => {
-  const payload = await getPayloadClient()
-  if (await isDraftMode()) {
-    const user = await getPreviewUser()
-    if (!user) return null
-    return (await payload
-      .findByID({ collection, id, depth: 2, draft: true, overrideAccess: false, user })
-      .catch(() => null)) as RoutedDoc | null
-  }
-  return unstable_cache(
-    async () =>
-      (await payload.findByID({ collection, id, depth: 2, draft: false, overrideAccess: false }).catch(() => null)) as RoutedDoc | null,
-    ['doc', collection, String(id)],
-    { tags: [docTag(collection, id), collectionTag(collection), CONTENT_TAG] },
-  )()
-})
+export const getRoutedDocument = cache(
+  async (collection: RoutedCollection, id: string | number): Promise<RoutedDoc | null> => {
+    const payload = await getPayloadClient()
+    if (await isDraftMode()) {
+      const user = await getPreviewUser()
+      if (!user) return null
+      return (await payload
+        .findByID({ collection, id, depth: 2, draft: true, overrideAccess: false, user })
+        .catch(() => null)) as RoutedDoc | null
+    }
+    return unstable_cache(
+      async () =>
+        (await payload
+          .findByID({ collection, id, depth: 2, draft: false, overrideAccess: false })
+          .catch(() => null)) as RoutedDoc | null,
+      ['doc', collection, String(id)],
+      { tags: [docTag(collection, id), collectionTag(collection), CONTENT_TAG] },
+    )()
+  },
+)
 
 /** In draft mode, unpublished documents are not in the registry yet: find them by path. */
-export const findDraftByPathKey = cache(async (key: string): Promise<{ collection: RoutedCollection; doc: RoutedDoc } | null> => {
-  const user = await getPreviewUser()
-  if (!user) return null
-  const payload = await getPayloadClient()
-  for (const collection of ['pages', 'services', 'posts', 'case-studies'] as const) {
-    const res = await payload.find({
-      collection,
-      where: { pathKey: { equals: key } },
-      draft: true,
-      limit: 1,
-      depth: 2,
-      overrideAccess: false,
-      user,
-    })
-    if (res.docs[0]) return { collection, doc: res.docs[0] as RoutedDoc }
-  }
-  return null
-})
+export const findDraftByPathKey = cache(
+  async (key: string): Promise<{ collection: RoutedCollection; doc: RoutedDoc } | null> => {
+    const user = await getPreviewUser()
+    if (!user) return null
+    const payload = await getPayloadClient()
+    for (const collection of ['pages', 'services', 'posts', 'case-studies'] as const) {
+      const res = await payload.find({
+        collection,
+        where: { pathKey: { equals: key } },
+        draft: true,
+        limit: 1,
+        depth: 2,
+        overrideAccess: false,
+        user,
+      })
+      if (res.docs[0]) return { collection, doc: res.docs[0] as RoutedDoc }
+    }
+    return null
+  },
+)
 
 /* ---------------- globals ---------------- */
 
-export const getGlobal = cache(<T extends 'header' | 'footer' | 'site-settings' | 'seo-settings'>(slug: T) =>
-  unstable_cache(
-    async () => {
-      const payload = await getPayloadClient()
-      return payload.findGlobal({ slug, depth: 2, overrideAccess: false })
-    },
-    ['global', slug],
-    { tags: [globalTag(slug), CONTENT_TAG] },
-  )(),
+export const getGlobal = cache(
+  <T extends 'header' | 'footer' | 'site-settings' | 'seo-settings'>(slug: T) =>
+    unstable_cache(
+      async () => {
+        const payload = await getPayloadClient()
+        return payload.findGlobal({ slug, depth: 2, overrideAccess: false })
+      },
+      ['global', slug],
+      { tags: [globalTag(slug), CONTENT_TAG] },
+    )(),
 )
 
 /* ---------------- listings ---------------- */
 
-function cached<TArgs extends unknown[], TResult>(name: string, fn: (...args: TArgs) => Promise<TResult>, tags: string[]) {
-  return cache((...args: TArgs) => unstable_cache(() => fn(...args), [name, JSON.stringify(args)], { tags: [...tags, CONTENT_TAG] })())
+function cached<TArgs extends unknown[], TResult>(
+  name: string,
+  fn: (...args: TArgs) => Promise<TResult>,
+  tags: string[],
+) {
+  return cache((...args: TArgs) =>
+    unstable_cache(() => fn(...args), [name, JSON.stringify(args)], {
+      tags: [...tags, CONTENT_TAG],
+    })(),
+  )
 }
 
 export const listServiceGroups = cached(
   'service-groups',
   async (): Promise<ServiceGroup[]> => {
     const payload = await getPayloadClient()
-    const res = await payload.find({ collection: 'service-groups', sort: 'order', limit: 50, depth: 1, overrideAccess: false })
+    const res = await payload.find({
+      collection: 'service-groups',
+      sort: 'order',
+      limit: 50,
+      depth: 1,
+      overrideAccess: false,
+    })
     return res.docs
   },
   [collectionTag('service-groups')],
@@ -185,7 +212,9 @@ export const listServiceGroups = cached(
 
 export const listServices = cached(
   'services',
-  async (opts: { groupId?: number | null; ids?: number[]; limit?: number } = {}): Promise<Service[]> => {
+  async (
+    opts: { groupId?: number | null; ids?: number[]; limit?: number } = {},
+  ): Promise<Service[]> => {
     const payload = await getPayloadClient()
     const where: Where[] = []
     if (opts.groupId) where.push({ group: { equals: opts.groupId } })
@@ -197,11 +226,22 @@ export const listServices = cached(
       limit: opts.limit ?? 100,
       depth: 1,
       overrideAccess: false,
-      select: { title: true, navigationLabel: true, summary: true, coverImage: true, bannerImage: true, path: true, group: true, order: true },
+      select: {
+        title: true,
+        navigationLabel: true,
+        summary: true,
+        coverImage: true,
+        bannerImage: true,
+        path: true,
+        group: true,
+        order: true,
+      },
     })
     if (opts.ids?.length) {
       const order = new Map(opts.ids.map((id, i) => [id, i]))
-      return [...res.docs].sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0)) as Service[]
+      return [...res.docs].sort(
+        (a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
+      ) as Service[]
     }
     return res.docs as Service[]
   },
@@ -219,40 +259,50 @@ export type PostListOptions = {
   search?: string
 }
 
-export const listPosts = cached(
-  'posts',
-  async (opts: PostListOptions = {}) => {
-    const payload = await getPayloadClient()
-    const where: Where[] = []
-    if (opts.displayType && opts.displayType !== 'all') where.push({ displayType: { equals: opts.displayType } })
-    if (opts.categoryId) where.push({ categories: { in: [opts.categoryId] } })
-    if (opts.serviceId) where.push({ relatedServices: { in: [opts.serviceId] } })
-    if (opts.ids?.length) where.push({ id: { in: opts.ids } })
-    if (opts.excludeId) where.push({ id: { not_equals: opts.excludeId } })
-    if (opts.search) where.push({ or: [{ title: { like: opts.search } }, { excerpt: { like: opts.search } }] })
-    return payload.find({
-      collection: 'posts',
-      where: where.length ? { and: where } : undefined,
-      sort: '-publishedAt',
-      page: opts.page ?? 1,
-      limit: opts.limit ?? 9,
-      depth: 1,
-      overrideAccess: false,
-      select: {
-        title: true,
-        excerpt: true,
-        coverImage: true,
-        path: true,
-        publishedAt: true,
-        displayType: true,
-        categories: true,
-        client: true,
-        relatedServices: true,
-      },
-    })
-  },
-  [collectionTag('posts')],
-)
+async function findPosts(opts: PostListOptions = {}) {
+  const payload = await getPayloadClient()
+  const where: Where[] = []
+  if (opts.displayType && opts.displayType !== 'all')
+    where.push({ displayType: { equals: opts.displayType } })
+  if (opts.categoryId) where.push({ categories: { in: [opts.categoryId] } })
+  if (opts.serviceId) where.push({ relatedServices: { in: [opts.serviceId] } })
+  if (opts.ids?.length) where.push({ id: { in: opts.ids } })
+  if (opts.excludeId) where.push({ id: { not_equals: opts.excludeId } })
+  if (opts.search)
+    where.push({ or: [{ title: { like: opts.search } }, { excerpt: { like: opts.search } }] })
+  return payload.find({
+    collection: 'posts',
+    where: where.length ? { and: where } : undefined,
+    sort: '-publishedAt',
+    page: opts.page ?? 1,
+    limit: opts.limit ?? 9,
+    depth: 1,
+    overrideAccess: false,
+    select: {
+      title: true,
+      excerpt: true,
+      coverImage: true,
+      path: true,
+      publishedAt: true,
+      displayType: true,
+      categories: true,
+      client: true,
+      relatedServices: true,
+    },
+  })
+}
+
+const listPostsCached = cached('posts', (opts: PostListOptions = {}) => findPosts(opts), [
+  collectionTag('posts'),
+])
+
+/**
+ * Published posts. Search results are not cached: every distinct search term would otherwise add a
+ * persistent cache entry, which visitors could use to fill the server's disk.
+ */
+export function listPosts(opts: PostListOptions = {}) {
+  return opts.search ? findPosts(opts) : listPostsCached(opts)
+}
 
 export const listCaseStudies = cached(
   'case-studies',
@@ -265,7 +315,15 @@ export const listCaseStudies = cached(
       limit: opts.limit ?? 12,
       depth: 1,
       overrideAccess: false,
-      select: { title: true, summary: true, coverImage: true, path: true, client: true, relatedServices: true, publishedAt: true },
+      select: {
+        title: true,
+        summary: true,
+        coverImage: true,
+        path: true,
+        client: true,
+        relatedServices: true,
+        publishedAt: true,
+      },
     })
   },
   [collectionTag('case-studies')],
@@ -273,7 +331,9 @@ export const listCaseStudies = cached(
 
 export const listClients = cached(
   'clients',
-  async (opts: { featuredOnly?: boolean; ids?: number[]; limit?: number } = {}): Promise<Client[]> => {
+  async (
+    opts: { featuredOnly?: boolean; ids?: number[]; limit?: number } = {},
+  ): Promise<Client[]> => {
     const payload = await getPayloadClient()
     const where: Where[] = []
     if (opts.featuredOnly) where.push({ featured: { equals: true } })
@@ -329,7 +389,9 @@ export const getForm = cached(
   'form',
   async (id: number): Promise<Form | null> => {
     const payload = await getPayloadClient()
-    return payload.findByID({ collection: 'forms', id, depth: 1, overrideAccess: false }).catch(() => null)
+    return payload
+      .findByID({ collection: 'forms', id, depth: 1, overrideAccess: false })
+      .catch(() => null)
   },
   [collectionTag('forms')],
 )
@@ -338,7 +400,13 @@ export const getFormByKey = cached(
   'form-key',
   async (key: string): Promise<Form | null> => {
     const payload = await getPayloadClient()
-    const res = await payload.find({ collection: 'forms', where: { key: { equals: key } }, limit: 1, depth: 1, overrideAccess: false })
+    const res = await payload.find({
+      collection: 'forms',
+      where: { key: { equals: key } },
+      limit: 1,
+      depth: 1,
+      overrideAccess: false,
+    })
     return res.docs[0] ?? null
   },
   [collectionTag('forms')],
@@ -350,7 +418,9 @@ export function relationId(value: unknown): number | null {
   return null
 }
 
-export function isPopulated<T extends { id: number }>(value: number | T | null | undefined): value is T {
+export function isPopulated<T extends { id: number }>(
+  value: number | T | null | undefined,
+): value is T {
   return typeof value === 'object' && value !== null
 }
 

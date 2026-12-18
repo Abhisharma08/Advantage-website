@@ -4,11 +4,20 @@ import React, { useMemo, useState } from 'react'
 
 /**
  * Client-side filter for the work grid. Filter state is not reflected in the URL,
- * so filtered views never create additional indexable URLs (master prompt §10).
+ * so filtered views never create additional indexable URLs.
  */
-export function WorkFilterClient({ filters, items }: { filters: Array<{ id: number; label: string }>; items: Array<{ key: string; serviceIds: number[]; node: React.ReactNode }> }) {
+export function WorkFilterClient({
+  filters,
+  items,
+}: {
+  filters: Array<{ id: number; label: string }>
+  items: Array<{ key: string; serviceIds: number[]; node: React.ReactNode }>
+}) {
   const [active, setActive] = useState<number | null>(null)
-  const shown = useMemo(() => (active === null ? items : items.filter((i) => i.serviceIds.includes(active))), [active, items])
+  const shown = useMemo(
+    () => (active === null ? items : items.filter((i) => i.serviceIds.includes(active))),
+    [active, items],
+  )
   return (
     <div>
       {filters.length > 1 ? (
@@ -26,7 +35,12 @@ export function WorkFilterClient({ filters, items }: { filters: Array<{ id: numb
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} projects
       </p>
-      <ul className={['grid gap-x-8 gap-y-12 sm:grid-cols-2', items.length >= 3 ? 'lg:grid-cols-3' : ''].join(' ')}>
+      <ul
+        className={[
+          'grid gap-x-8 gap-y-12 sm:grid-cols-2',
+          items.length >= 3 ? 'lg:grid-cols-3' : '',
+        ].join(' ')}
+      >
         {shown.map((i) => (
           <li key={i.key}>{i.node}</li>
         ))}
@@ -35,7 +49,15 @@ export function WorkFilterClient({ filters, items }: { filters: Array<{ id: numb
   )
 }
 
-function FilterButton({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: React.ReactNode }) {
+function FilterButton({
+  pressed,
+  onClick,
+  children,
+}: {
+  pressed: boolean
+  onClick: () => void
+  children: React.ReactNode
+}) {
   return (
     <button
       type="button"

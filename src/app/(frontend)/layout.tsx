@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Roboto } from 'next/font/google'
+import { headers } from 'next/headers'
 import React from 'react'
 
 import { Analytics } from '@/components/analytics/Analytics'
@@ -11,11 +12,17 @@ import { indexingAllowed } from '@/lib/seo/metadata'
 import { getServerSideURL, mediaSrc } from '@/lib/url'
 import './globals.css'
 
-const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-roboto', display: 'swap' })
+const roboto = Roboto({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-roboto',
+  display: 'swap',
+})
 
 export async function generateMetadata(): Promise<Metadata> {
   const [seo, site] = await Promise.all([getGlobal('seo-settings'), getGlobal('site-settings')])
-  const favicon = typeof site.favicon === 'object' && site.favicon?.url ? mediaSrc(site.favicon.url) : undefined
+  const favicon =
+    typeof site.favicon === 'object' && site.favicon?.url ? mediaSrc(site.favicon.url) : undefined
   return {
     metadataBase: new URL(getServerSideURL()),
     title: { default: seo.defaultTitle || site.siteName, template: `%s` },
@@ -29,11 +36,18 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#050748', width: 'device-width', initialScale: 1 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const [seo, draft] = await Promise.all([getGlobal('seo-settings'), isDraftMode()])
+  const [seo, draft, nonce] = await Promise.all([
+    getGlobal('seo-settings'),
+    isDraftMode(),
+    headers().then((h) => h.get('x-nonce') ?? undefined),
+  ])
   return (
     <html lang="en-IN" className={roboto.variable}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[var(--radius-sm)] focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-ink">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[var(--radius-sm)] focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-ink"
+        >
           Skip to content
         </a>
         {draft ? (
@@ -52,7 +66,15 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           {children}
         </main>
         <Footer />
-        {!draft ? <Analytics mode={(seo.analyticsMode ?? 'none') as 'none' | 'gtm' | 'ga4'} gtmId={seo.gtmId} ga4Id={seo.ga4Id} requireConsent={seo.requireConsent !== false} /> : null}
+        {!draft ? (
+          <Analytics
+            mode={(seo.analyticsMode ?? 'none') as 'none' | 'gtm' | 'ga4'}
+            gtmId={seo.gtmId}
+            ga4Id={seo.ga4Id}
+            requireConsent={seo.requireConsent !== false}
+            nonce={nonce}
+          />
+        ) : null}
       </body>
     </html>
   )

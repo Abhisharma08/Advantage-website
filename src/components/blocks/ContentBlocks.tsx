@@ -13,10 +13,18 @@ export function RichTextBlock({ block }: BlockProps<'richText'>) {
   return (
     <Section settings={block.settings}>
       <div className="container-site">
-        <RichText data={block.content} className={['checklist', block.width === 'wide' ? 'max-w-5xl' : 'measure'].join(' ')} />
+        <RichText
+          data={block.content}
+          className={['checklist', block.width === 'wide' ? 'max-w-5xl' : 'measure'].join(' ')}
+        />
         {block.cta && (block.cta.url || block.cta.reference) ? (
           <div className="mt-7">
-            <CMSLink link={block.cta} appearance="primary" className="btn-more" data-cta-location="rich-text" />
+            <CMSLink
+              link={block.cta}
+              appearance="primary"
+              className="btn-more"
+              data-cta-location="rich-text"
+            />
           </div>
         ) : null}
       </div>
@@ -31,25 +39,35 @@ export function TextImageBlock({ block }: BlockProps<'textImage'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-14">
         <div className={['md:col-span-6', imageLeft ? 'md:order-2' : ''].join(' ')}>
-          {block.eyebrow ? <p className="mb-3 font-semibold text-signal-dark">{block.eyebrow}</p> : null}
+          {block.eyebrow ? (
+            <p className="mb-3 font-semibold text-signal-dark">{block.eyebrow}</p>
+          ) : null}
           {block.heading ? (
             <h2 id={id} className="text-step-3 [font-variation-settings:'wdth'_108]">
               {block.heading}
             </h2>
           ) : null}
-          <RichText data={block.body} className="checklist mt-5 measure [.on-dark_&]:text-white/90" />
+          <RichText
+            data={block.body}
+            className="checklist mt-5 measure [.on-dark_&]:text-white/90"
+          />
           <div className="mt-7">
-            <CMSLink link={block.cta} appearance="primary" className="btn-more" data-cta-location="text-image" />
+            <CMSLink
+              link={block.cta}
+              appearance="primary"
+              className="btn-more"
+              data-cta-location="text-image"
+            />
           </div>
         </div>
         <div className={['md:col-span-6', imageLeft ? 'md:order-1' : ''].join(' ')}>
           {!isMediaDoc(block.media) && block.aside ? (
-            // Tinted side panel (live-site “We will gladly do these for you” checklist).
+            // Tinted side panel.
             <div className="checklist rounded-[var(--radius-md)] bg-signal-tint px-8 py-9 ring-1 ring-route/25 [&_p:first-child]:text-step-2 [&_p:first-child]:font-semibold [&_p:first-child]:text-ink">
               <RichText data={block.aside} />
             </div>
           ) : isMediaDoc(block.media) && block.media.mimeType?.startsWith('video/') ? (
-            // Short campaign clip: muted loop like the live site; controls let visitors pause it.
+            // Short campaign clip: muted loop; controls let visitors pause it.
             <video
               className="aspect-video w-full rounded-[var(--radius-md)] bg-night object-cover"
               autoPlay
@@ -63,16 +81,27 @@ export function TextImageBlock({ block }: BlockProps<'textImage'>) {
               <source src={mediaSrc(block.media.url)} type={block.media.mimeType} />
             </video>
           ) : (
-            <Media media={block.media} sizes="(min-width: 768px) 50vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
+            <Media
+              media={block.media}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              size="feature"
+              imgClassName="h-auto w-full rounded-[var(--radius-md)]"
+            />
           )}
-          {isMediaDoc(block.media) && block.media.caption ? <p className="mt-2 text-step--1 text-stone">{block.media.caption}</p> : null}
+          {isMediaDoc(block.media) && block.media.caption ? (
+            <p className="mt-2 text-step--1 text-stone">{block.media.caption}</p>
+          ) : null}
         </div>
       </div>
     </Section>
   )
 }
 
-const COLS: Record<string, string> = { '2': 'md:grid-cols-2', '3': 'md:grid-cols-2 lg:grid-cols-3', '4': 'md:grid-cols-2 lg:grid-cols-4' }
+const COLS: Record<string, string> = {
+  '2': 'md:grid-cols-2',
+  '3': 'md:grid-cols-2 lg:grid-cols-3',
+  '4': 'md:grid-cols-2 lg:grid-cols-4',
+}
 
 type FeatureItem = NonNullable<BlockProps<'featureList'>['block']['items']>[number]
 
@@ -86,7 +115,14 @@ function FeatureIcon({ item, tone }: { item: FeatureItem; tone: 'plain' | 'onGre
         </span>
       )
     }
-    return <Media media={item.image} sizes="48px" imgClassName="h-11 w-11 shrink-0 object-contain" alt="" />
+    return (
+      <Media
+        media={item.image}
+        sizes="48px"
+        imgClassName="h-11 w-11 shrink-0 object-contain"
+        alt=""
+      />
+    )
   }
   if (item.icon) {
     return (
@@ -104,7 +140,7 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
   const hasSide = isMediaDoc(block.sideImage)
   const style = block.style ?? 'grid'
 
-  // Live-site “strategies” style: two-column list on a green panel, white icons and text.
+  // Green panel: two-column list on a green panel, white icons and text.
   if (style === 'panel') {
     return (
       <Section settings={block.settings} labelledBy={id}>
@@ -142,7 +178,9 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
                 key={item.id ?? i}
                 className={[
                   'rounded-[var(--radius-md)] p-7',
-                  i % 2 === 0 ? 'rounded-bl-[3rem] bg-signal-tint sm:self-start' : 'bg-[#fff6ef] sm:mt-8',
+                  i % 2 === 0
+                    ? 'rounded-bl-[3rem] bg-signal-tint sm:self-start'
+                    : 'bg-[#fff6ef] sm:mt-8',
                 ].join(' ')}
               >
                 <h3 className="text-step-1 font-semibold">{item.title}</h3>
@@ -164,35 +202,58 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
           <div className={['grid gap-8', hasSide ? 'lg:grid-cols-2' : ''].join(' ')}>
             <ul className="space-y-5">
               {items.map((item, i) => (
-                <li key={item.id ?? i} className="border-l-4 border-route bg-white px-6 py-6 shadow-[0_14px_36px_-26px_rgba(5,7,72,0.5)]">
+                <li
+                  key={item.id ?? i}
+                  className="border-l-4 border-route bg-white px-6 py-6 shadow-[0_14px_36px_-26px_rgba(5,7,72,0.5)]"
+                >
                   <h3 className="text-step-1 font-semibold">{item.title}</h3>
                   {item.text ? <p className="mt-3 text-body">{item.text}</p> : null}
                 </li>
               ))}
             </ul>
-            {hasSide ? <Media media={block.sideImage} sizes="(min-width: 1024px) 45vw, 100vw" size="feature" imgClassName="h-full w-full rounded-[var(--radius-md)] object-cover" /> : null}
+            {hasSide ? (
+              <Media
+                media={block.sideImage}
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                size="feature"
+                imgClassName="h-full w-full rounded-[var(--radius-md)] object-cover"
+              />
+            ) : null}
           </div>
         </div>
       </Section>
     )
   }
 
-  // Icon beside title and text (live-site service feature lists).
+  // Icon beside title and text.
   if (style === 'list') {
     return (
       <Section settings={block.settings} labelledBy={id}>
-        <div className={['container-site grid gap-12', hasSide ? 'lg:grid-cols-2 lg:items-center' : ''].join(' ')}>
+        <div
+          className={[
+            'container-site grid gap-12',
+            hasSide ? 'lg:grid-cols-2 lg:items-center' : '',
+          ].join(' ')}
+        >
           <div>
             {block.eyebrow ? <span className="eyebrow">{block.eyebrow}</span> : null}
-            {block.heading ? <h2 id={id} className="text-step-3">{block.heading}</h2> : null}
+            {block.heading ? (
+              <h2 id={id} className="text-step-3">
+                {block.heading}
+              </h2>
+            ) : null}
             <RichText data={block.intro} className="mt-4 text-stone" />
-            <ul className={['mt-8 grid gap-x-10 gap-y-6', hasSide ? '' : 'md:grid-cols-2'].join(' ')}>
+            <ul
+              className={['mt-8 grid gap-x-10 gap-y-6', hasSide ? '' : 'md:grid-cols-2'].join(' ')}
+            >
               {items.map((item, i) => (
                 <li key={item.id ?? i} className="flex gap-4">
                   <FeatureIcon item={item} tone="plain" />
                   <div>
                     <h3 className="text-step-1 font-semibold">{item.title}</h3>
-                    {item.text ? <p className="mt-1 text-step--1 leading-relaxed text-body">{item.text}</p> : null}
+                    {item.text ? (
+                      <p className="mt-1 text-step--1 leading-relaxed text-body">{item.text}</p>
+                    ) : null}
                     <div className="mt-2">
                       <CMSLink link={item.link} appearance="text" />
                     </div>
@@ -203,7 +264,12 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
           </div>
           {hasSide ? (
             <div className="lg:sticky lg:top-24">
-              <Media media={block.sideImage} sizes="(min-width: 1024px) 45vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
+              <Media
+                media={block.sideImage}
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                size="feature"
+                imgClassName="h-auto w-full rounded-[var(--radius-md)]"
+              />
             </div>
           ) : null}
         </div>
@@ -216,20 +282,47 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className={['container-site', hasSide ? 'grid gap-12 lg:grid-cols-12' : ''].join(' ')}>
         <div className={hasSide ? 'lg:col-span-7' : ''}>
-          <SectionHeading id={id} heading={block.heading} eyebrow={block.eyebrow} align={hasSide ? 'left' : 'center'} className="mb-0 md:mb-0" />
-          <RichText data={block.intro} className={['mt-4 text-stone', hasSide ? '' : 'mx-auto max-w-3xl text-center'].join(' ')} />
-          <ul className={['mt-10 grid gap-x-10 gap-y-10', hasSide ? 'md:grid-cols-2' : (COLS[block.columns ?? '3'] ?? COLS['3'])].join(' ')}>
+          <SectionHeading
+            id={id}
+            heading={block.heading}
+            eyebrow={block.eyebrow}
+            align={hasSide ? 'left' : 'center'}
+            className="mb-0 md:mb-0"
+          />
+          <RichText
+            data={block.intro}
+            className={['mt-4 text-stone', hasSide ? '' : 'mx-auto max-w-3xl text-center'].join(
+              ' ',
+            )}
+          />
+          <ul
+            className={[
+              'mt-10 grid gap-x-10 gap-y-10',
+              hasSide ? 'md:grid-cols-2' : (COLS[block.columns ?? '3'] ?? COLS['3']),
+            ].join(' ')}
+          >
             {items.map((item, i) => (
-              <li key={item.id ?? i} className="border-t border-rule pt-6 [.on-dark_&]:border-white/25">
+              <li
+                key={item.id ?? i}
+                className="border-t border-rule pt-6 [.on-dark_&]:border-white/25"
+              >
                 {isMediaDoc(item.image) && (item.image.width ?? 999) > 256 ? (
-                  <Media media={item.image} sizes="(min-width: 1024px) 30vw, 100vw" size="card" imgClassName="mb-5 aspect-[4/3] h-auto w-full rounded-[var(--radius-sm)] object-cover" alt="" />
+                  <Media
+                    media={item.image}
+                    sizes="(min-width: 1024px) 30vw, 100vw"
+                    size="card"
+                    imgClassName="mb-5 aspect-[4/3] h-auto w-full rounded-[var(--radius-sm)] object-cover"
+                    alt=""
+                  />
                 ) : (
                   <div className="mb-5">
                     <FeatureIcon item={item} tone="tile" />
                   </div>
                 )}
                 <h3 className="text-step-1">{item.title}</h3>
-                {item.text ? <p className="mt-2 text-stone [.on-dark_&]:text-white/80">{item.text}</p> : null}
+                {item.text ? (
+                  <p className="mt-2 text-stone [.on-dark_&]:text-white/80">{item.text}</p>
+                ) : null}
                 <div className="mt-3">
                   <CMSLink link={item.link} appearance="text" />
                 </div>
@@ -240,7 +333,12 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
         {hasSide ? (
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <Media media={block.sideImage} sizes="(min-width: 1024px) 40vw, 100vw" size="feature" imgClassName="h-auto w-full rounded-[var(--radius-md)]" />
+              <Media
+                media={block.sideImage}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                size="feature"
+                imgClassName="h-auto w-full rounded-[var(--radius-md)]"
+              />
             </div>
           </div>
         ) : null}
@@ -258,7 +356,10 @@ export function ProcessBlock({ block }: BlockProps<'process'>) {
         <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {(block.steps ?? []).map((step, i) => (
             <li key={step.id ?? i} className="relative pl-14">
-              <span aria-hidden="true" className="absolute top-0 left-0 grid h-10 w-10 place-items-center rounded-full bg-signal font-bold text-white">
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-0 grid h-10 w-10 place-items-center rounded-full bg-signal font-bold text-white"
+              >
                 {i + 1}
               </span>
               <h3 className="text-step-1">{step.title}</h3>
@@ -283,7 +384,10 @@ export function FaqBlock({ block }: BlockProps<'faq'>) {
               <details key={item.id ?? i} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-bold text-step-1 [&::-webkit-details-marker]:hidden">
                   {item.question}
-                  <span aria-hidden="true" className="mt-1 text-signal transition-transform group-open:rotate-45">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1 text-signal transition-transform group-open:rotate-45"
+                  >
                     +
                   </span>
                 </summary>
@@ -298,7 +402,7 @@ export function FaqBlock({ block }: BlockProps<'faq'>) {
 }
 
 export function StatsBlock({ block }: BlockProps<'stats'>) {
-  // Only verified statistics are rendered (master prompt §7).
+  // Only verified statistics are rendered.
   const items = (block.items ?? []).filter((i) => i.verified && i.source)
   if (!items.length) return null
   return (
@@ -334,7 +438,11 @@ export function ComparisonTableBlock({ block }: BlockProps<'comparisonTable'>) {
             <thead>
               <tr>
                 {cols.map((c, i) => (
-                  <th key={c.id ?? i} scope="col" className="border-b-2 border-ink px-4 py-3 font-bold">
+                  <th
+                    key={c.id ?? i}
+                    scope="col"
+                    className="border-b-2 border-ink px-4 py-3 font-bold"
+                  >
                     {c.label}
                   </th>
                 ))}
@@ -369,9 +477,18 @@ export function ImageQuoteBlock({ block }: BlockProps<'imageQuote'>) {
   return (
     <Section settings={block.settings}>
       <figure className="container-site grid items-center gap-10 md:grid-cols-2">
-        <Media media={block.media} sizes="(min-width: 768px) 50vw, 100vw" size="feature" imgClassName="h-auto w-full" />
+        <Media
+          media={block.media}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          size="feature"
+          imgClassName="h-auto w-full"
+        />
         <div>
-          {block.quote ? <blockquote className="border-l-4 border-route pl-6 text-step-2 font-semibold">{block.quote}</blockquote> : null}
+          {block.quote ? (
+            <blockquote className="border-l-4 border-route pl-6 text-step-2 font-semibold">
+              {block.quote}
+            </blockquote>
+          ) : null}
           {block.author ? (
             <figcaption className="mt-4 text-stone">
               {block.author}
@@ -439,12 +556,26 @@ export function DividerBlock({ block }: BlockProps<'divider'>) {
   )
 }
 
-export function CtaBlock({ block, contact }: BlockProps<'cta'> & { contact?: { phone?: string | null; phoneDisplay?: string | null; whatsapp?: string | null; email?: string | null } | null }) {
+export function CtaBlock({
+  block,
+  contact,
+}: BlockProps<'cta'> & {
+  contact?: {
+    phone?: string | null
+    phoneDisplay?: string | null
+    whatsapp?: string | null
+    email?: string | null
+  } | null
+}) {
   const id = `h-${slugify(block.heading).slice(0, 40)}`
   if (block.settings?.background === 'brand') {
-    // Live-site green call-to-action band: centred white heading and an outline pill.
+    // Green call-to-action band: centred white heading and an outline pill.
     return (
-      <section id={block.settings?.anchorId || undefined} aria-labelledby={id} className="py-10 md:py-14">
+      <section
+        id={block.settings?.anchorId || undefined}
+        aria-labelledby={id}
+        className="py-10 md:py-14"
+      >
         <div className="container-site">
           <div className="on-dark mx-auto max-w-3xl rounded-[var(--radius-md)] bg-gradient-to-b from-[#3f9f17] to-signal px-6 py-8 text-center text-white">
             <h2 id={id} className="text-step-2 font-medium text-white">
@@ -453,7 +584,13 @@ export function CtaBlock({ block, contact }: BlockProps<'cta'> & { contact?: { p
             {block.text ? <p className="mt-2 text-white">{block.text}</p> : null}
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               {(block.buttons ?? []).map((b, i) => (
-                <CMSLink key={b.id ?? i} link={b.link} appearance="secondary" className="btn-more text-white" data-cta-location="cta-band" />
+                <CMSLink
+                  key={b.id ?? i}
+                  link={b.link}
+                  appearance="secondary"
+                  className="btn-more text-white"
+                  data-cta-location="cta-band"
+                />
               ))}
             </div>
           </div>
@@ -463,28 +600,55 @@ export function CtaBlock({ block, contact }: BlockProps<'cta'> & { contact?: { p
   }
   const dark = (block.settings?.background ?? 'dark') === 'dark'
   return (
-    <section id={block.settings?.anchorId || undefined} aria-labelledby={id} className={[dark ? 'bg-ink text-white on-dark' : 'bg-signal-tint', 'py-16 md:py-20'].join(' ')}>
+    <section
+      id={block.settings?.anchorId || undefined}
+      aria-labelledby={id}
+      className={[dark ? 'bg-ink text-white on-dark' : 'bg-signal-tint', 'py-16 md:py-20'].join(
+        ' ',
+      )}
+    >
       <div className="container-site grid items-end gap-8 md:grid-cols-12">
         <div className="md:col-span-7">
           <span aria-hidden="true" className="mb-6 block h-1.5 w-16 bg-route" />
           <h2 id={id} className="text-step-4">
             {block.heading}
           </h2>
-          {block.text ? <p className={['mt-4 text-step-1', dark ? 'text-white/85' : 'text-stone'].join(' ')}>{block.text}</p> : null}
+          {block.text ? (
+            <p className={['mt-4 text-step-1', dark ? 'text-white/85' : 'text-stone'].join(' ')}>
+              {block.text}
+            </p>
+          ) : null}
         </div>
         <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
           {(block.buttons ?? []).map((b, i) => (
-            <CMSLink key={b.id ?? i} link={b.link} data-cta-location="cta-band" className={dark && b.link?.appearance === 'secondary' ? 'text-white' : ''} />
+            <CMSLink
+              key={b.id ?? i}
+              link={b.link}
+              data-cta-location="cta-band"
+              className={dark && b.link?.appearance === 'secondary' ? 'text-white' : ''}
+            />
           ))}
           {block.showContactShortcuts && contact ? (
             <>
               {contact.phone ? (
-                <a className="btn btn-secondary" href={`tel:${contact.phone}`} data-track="click_to_call" data-cta-location="cta-band">
+                <a
+                  className="btn btn-secondary"
+                  href={`tel:${contact.phone}`}
+                  data-track="click_to_call"
+                  data-cta-location="cta-band"
+                >
                   Call {contact.phoneDisplay ?? contact.phone}
                 </a>
               ) : null}
               {contact.whatsapp ? (
-                <a className="btn btn-secondary" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" data-track="click_whatsapp" data-cta-location="cta-band">
+                <a
+                  className="btn btn-secondary"
+                  href={`https://wa.me/${contact.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="click_whatsapp"
+                  data-cta-location="cta-band"
+                >
                   WhatsApp us<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null}

@@ -1,5 +1,5 @@
 /**
- * Server-side access policies (master prompt §11). The admin UI hiding is cosmetic;
+ * Server-side access policies. The admin UI hiding is cosmetic;
  * these functions are the enforcement point for REST, GraphQL and the Local API
  * (when called with overrideAccess: false).
  */
@@ -17,7 +17,8 @@ export function rolesOf(user: MaybeUser): Role[] {
   return Array.isArray(u.roles) ? u.roles : []
 }
 
-export const hasRole = (user: MaybeUser, ...roles: Role[]): boolean => rolesOf(user).some((r) => roles.includes(r))
+export const hasRole = (user: MaybeUser, ...roles: Role[]): boolean =>
+  rolesOf(user).some((r) => roles.includes(r))
 
 export const isAdmin = (user: MaybeUser) => hasRole(user, 'admin')
 export const isPublisher = (user: MaybeUser) => hasRole(user, 'admin', 'editor')
@@ -64,8 +65,16 @@ export const updateContent: Access = ({ req }) => {
   return false
 }
 
+/** Version history: publishers see all; authors only the history of documents they created. */
+export const readVersionsContent: Access = ({ req }) => {
+  if (isPublisher(req.user)) return true
+  if (hasRole(req.user, 'author')) return { 'version.createdBy': { equals: req.user!.id } }
+  return false
+}
+
 /* ---------- field-level ---------- */
 
 export const fieldAdminsOnly: FieldAccess = ({ req }) => isAdmin(req.user)
 export const fieldPublishers: FieldAccess = ({ req }) => isPublisher(req.user)
-export const fieldStaff: FieldAccess = ({ req }) => isContentStaff(req.user) || isLeadStaff(req.user)
+export const fieldStaff: FieldAccess = ({ req }) =>
+  isContentStaff(req.user) || isLeadStaff(req.user)

@@ -1,10 +1,11 @@
-import * as migration_20261217_060149_initial from './20261217_060149_initial';
-import * as migration_20261217_060743_add_site_favicon from './20261217_060743_add_site_favicon';
-import * as migration_20261217_071347_hero_slider from './20261217_071347_hero_slider';
-import * as migration_20261217_131432_live_site_design from './20261217_131432_live_site_design';
-import * as migration_20261217_135343_live_site_sections from './20261217_135343_live_site_sections';
-import * as migration_20261217_142540_site_map_embed from './20261217_142540_site_map_embed';
-import * as migration_20261217_144207_services_hub_tiles from './20261217_144207_services_hub_tiles';
+import * as migration_20261217_060149_initial from './20261217_060149_initial'
+import * as migration_20261217_060743_add_site_favicon from './20261217_060743_add_site_favicon'
+import * as migration_20261217_071347_hero_slider from './20261217_071347_hero_slider'
+import * as migration_20261217_131432_live_site_design from './20261217_131432_live_site_design'
+import * as migration_20261217_135343_live_site_sections from './20261217_135343_live_site_sections'
+import * as migration_20261217_142540_site_map_embed from './20261217_142540_site_map_embed'
+import * as migration_20261217_144207_services_hub_tiles from './20261217_144207_services_hub_tiles'
+import * as migration_20261218_071047_media_owner from './20261218_071047_media_owner'
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261217_144207_services_hub_tiles.up,
     down: migration_20261217_144207_services_hub_tiles.down,
-    name: '20261217_144207_services_hub_tiles'
+    name: '20261217_144207_services_hub_tiles',
   },
-];
+  {
+    up: migration_20261218_071047_media_owner.up,
+    down: migration_20261218_071047_media_owner.down,
+    name: '20261218_071047_media_owner',
+  },
+]

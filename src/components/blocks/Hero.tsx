@@ -23,12 +23,23 @@ type SlideProps = {
   reserveControls?: boolean
 }
 
-
 /**
- * Full-bleed slide (live-site style): campaign photo under a dark overlay, white headline and
+ * Full-bleed slide: campaign photo under a dark overlay, white headline and
  * a green pill call to action. Left-aligned by default; centred when the block asks for it.
  */
-function FullBleedSlide({ eyebrow, heading, headingTag: Heading, intro, media, video, primaryCta, secondaryCta, priority, reserveControls, centred }: SlideProps & { centred?: boolean }) {
+function FullBleedSlide({
+  eyebrow,
+  heading,
+  headingTag: Heading,
+  intro,
+  media,
+  video,
+  primaryCta,
+  secondaryCta,
+  priority,
+  reserveControls,
+  centred,
+}: SlideProps & { centred?: boolean }) {
   const videoDoc = isMediaDoc(video) && video.mimeType?.startsWith('video/') ? video : null
   return (
     <div className="on-dark relative isolate flex h-full min-h-[34rem] flex-col overflow-hidden bg-night text-white sm:min-h-[min(88vh,48rem)]">
@@ -41,14 +52,25 @@ function FullBleedSlide({ eyebrow, heading, headingTag: Heading, intro, media, v
             loop
             playsInline
             preload="metadata"
-            poster={isMediaDoc(media) ? mediaSrc(media.sizes?.hero?.url ?? media.url) || undefined : undefined}
+            poster={
+              isMediaDoc(media)
+                ? mediaSrc(media.sizes?.hero?.url ?? media.url) || undefined
+                : undefined
+            }
             aria-hidden="true"
           >
             <source src={mediaSrc(videoDoc.url)} type={videoDoc.mimeType ?? 'video/mp4'} />
           </video>
         ) : null}
         {isMediaDoc(media) ? (
-          <Media media={media} fill priority={priority} sizes="100vw" size="hero" className={['h-full w-full', videoDoc ? 'hidden motion-reduce:block' : ''].join(' ')} />
+          <Media
+            media={media}
+            fill
+            priority={priority}
+            sizes="100vw"
+            size="hero"
+            className={['h-full w-full', videoDoc ? 'hidden motion-reduce:block' : ''].join(' ')}
+          />
         ) : null}
       </div>
       <div aria-hidden="true" className="photo-band-overlay absolute inset-0 -z-10" />
@@ -60,12 +82,28 @@ function FullBleedSlide({ eyebrow, heading, headingTag: Heading, intro, media, v
         ].join(' ')}
       >
         <div className={centred ? 'max-w-4xl' : 'max-w-3xl'}>
-          {eyebrow ? <p className="mb-4 inline-block rounded-full bg-white/10 px-4 py-1.5 text-step--1 font-medium text-white ring-1 ring-white/25">{eyebrow}</p> : null}
-          <Heading className="text-[clamp(2.4rem,1.6rem+3.4vw,4.25rem)] leading-[1.1] text-white">{heading}</Heading>
+          {eyebrow ? (
+            <p className="mb-4 inline-block rounded-full bg-white/10 px-4 py-1.5 text-step--1 font-medium text-white ring-1 ring-white/25">
+              {eyebrow}
+            </p>
+          ) : null}
+          <Heading className="text-[clamp(2.4rem,1.6rem+3.4vw,4.25rem)] leading-[1.1] text-white">
+            {heading}
+          </Heading>
           {intro ? <p className="mt-5 text-step-1 font-medium text-white">{intro}</p> : null}
           <div className={['mt-8 flex flex-wrap gap-3', centred ? 'justify-center' : ''].join(' ')}>
-            <CMSLink link={primaryCta} appearance="primary" className="btn-more" data-cta-location="hero" />
-            <CMSLink link={secondaryCta} appearance="secondary" className="text-white" data-cta-location="hero" />
+            <CMSLink
+              link={primaryCta}
+              appearance="primary"
+              className="btn-more"
+              data-cta-location="hero"
+            />
+            <CMSLink
+              link={secondaryCta}
+              appearance="secondary"
+              className="text-white"
+              data-cta-location="hero"
+            />
           </div>
         </div>
       </div>
@@ -79,16 +117,47 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
   const hasVideo = isMediaDoc(block.video)
 
   if (block.variant === 'banner') {
-    return <PageBanner title={block.heading} subtitle={block.intro} media={block.media} as={Heading} crumbs={ctx.crumbs} anchorId={block.settings?.anchorId || undefined} />
+    return (
+      <PageBanner
+        title={block.heading}
+        subtitle={block.intro}
+        media={block.media}
+        as={Heading}
+        crumbs={ctx.crumbs}
+        anchorId={block.settings?.anchorId || undefined}
+      />
+    )
   }
 
   if (block.variant === 'minimal' || (!hasImage && !hasVideo)) {
     return (
-      <header id={block.settings?.anchorId || undefined} className="bg-white pt-12 pb-10 md:pt-20 md:pb-14">
-        <div className={['container-site', block.alignment === 'center' ? 'text-center' : ''].join(' ')}>
-          {block.eyebrow ? <p className="mb-4 text-step-1 font-semibold text-signal-dark">{block.eyebrow}</p> : null}
-          <Heading className={['max-w-[22ch]', block.alignment === 'center' ? 'mx-auto' : ''].join(' ')}>{block.heading}</Heading>
-          {block.intro ? <p className={['measure mt-6 text-step-1 text-stone', block.alignment === 'center' ? 'mx-auto' : ''].join(' ')}>{block.intro}</p> : null}
+      <header
+        id={block.settings?.anchorId || undefined}
+        className="bg-white pt-12 pb-10 md:pt-20 md:pb-14"
+      >
+        <div
+          className={['container-site', block.alignment === 'center' ? 'text-center' : ''].join(
+            ' ',
+          )}
+        >
+          {block.eyebrow ? (
+            <p className="mb-4 text-step-1 font-semibold text-signal-dark">{block.eyebrow}</p>
+          ) : null}
+          <Heading
+            className={['max-w-[22ch]', block.alignment === 'center' ? 'mx-auto' : ''].join(' ')}
+          >
+            {block.heading}
+          </Heading>
+          {block.intro ? (
+            <p
+              className={[
+                'measure mt-6 text-step-1 text-stone',
+                block.alignment === 'center' ? 'mx-auto' : '',
+              ].join(' ')}
+            >
+              {block.intro}
+            </p>
+          ) : null}
           <div className={block.alignment === 'center' ? 'flex justify-center' : ''}>
             <div className="mt-8 flex flex-wrap gap-3">
               <CMSLink link={block.primaryCta} appearance="primary" data-cta-location="hero" />
@@ -100,7 +169,10 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
     )
   }
 
-  const extraSlides = block.variant === 'slider' ? (block.slides ?? []).filter((s) => s.heading && isMediaDoc(s.media)) : []
+  const extraSlides =
+    block.variant === 'slider'
+      ? (block.slides ?? []).filter((s) => s.heading && isMediaDoc(s.media))
+      : []
 
   if (extraSlides.length) {
     // Slide 1 is the block's own fields and carries the page heading; later slides use h2.
@@ -143,7 +215,12 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
     ]
     return (
       <header id={block.settings?.anchorId || undefined} data-dark-hero>
-        <HeroSliderClient slides={slides} autoplay={block.autoplay !== false} intervalSeconds={Math.min(20, Math.max(4, block.interval ?? 7))} label="Featured work" />
+        <HeroSliderClient
+          slides={slides}
+          autoplay={block.autoplay !== false}
+          intervalSeconds={Math.min(20, Math.max(4, block.interval ?? 7))}
+          label="Featured work"
+        />
       </header>
     )
   }

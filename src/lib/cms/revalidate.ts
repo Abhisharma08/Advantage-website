@@ -1,5 +1,5 @@
 /**
- * Cache invalidation helpers (master prompt §13). Public data fetches are cached with
+ * Cache invalidation helpers. Public data fetches are cached with
  * tags; hooks call these after published changes. Outside a Next.js request context
  * (migration scripts, tests) revalidation is skipped safely.
  */
@@ -25,7 +25,8 @@ export async function revalidate(req: PayloadRequest | undefined, tags: string[]
       revalidateTag!(tag, { expire: 0 })
     } catch (err) {
       // Not inside a Next.js server context (e.g. CLI); nothing is cached there.
-      if (process.env.NODE_ENV === 'development') req?.payload.logger.debug({ msg: 'revalidate skipped', tag, err: String(err) })
+      if (process.env.NODE_ENV === 'development')
+        req?.payload.logger.debug({ msg: 'revalidate skipped', tag, err: String(err) })
     }
   }
 }

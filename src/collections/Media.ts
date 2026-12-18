@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url'
 
 import { APIError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
 
-import { anyone, contentStaff, publishers } from '@/access'
+import { anyone, contentStaff, publishers, updateContent } from '@/access'
+import { createdByField } from '@/fields/source'
+import { setCreatedBy } from '@/hooks/publishGuard'
 import { CONTENT_TAG, revalidate } from '@/lib/cms/revalidate'
 import { ADMIN_GROUPS } from './shared'
 
@@ -27,11 +29,15 @@ const inspectUpload: CollectionBeforeChangeHook = ({ data, req }) => {
   const file = req.file
   if (!file) return data
   if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
-    throw new APIError(`File type ${file.mimetype} is not allowed. Upload JPEG, PNG, WebP, AVIF, GIF, PDF or MP4.`, 400)
+    throw new APIError(
+      `File type ${file.mimetype} is not allowed. Upload JPEG, PNG, WebP, AVIF, GIF, PDF or MP4.`,
+      400,
+    )
   }
   if (file.size > MAX_UPLOAD_BYTES) throw new APIError('File is larger than 50 MB.', 400)
   // Keep a caller-supplied source hash (migration dedupe); otherwise hash the upload.
-  if (!data.sha256 && file.data?.length) data.sha256 = createHash('sha256').update(file.data).digest('hex')
+  if (!data.sha256 && file.data?.length)
+    data.sha256 = createHash('sha256').update(file.data).digest('hex')
   return data
 }
 
@@ -47,11 +53,12 @@ export const Media: CollectionConfig = {
     // Media is public by design (approved site assets). Keep confidential files out of this collection.
     read: anyone,
     create: contentStaff,
-    update: contentStaff,
+    // Replacing a file changes it everywhere it is used, so authors may only edit their own uploads.
+    update: updateContent,
     delete: publishers,
   },
   hooks: {
-    beforeChange: [inspectUpload],
+    beforeChange: [setCreatedBy, inspectUpload],
     afterChange: [async ({ doc, req }) => (await revalidate(req, [CONTENT_TAG]), doc)],
   },
   upload: {
@@ -61,25 +68,40 @@ export const Media: CollectionConfig = {
     crop: true,
     adminThumbnail: 'thumbnail',
     imageSizes: [
-      { name: 'thumbnail', width: 400, formatOptions: { format: 'webp', options: { quality: 78 } } },
+      {
+        name: 'thumbnail',
+        width: 400,
+        formatOptions: { format: 'webp', options: { quality: 78 } },
+      },
       { name: 'card', width: 768, formatOptions: { format: 'webp', options: { quality: 78 } } },
       { name: 'feature', width: 1280, formatOptions: { format: 'webp', options: { quality: 80 } } },
       { name: 'hero', width: 1920, formatOptions: { format: 'webp', options: { quality: 80 } } },
     ],
   },
   fields: [
+    createdByField,
     {
       name: 'alt',
       type: 'text',
       label: 'Alternative text',
-      admin: { description: 'Describe what the image shows. Required unless the image is purely decorative.' },
+      admin: {
+        description:
+          'Describe what the image shows. Required unless the image is purely decorative.',
+      },
       validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) => {
         const mime = String(siblingData?.mimeType ?? '')
         if (siblingData?.decorative || !mime.startsWith('image/')) return true
-        return typeof value === 'string' && value.trim().length >= 3 ? true : 'Alt text is required for meaningful images'
+        return typeof value === 'string' && value.trim().length >= 3
+          ? true
+          : 'Alt text is required for meaningful images'
       },
     },
-    { name: 'decorative', type: 'checkbox', label: 'Decorative (no alt text)', admin: { position: 'sidebar' } },
+    {
+      name: 'decorative',
+      type: 'checkbox',
+      label: 'Decorative (no alt text)',
+      admin: { position: 'sidebar' },
+    },
     { name: 'caption', type: 'text' },
     { name: 'credit', type: 'text' },
     {
@@ -95,7 +117,7 @@ export const Media: CollectionConfig = {
             { label: 'Owned by AD Vantage', value: 'owned' },
             { label: 'Client-supplied / client-approved', value: 'client' },
             { label: 'Licensed', value: 'licensed' },
-            { label: 'Migrated from previous site (unverified)', value: 'unverified' },
+            { label: 'Rights not yet confirmed', value: 'unverified' },
           ],
         },
         { name: 'rightsNotes', type: 'textarea', label: 'Consent / licence notes' },

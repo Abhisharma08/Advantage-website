@@ -46,7 +46,7 @@ const TYPE_FALLBACK: Record<RoutedCollection, string> = {
   'case-studies': ' case study',
 }
 
-/** Shared server-side metadata generator for every published template (master prompt §10). */
+/** Shared server-side metadata generator for every published template. */
 export function buildMetadata({
   doc,
   collection,
@@ -65,7 +65,12 @@ export function buildMetadata({
   pageNumber?: number
 }): Metadata {
   const meta = ((doc as { meta?: Meta }).meta ?? {}) as Meta
-  const baseTitle = meta.title?.trim() || withSuffix(`${doc.title}${(doc as { isHome?: boolean }).isHome ? '' : TYPE_FALLBACK[collection]}`, seo.titleSuffix)
+  const baseTitle =
+    meta.title?.trim() ||
+    withSuffix(
+      `${doc.title}${(doc as { isHome?: boolean }).isHome ? '' : TYPE_FALLBACK[collection]}`,
+      seo.titleSuffix,
+    )
   const title = pageNumber > 1 ? `${baseTitle} – page ${pageNumber}` : baseTitle
   const description =
     meta.description?.trim() ||
@@ -73,15 +78,22 @@ export function buildMetadata({
     (doc as { excerpt?: string }).excerpt ||
     seo.defaultDescription ||
     undefined
-  const canonicalPath = meta.canonicalOverride || (pageNumber > 1 ? `${path === '/' ? '' : path}/page/${pageNumber}` : path)
-  const ogImage = imageUrl(meta.image) ?? imageUrl((doc as { coverImage?: unknown }).coverImage) ?? imageUrl(seo.defaultOgImage)
+  const canonicalPath =
+    meta.canonicalOverride ||
+    (pageNumber > 1 ? `${path === '/' ? '' : path}/page/${pageNumber}` : path)
+  const ogImage =
+    imageUrl(meta.image) ??
+    imageUrl((doc as { coverImage?: unknown }).coverImage) ??
+    imageUrl(seo.defaultOgImage)
   const index = !draft && indexingAllowed(seo) && !meta.noindex
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: absoluteUrl(canonicalPath) },
-    robots: draft ? { index: false, follow: false, nocache: true } : { index, follow: !meta.nofollow },
+    robots: draft
+      ? { index: false, follow: false, nocache: true }
+      : { index, follow: !meta.nofollow },
     openGraph: {
       type: collection === 'posts' ? 'article' : 'website',
       url: absoluteUrl(canonicalPath),

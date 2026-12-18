@@ -9,16 +9,31 @@ import { slugify } from '@/lib/routing/normalize'
 import type { Service, SiteSetting } from '@/payload-types'
 import type { BlockProps } from './types'
 
-export function ContactList({ settings, showHours = true, showWhatsApp = true }: { settings: SiteSetting; showHours?: boolean; showWhatsApp?: boolean }) {
+export function ContactList({
+  settings,
+  showHours = true,
+  showWhatsApp = true,
+}: {
+  settings: SiteSetting
+  showHours?: boolean
+  showWhatsApp?: boolean
+}) {
   const a = settings.address
-  const address = [a?.street, [a?.locality, a?.postalCode].filter(Boolean).join(' – ')].filter(Boolean)
+  const address = [a?.street, [a?.locality, a?.postalCode].filter(Boolean).join(' – ')].filter(
+    Boolean,
+  )
   return (
     <dl className="space-y-6">
       {settings.phone ? (
         <div>
           <dt className="font-bold">Phone</dt>
           <dd>
-            <a href={`tel:${settings.phone}`} className="link-text text-step-1" data-track="click_to_call" data-cta-location="contact-details">
+            <a
+              href={`tel:${settings.phone}`}
+              className="link-text text-step-1"
+              data-track="click_to_call"
+              data-cta-location="contact-details"
+            >
               {settings.phoneDisplay ?? settings.phone}
             </a>
           </dd>
@@ -86,14 +101,31 @@ export function ContactList({ settings, showHours = true, showWhatsApp = true }:
 const CARD_ICONS = {
   mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
   phone: 'M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z',
-  whatsapp: 'M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z',
+  whatsapp:
+    'M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z',
 } as const
 
-/** Contact cards (live-site style): tinted box, icon, small uppercase label, bold value. */
+/** Contact cards: tinted box, icon, small uppercase label, bold value. */
 export function ContactCards({ settings }: { settings: SiteSetting }) {
   const items = [
-    settings.email ? { key: 'mail' as const, label: 'Mail us', value: settings.email, href: `mailto:${settings.email}`, track: undefined } : null,
-    settings.phone ? { key: 'phone' as const, label: 'Our contact number', value: settings.phoneDisplay ?? settings.phone, href: `tel:${settings.phone}`, track: 'click_to_call' } : null,
+    settings.email
+      ? {
+          key: 'mail' as const,
+          label: 'Mail us',
+          value: settings.email,
+          href: `mailto:${settings.email}`,
+          track: undefined,
+        }
+      : null,
+    settings.phone
+      ? {
+          key: 'phone' as const,
+          label: 'Our contact number',
+          value: settings.phoneDisplay ?? settings.phone,
+          href: `tel:${settings.phone}`,
+          track: 'click_to_call',
+        }
+      : null,
     settings.whatsapp
       ? {
           key: 'whatsapp' as const,
@@ -114,13 +146,26 @@ export function ContactCards({ settings }: { settings: SiteSetting }) {
             {...(it.track ? { 'data-track': it.track, 'data-cta-location': 'contact-cards' } : {})}
             className="flex items-center gap-5 rounded-[var(--radius-md)] bg-signal-tint px-6 py-5 ring-1 ring-route/30 transition-shadow hover:shadow-[0_12px_28px_-18px_rgba(46,125,15,0.8)]"
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7 shrink-0 text-ink">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-7 w-7 shrink-0 text-ink"
+            >
               <path d={CARD_ICONS[it.key]} />
             </svg>
             <span className="border-l border-ink/15 pl-5">
-              <span className="block text-step--1 font-medium uppercase tracking-[0.12em] text-stone">{it.label}</span>
+              <span className="block text-step--1 font-medium uppercase tracking-[0.12em] text-stone">
+                {it.label}
+              </span>
               <span className="block text-step-1 font-semibold text-ink">{it.value}</span>
-              {it.key === 'whatsapp' ? <span className="sr-only"> (opens in a new tab)</span> : null}
+              {it.key === 'whatsapp' ? (
+                <span className="sr-only"> (opens in a new tab)</span>
+              ) : null}
             </span>
           </a>
         </li>
@@ -134,14 +179,45 @@ const INFO_ICONS = {
   ...CARD_ICONS,
 } as const
 
-/** Contact-page info cards (live-site style): alternating warm / green tints with hours. */
+/** Contact-page info cards: alternating warm / green tints with hours. */
 export function ContactInfoCards({ settings }: { settings: SiteSetting }) {
   const a = settings.address
-  const hours = settings.hours?.length ? settings.hours.map((h) => `${h.label}, ${h.value}`).join(' · ') : null
+  const hours = settings.hours?.length
+    ? settings.hours.map((h) => `${h.label}, ${h.value}`).join(' · ')
+    : null
   const cards = [
-    a?.street ? { key: 'address' as const, title: 'Address', note: null, value: [a.street, [a.locality, a.postalCode].filter(Boolean).join(' – ')].filter(Boolean).join(', '), href: null, track: undefined } : null,
-    settings.phone ? { key: 'phone' as const, title: 'Phone', note: hours ? `Assistance hours: ${hours}` : null, value: settings.phoneDisplay ?? settings.phone, href: `tel:${settings.phone}`, track: 'click_to_call' } : null,
-    settings.email ? { key: 'mail' as const, title: 'Email', note: hours ? `Assistance hours: ${hours}` : null, value: settings.email, href: `mailto:${settings.email}`, track: undefined } : null,
+    a?.street
+      ? {
+          key: 'address' as const,
+          title: 'Address',
+          note: null,
+          value: [a.street, [a.locality, a.postalCode].filter(Boolean).join(' – ')]
+            .filter(Boolean)
+            .join(', '),
+          href: null,
+          track: undefined,
+        }
+      : null,
+    settings.phone
+      ? {
+          key: 'phone' as const,
+          title: 'Phone',
+          note: hours ? `Assistance hours: ${hours}` : null,
+          value: settings.phoneDisplay ?? settings.phone,
+          href: `tel:${settings.phone}`,
+          track: 'click_to_call',
+        }
+      : null,
+    settings.email
+      ? {
+          key: 'mail' as const,
+          title: 'Email',
+          note: hours ? `Assistance hours: ${hours}` : null,
+          value: settings.email,
+          href: `mailto:${settings.email}`,
+          track: undefined,
+        }
+      : null,
     settings.whatsapp
       ? {
           key: 'whatsapp' as const,
@@ -156,9 +232,24 @@ export function ContactInfoCards({ settings }: { settings: SiteSetting }) {
   return (
     <ul className="space-y-4">
       {cards.map((c, i) => (
-        <li key={c.key} className={['rounded-[var(--radius-sm)] px-6 py-5', i % 2 === 0 ? 'bg-[#fff6ef]' : 'bg-signal-tint'].join(' ')}>
+        <li
+          key={c.key}
+          className={[
+            'rounded-[var(--radius-sm)] px-6 py-5',
+            i % 2 === 0 ? 'bg-[#fff6ef]' : 'bg-signal-tint',
+          ].join(' ')}
+        >
           <p className="flex items-center gap-3 font-semibold text-ink">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+            >
               <path d={INFO_ICONS[c.key]} />
             </svg>
             {c.title}:
@@ -195,7 +286,13 @@ export async function enquiryFormProps(form: NonNullable<Awaited<ReturnType<type
     placeholder: f.placeholder,
     options: (f.options ?? []).map((o) => o.label),
   }))
-  return { formKey: form.key, fields, services: services.map((s) => s.title), submitLabel: form.submitLabel ?? 'Send enquiry', consentText: form.consentText }
+  return {
+    formKey: form.key,
+    fields,
+    services: services.map((s) => s.title),
+    submitLabel: form.submitLabel ?? 'Send enquiry',
+    consentText: form.consentText,
+  }
 }
 
 export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>) {
@@ -215,7 +312,10 @@ export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>
   }))
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
   const defaultService = ctx.collection === 'services' ? (ctx.doc as Service).title : undefined
-  const group = ctx.collection === 'services' && typeof (ctx.doc as Service).group === 'object' ? ((ctx.doc as Service).group as { key?: string }).key : undefined
+  const group =
+    ctx.collection === 'services' && typeof (ctx.doc as Service).group === 'object'
+      ? ((ctx.doc as Service).group as { key?: string }).key
+      : undefined
   const formNode = (
     <EnquiryFormClient
       formKey={form.key}
@@ -231,7 +331,7 @@ export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>
     />
   )
   if (block.layout === 'formLeft') {
-    // Contact page (live-site style): label, heading, intro and form on the left; info cards right.
+    // Contact page: label, heading, intro and form on the left; info cards right.
     return (
       <Section settings={block.settings} labelledBy={id}>
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-14">
@@ -252,12 +352,20 @@ export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>
   }
 
   return (
-    <Section settings={{ ...block.settings, background: block.settings?.background === 'muted' ? 'default' : block.settings?.background }} labelledBy={id}>
+    <Section
+      settings={{
+        ...block.settings,
+        background: block.settings?.background === 'muted' ? 'default' : block.settings?.background,
+      }}
+      labelledBy={id}
+    >
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-14">
         <div className={settings ? 'lg:col-span-5' : 'lg:col-span-12'}>
           {block.eyebrow ? <span className="eyebrow">{block.eyebrow}</span> : null}
           {block.heading ? <h2 id={id}>{block.heading}</h2> : null}
-          {block.intro ? <p className="mt-4 font-medium uppercase tracking-[0.04em] text-ink">{block.intro}</p> : null}
+          {block.intro ? (
+            <p className="mt-4 font-medium uppercase tracking-[0.04em] text-ink">{block.intro}</p>
+          ) : null}
           {settings ? (
             <div className="mt-8">
               <ContactCards settings={settings} />
@@ -265,11 +373,16 @@ export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>
           ) : null}
         </div>
         <div className={settings ? 'lg:col-span-7' : 'lg:col-span-12'}>
-          {/* Tinted form panel with white fields (live-site style). */}
+          {/* Tinted form panel with white fields. */}
           <div className="rounded-[var(--radius-md)] bg-signal-tint p-6 ring-1 ring-route/30 sm:p-8 [&_input:not([type=checkbox])]:bg-white [&_select]:bg-white [&_textarea]:bg-white [&_button[type=submit]]:w-full">
             {formNode}
             <p className="mt-4 flex items-center justify-center gap-2 text-step--1 text-ink">
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                className="h-3.5 w-3.5"
+                fill="currentColor"
+              >
                 <path d="M4 7V5a4 4 0 118 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 10-4 0v2z" />
               </svg>
               We respect your privacy.
@@ -286,15 +399,25 @@ export async function ContactDetailsBlock({ block }: BlockProps<'contactDetails'
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
   const q = settings.address?.mapQuery
   const a = settings.address
-  const address = [a?.street, [a?.locality, a?.postalCode].filter(Boolean).join(' – ')].filter(Boolean).join(', ')
-  // “Find us” section (live-site style): centred label, heading, address, map and two buttons.
+  const address = [a?.street, [a?.locality, a?.postalCode].filter(Boolean).join(' – ')]
+    .filter(Boolean)
+    .join(', ')
+  // “Find us” section: centred label, heading, address, map and two buttons.
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site text-center">
-        <SectionHeading id={id} heading={block.heading} eyebrow={block.eyebrow} intro={block.intro} className="mb-6 md:mb-6" />
+        <SectionHeading
+          id={id}
+          heading={block.heading}
+          eyebrow={block.eyebrow}
+          intro={block.intro}
+          className="mb-6 md:mb-6"
+        />
         {address ? <address className="not-italic text-body">{address}</address> : null}
         {block.showHours !== false && settings.hours?.length ? (
-          <p className="mt-2 text-step--1 text-stone">{settings.hours.map((h) => `${h.label}: ${h.value}`).join(' · ')}</p>
+          <p className="mt-2 text-step--1 text-stone">
+            {settings.hours.map((h) => `${h.label}: ${h.value}`).join(' · ')}
+          </p>
         ) : null}
         {block.showMap && settings.address?.mapEmbedUrl ? (
           <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-paper ring-1 ring-rule sm:aspect-[16/7]">
@@ -314,10 +437,20 @@ export async function ContactDetailsBlock({ block }: BlockProps<'contactDetails'
         ) : null}
         {q ? (
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a className="btn btn-primary" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`} target="_blank" rel="noopener noreferrer">
+            <a
+              className="btn btn-primary"
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Get directions<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a className="btn btn-primary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`} target="_blank" rel="noopener noreferrer">
+            <a
+              className="btn btn-primary"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               View Google Maps listing<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>

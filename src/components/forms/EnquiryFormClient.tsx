@@ -3,9 +3,19 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { track } from '@/components/analytics/track'
+import { Turnstile, type TurnstileHandle } from './Turnstile'
 
 export type FormFieldDef = {
-  name: 'name' | 'company' | 'email' | 'phone' | 'service' | 'budget' | 'timeline' | 'message' | 'consent'
+  name:
+    | 'name'
+    | 'company'
+    | 'email'
+    | 'phone'
+    | 'service'
+    | 'budget'
+    | 'timeline'
+    | 'message'
+    | 'consent'
   label: string
   required: boolean
   width: 'full' | 'half'
@@ -26,14 +36,32 @@ type Props = {
   defaultService?: string
 }
 
-const AUTOCOMPLETE: Partial<Record<FormFieldDef['name'], string>> = { name: 'name', company: 'organization', email: 'email', phone: 'tel' }
+const AUTOCOMPLETE: Partial<Record<FormFieldDef['name'], string>> = {
+  name: 'name',
+  company: 'organization',
+  email: 'email',
+  phone: 'tel',
+}
 const INPUT_TYPE: Partial<Record<FormFieldDef['name'], string>> = { email: 'email', phone: 'tel' }
 
 function newKey() {
-  return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`
 }
 
-export function EnquiryFormClient({ formKey, fields, services, submitLabel, consentText, confirmation, pageType, serviceGroup, ctaLocation, defaultService }: Props) {
+export function EnquiryFormClient({
+  formKey,
+  fields,
+  services,
+  submitLabel,
+  consentText,
+  confirmation,
+  pageType,
+  serviceGroup,
+  ctaLocation,
+  defaultService,
+}: Props) {
   const uid = useId()
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [message, setMessage] = useState<string | null>(null)
@@ -41,6 +69,7 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
   const idempotencyKey = useRef<string>(newKey())
   const startedAt = useRef<number>(0)
   const summaryRef = useRef<HTMLDivElement>(null)
+  const turnstile = useRef<TurnstileHandle>(null)
   const successRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -59,7 +88,9 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
     if (status === 'submitting') return
     const fd = new FormData(e.currentTarget)
     const data: Record<string, unknown> = {}
-    for (const f of fields) data[f.name] = f.name === 'consent' ? fd.get('consent') === 'on' : String(fd.get(f.name) ?? '')
+    for (const f of fields)
+      data[f.name] =
+        f.name === 'consent' ? fd.get('consent') === 'on' : String(fd.get(f.name) ?? '')
     const params = new URLSearchParams(window.location.search)
     const utm: Record<string, string> = {}
     for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
@@ -83,16 +114,31 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
           referrer: document.referrer || undefined,
           utm,
           ctaLocation,
+          turnstileToken: turnstile.current?.token() ?? undefined,
         }),
       })
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; leadId?: string; duplicate?: boolean; error?: string; fieldErrors?: Record<string, string>; category?: string }
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean
+        leadId?: string
+        duplicate?: boolean
+        error?: string
+        fieldErrors?: Record<string, string>
+        category?: string
+      }
       if (res.ok && json.ok) {
         setStatus('success')
         if (!json.duplicate && json.leadId) {
-          track('generate_lead', { lead_id: json.leadId, form_id: formKey, page_type: pageType, service_group: serviceGroup, cta_location: ctaLocation })
+          track('generate_lead', {
+            lead_id: json.leadId,
+            form_id: formKey,
+            page_type: pageType,
+            service_group: serviceGroup,
+            cta_location: ctaLocation,
+          })
         }
         return
       }
+      turnstile.current?.reset() // tokens are single-use
       setErrors(json.fieldErrors ?? {})
       setMessage(json.error ?? 'Your enquiry was not sent. Check your connection and try again.')
       setStatus('error')
@@ -106,7 +152,12 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
 
   if (status === 'success') {
     return (
-      <div ref={successRef} tabIndex={-1} role="status" className="border-l-4 border-signal bg-signal-tint p-6 outline-none">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        className="border-l-4 border-signal bg-signal-tint p-6 outline-none"
+      >
         <p className="text-step-1 font-bold">Enquiry sent</p>
         <div className="mt-2">{confirmation}</div>
       </div>
@@ -115,9 +166,20 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
 
   const errorList = Object.entries(errors)
   return (
-    <form onSubmit={onSubmit} noValidate className="grid grid-cols-2 gap-x-5 gap-y-5" aria-describedby={message ? `${uid}-summary` : undefined}>
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="grid grid-cols-2 gap-x-5 gap-y-5"
+      aria-describedby={message ? `${uid}-summary` : undefined}
+    >
       {message ? (
-        <div ref={summaryRef} id={`${uid}-summary`} tabIndex={-1} role="alert" className="col-span-2 border-l-4 border-danger bg-white p-4 outline-none">
+        <div
+          ref={summaryRef}
+          id={`${uid}-summary`}
+          tabIndex={-1}
+          role="alert"
+          className="col-span-2 border-l-4 border-danger bg-white p-4 outline-none"
+        >
           <p className="font-semibold text-danger">{message}</p>
           {errorList.length ? (
             <ul className="mt-2 list-disc pl-5">
@@ -143,17 +205,33 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
         const label = (
           <span className="font-semibold">
             {f.label}
-            {f.required ? <span aria-hidden="true"> *</span> : <span className="font-normal text-stone"> (optional)</span>}
+            {f.required ? (
+              <span aria-hidden="true"> *</span>
+            ) : (
+              <span className="font-normal text-stone"> (optional)</span>
+            )}
           </span>
         )
         if (f.name === 'consent') {
           return (
             <div key={f.name} className="col-span-2">
               <label htmlFor={id} className="flex items-start gap-3">
-                <input id={id} name="consent" type="checkbox" required={f.required} aria-invalid={!!err} aria-describedby={describedBy} className="mt-1 h-5 w-5 accent-signal" />
+                <input
+                  id={id}
+                  name="consent"
+                  type="checkbox"
+                  required={f.required}
+                  aria-invalid={!!err}
+                  aria-describedby={describedBy}
+                  className="mt-1 h-5 w-5 accent-signal"
+                />
                 <span>{consentText || f.label}</span>
               </label>
-              {err ? <p id={`${id}-error`} className="mt-1 text-step--1 font-semibold text-danger">{err}</p> : null}
+              {err ? (
+                <p id={`${id}-error`} className="mt-1 text-step--1 font-semibold text-danger">
+                  {err}
+                </p>
+              ) : null}
             </div>
           )
         }
@@ -161,9 +239,27 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
           <div key={f.name} className={span}>
             <label htmlFor={id}>{label}</label>
             {f.name === 'message' ? (
-              <textarea id={id} name={f.name} rows={5} required={f.required} maxLength={4000} placeholder={f.placeholder ?? undefined} aria-invalid={!!err} aria-describedby={describedBy} className={base} />
+              <textarea
+                id={id}
+                name={f.name}
+                rows={5}
+                required={f.required}
+                maxLength={4000}
+                placeholder={f.placeholder ?? undefined}
+                aria-invalid={!!err}
+                aria-describedby={describedBy}
+                className={base}
+              />
             ) : f.name === 'service' || f.name === 'budget' || f.name === 'timeline' ? (
-              <select id={id} name={f.name} required={f.required} aria-invalid={!!err} aria-describedby={describedBy} className={base} defaultValue={f.name === 'service' ? (defaultService ?? '') : ''}>
+              <select
+                id={id}
+                name={f.name}
+                required={f.required}
+                aria-invalid={!!err}
+                aria-describedby={describedBy}
+                className={base}
+                defaultValue={f.name === 'service' ? (defaultService ?? '') : ''}
+              >
                 <option value="">Select…</option>
                 {(f.name === 'service' ? serviceOptions : (f.options ?? [])).map((o) => (
                   <option key={o} value={o}>
@@ -185,7 +281,11 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
                 className={base}
               />
             )}
-            {err ? <p id={`${id}-error`} className="mt-1 text-step--1 font-semibold text-danger">{err}</p> : null}
+            {err ? (
+              <p id={`${id}-error`} className="mt-1 text-step--1 font-semibold text-danger">
+                {err}
+              </p>
+            ) : null}
           </div>
         )
       })}
@@ -197,7 +297,15 @@ export function EnquiryFormClient({ formKey, fields, services, submitLabel, cons
         </label>
       </div>
       <div className="col-span-2">
-        <button type="submit" className="btn btn-primary" disabled={status === 'submitting'} aria-disabled={status === 'submitting'}>
+        <Turnstile ref={turnstile} />
+      </div>
+      <div className="col-span-2">
+        <button
+          type="submit"
+          className="btn btn-primary"
+          disabled={status === 'submitting'}
+          aria-disabled={status === 'submitting'}
+        >
           {status === 'submitting' ? 'Sending…' : submitLabel}
         </button>
       </div>

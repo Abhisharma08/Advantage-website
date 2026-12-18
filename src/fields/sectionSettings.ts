@@ -1,6 +1,6 @@
 import type { Field } from 'payload'
 
-/** Shared, design-token-limited section settings for every block (master prompt §7). */
+/** Shared, design-token-limited section settings for every block. */
 export const sectionSettings: Field = {
   name: 'settings',
   type: 'group',
@@ -16,7 +16,9 @@ export const sectionSettings: Field = {
           type: 'text',
           label: 'Anchor ID (optional)',
           validate: (v: unknown) =>
-            !v || (typeof v === 'string' && /^[a-z][a-z0-9-]{1,48}$/.test(v)) ? true : 'Lowercase letters, numbers and dashes, starting with a letter',
+            !v || (typeof v === 'string' && /^[a-z][a-z0-9-]{1,48}$/.test(v))
+              ? true
+              : 'Lowercase letters, numbers and dashes, starting with a letter',
           admin: { width: '33%', description: 'Lets you link to #this-section' },
         },
         {

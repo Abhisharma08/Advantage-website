@@ -1,6 +1,14 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, contentStaff, fieldStaff, publishers, readApprovedOrStaff } from '@/access'
+import {
+  anyone,
+  contentStaff,
+  fieldPublishers,
+  fieldStaff,
+  publishers,
+  readApprovedOrStaff,
+} from '@/access'
+import { resetApprovalOnNonPublisherChange } from '@/hooks/publishGuard'
 import { simpleEditor } from '@/fields/richText'
 import { validateUrl } from '@/fields/link'
 import { sourceField } from '@/fields/source'
@@ -23,14 +31,21 @@ const approvalStatus = {
     { label: 'Approved for publication', value: 'approved' },
     { label: 'Rejected (hidden)', value: 'rejected' },
   ],
-  access: { update: ({ req }: { req: { user: unknown } }) => Boolean((req.user as { roles?: string[] } | null)?.roles?.some((r) => r === 'admin' || r === 'editor')) },
-  admin: { position: 'sidebar' as const, description: 'Only approved records are publicly visible.' },
+  access: { create: fieldPublishers, update: fieldPublishers },
+  admin: {
+    position: 'sidebar' as const,
+    description: 'Only approved records are publicly visible.',
+  },
 }
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
   labels: { singular: 'Category', plural: 'Categories' },
-  admin: { group: ADMIN_GROUPS.content, useAsTitle: 'title', defaultColumns: ['title', 'type', 'key', 'order'] },
+  admin: {
+    group: ADMIN_GROUPS.content,
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'type', 'key', 'order'],
+  },
   access: { read: anyone, create: publishers, update: publishers, delete: publishers },
   hooks: { afterChange: [bust] },
   fields: [
@@ -55,17 +70,41 @@ export const Categories: CollectionConfig = {
 export const Clients: CollectionConfig = {
   slug: 'clients',
   labels: { singular: 'Client', plural: 'Clients' },
-  admin: { group: ADMIN_GROUPS.content, useAsTitle: 'name', defaultColumns: ['name', 'approvalStatus', 'featured', 'order'] },
-  access: { read: readApprovedOrStaff, create: contentStaff, update: contentStaff, delete: publishers },
+  admin: {
+    group: ADMIN_GROUPS.content,
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'approvalStatus', 'featured', 'order'],
+  },
+  access: {
+    read: readApprovedOrStaff,
+    create: contentStaff,
+    update: contentStaff,
+    delete: publishers,
+  },
   defaultSort: 'order',
-  hooks: { afterChange: [bust] },
+  hooks: { beforeChange: [resetApprovalOnNonPublisherChange], afterChange: [bust] },
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'logo', type: 'upload', relationTo: 'media' },
-    { name: 'website', type: 'text', validate: (v: unknown) => (v ? validateUrl(v) : true), admin: { description: 'Verified official website (optional).' } },
-    { name: 'industry', type: 'relationship', relationTo: 'categories', filterOptions: { type: { equals: 'industry' } } },
+    {
+      name: 'website',
+      type: 'text',
+      validate: (v: unknown) => (v ? validateUrl(v) : true),
+      admin: { description: 'Verified official website (optional).' },
+    },
+    {
+      name: 'industry',
+      type: 'relationship',
+      relationTo: 'categories',
+      filterOptions: { type: { equals: 'industry' } },
+    },
     approvalStatus,
-    { name: 'usageNotes', type: 'textarea', label: 'Logo usage permission notes', access: { read: fieldStaff } },
+    {
+      name: 'usageNotes',
+      type: 'textarea',
+      label: 'Logo usage permission notes',
+      access: { read: fieldStaff },
+    },
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
     sourceField,
@@ -75,10 +114,19 @@ export const Clients: CollectionConfig = {
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   labels: { singular: 'Testimonial', plural: 'Testimonials' },
-  admin: { group: ADMIN_GROUPS.content, useAsTitle: 'attributionName', defaultColumns: ['attributionName', 'company', 'approvalStatus'] },
-  access: { read: readApprovedOrStaff, create: contentStaff, update: contentStaff, delete: publishers },
+  admin: {
+    group: ADMIN_GROUPS.content,
+    useAsTitle: 'attributionName',
+    defaultColumns: ['attributionName', 'company', 'approvalStatus'],
+  },
+  access: {
+    read: readApprovedOrStaff,
+    create: contentStaff,
+    update: contentStaff,
+    delete: publishers,
+  },
   defaultSort: 'order',
-  hooks: { afterChange: [bust] },
+  hooks: { beforeChange: [resetApprovalOnNonPublisherChange], afterChange: [bust] },
   fields: [
     { name: 'quote', type: 'textarea', required: true },
     { name: 'attributionName', type: 'text', required: true },
@@ -86,7 +134,12 @@ export const Testimonials: CollectionConfig = {
     { name: 'role', type: 'text', admin: { description: 'Only if verified.' } },
     { name: 'client', type: 'relationship', relationTo: 'clients' },
     { name: 'relatedService', type: 'relationship', relationTo: 'services' },
-    { name: 'evidence', type: 'textarea', label: 'Source / evidence of consent', access: { read: fieldStaff } },
+    {
+      name: 'evidence',
+      type: 'textarea',
+      label: 'Source / evidence of consent',
+      access: { read: fieldStaff },
+    },
     approvalStatus,
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
     sourceField,
@@ -96,10 +149,19 @@ export const Testimonials: CollectionConfig = {
 export const Team: CollectionConfig = {
   slug: 'team',
   labels: { singular: 'Team member', plural: 'Team' },
-  admin: { group: ADMIN_GROUPS.content, useAsTitle: 'name', defaultColumns: ['name', 'position', 'approvalStatus', 'order'] },
-  access: { read: readApprovedOrStaff, create: contentStaff, update: contentStaff, delete: publishers },
+  admin: {
+    group: ADMIN_GROUPS.content,
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'position', 'approvalStatus', 'order'],
+  },
+  access: {
+    read: readApprovedOrStaff,
+    create: contentStaff,
+    update: contentStaff,
+    delete: publishers,
+  },
   defaultSort: 'order',
-  hooks: { afterChange: [bust] },
+  hooks: { beforeChange: [resetApprovalOnNonPublisherChange], afterChange: [bust] },
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'position', type: 'text' },
@@ -109,7 +171,14 @@ export const Team: CollectionConfig = {
       name: 'socialLinks',
       type: 'array',
       fields: [
-        { name: 'platform', type: 'select', options: ['linkedin', 'instagram', 'x', 'facebook', 'website'].map((v) => ({ label: v, value: v })) },
+        {
+          name: 'platform',
+          type: 'select',
+          options: ['linkedin', 'instagram', 'x', 'facebook', 'website'].map((v) => ({
+            label: v,
+            value: v,
+          })),
+        },
         { name: 'url', type: 'text', required: true, validate: validateUrl },
       ],
     },

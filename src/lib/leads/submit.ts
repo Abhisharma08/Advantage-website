@@ -1,25 +1,30 @@
 /**
- * Enquiry submission service (master prompt §12):
+ * Enquiry submission service:
  * validate against the form definition → anti-spam → persist the lead (durable) →
  * enqueue delivery jobs (outbox) → respond. Delivery never blocks persistence.
  */
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 
 import type { Payload } from 'payload'
 import { z } from 'zod'
 
 import { FIELD_SCHEMAS, submissionEnvelope, UTM_KEYS, type FormFieldName } from '@/lib/forms/schema'
+import { hashIdentifier } from '@/lib/hash'
 import { canonicalizePath } from '@/lib/routing/normalize'
 
 export type SubmitResult =
   | { ok: true; leadId: string; duplicate: boolean; confirmation: unknown }
-  | { ok: false; status: number; error: string; fieldErrors?: Record<string, string>; category: 'validation' | 'spam' | 'notFound' | 'server' }
+  | {
+      ok: false
+      status: number
+      error: string
+      fieldErrors?: Record<string, string>
+      category: 'validation' | 'spam' | 'notFound' | 'server'
+    }
 
 const MIN_FILL_MS = 2500
 
-export function hashIdentifier(value: string): string {
-  return createHash('sha256').update(`${process.env.PAYLOAD_SECRET ?? ''}:${value}`).digest('hex').slice(0, 32)
-}
+export { hashIdentifier }
 
 async function verifyTurnstile(token: string | undefined): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY
@@ -38,11 +43,19 @@ async function verifyTurnstile(token: string | undefined): Promise<boolean> {
   }
 }
 
-export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.now()): Promise<SubmitResult> {
+export async function submitEnquiry(
+  payload: Payload,
+  raw: unknown,
+  now = Date.now(),
+): Promise<SubmitResult> {
   const envelope = submissionEnvelope.safeParse(raw)
   if (!envelope.success) {
     // Honeypot filled or malformed envelope: reject without detail.
-    const honeypot = typeof raw === 'object' && raw !== null && 'website' in raw && (raw as { website?: unknown }).website
+    const honeypot =
+      typeof raw === 'object' &&
+      raw !== null &&
+      'website' in raw &&
+      (raw as { website?: unknown }).website
     return honeypot
       ? { ok: false, status: 400, error: 'Submission rejected.', category: 'spam' }
       : { ok: false, status: 400, error: 'Invalid submission.', category: 'validation' }
@@ -67,9 +80,15 @@ export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.n
     let value = input.data[name]
     if (name === 'consent') value = value === true || value === 'true' || value === 'on'
     if (typeof value === 'string') value = value.trim()
-    const empty = value === undefined || value === null || value === '' || (name === 'consent' && value === false)
+    const empty =
+      value === undefined ||
+      value === null ||
+      value === '' ||
+      (name === 'consent' && value === false)
     if (empty) {
-      if (def.required) fieldErrors[name] = name === 'consent' ? 'Please confirm consent to be contacted' : `${def.label} is required`
+      if (def.required)
+        fieldErrors[name] =
+          name === 'consent' ? 'Please confirm consent to be contacted' : `${def.label} is required`
       continue
     }
     const parsed = (FIELD_SCHEMAS[name] as z.ZodType<string | boolean>).safeParse(value)
@@ -92,25 +111,48 @@ export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.n
     const allowed = (form.services ?? []).map((s) => (typeof s === 'object' ? s.id : s))
     const svc = await payload.find({
       collection: 'services',
-      where: { and: [{ title: { equals: values.service } }, { _status: { equals: 'published' } }, ...(allowed.length ? [{ id: { in: allowed } }] : [])] },
+      where: {
+        and: [
+          { title: { equals: values.service } },
+          { _status: { equals: 'published' } },
+          ...(allowed.length ? [{ id: { in: allowed } }] : []),
+        ],
+      },
       limit: 1,
       depth: 0,
       overrideAccess: true,
       select: { title: true },
     })
     if (svc.docs[0]) serviceId = svc.docs[0].id as number
-    else if (values.service !== 'Other / not sure') fieldErrors.service = 'Choose a service from the list'
+    else if (values.service !== 'Other / not sure')
+      fieldErrors.service = 'Choose a service from the list'
   }
 
   if (Object.keys(fieldErrors).length) {
-    return { ok: false, status: 422, error: 'Please correct the highlighted fields.', fieldErrors, category: 'validation' }
+    return {
+      ok: false,
+      status: 422,
+      error: 'Please correct the highlighted fields.',
+      fieldErrors,
+      category: 'validation',
+    }
   }
   // Anti-spam checks run after field validation so people always see what to fix first.
-  if (input.startedAt && now - input.startedAt < MIN_FILL_MS) {
-    return { ok: false, status: 400, error: 'This was sent too quickly to be checked. Wait a moment and send it again.', category: 'spam' }
+  if (now - input.startedAt < MIN_FILL_MS) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'This was sent too quickly to be checked. Wait a moment and send it again.',
+      category: 'spam',
+    }
   }
   if (!(await verifyTurnstile(input.turnstileToken))) {
-    return { ok: false, status: 400, error: 'Complete the verification check, then send again.', category: 'spam' }
+    return {
+      ok: false,
+      status: 400,
+      error: 'Complete the verification check, then send again.',
+      category: 'spam',
+    }
   }
 
   const dedupeKey = hashIdentifier(`${input.formKey}:${input.idempotencyKey}`)
@@ -123,7 +165,12 @@ export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.n
     select: { leadId: true },
   })
   if (existing.docs[0]) {
-    return { ok: true, leadId: existing.docs[0].leadId as string, duplicate: true, confirmation: form.confirmationMessage }
+    return {
+      ok: true,
+      leadId: existing.docs[0].leadId as string,
+      duplicate: true,
+      confirmation: form.confirmationMessage,
+    }
   }
 
   let sourcePath: string | undefined
@@ -134,18 +181,26 @@ export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.n
   }
   let referrer: string | undefined
   try {
-    referrer = input.referrer ? new URL(input.referrer).origin + new URL(input.referrer).pathname : undefined
+    referrer = input.referrer
+      ? new URL(input.referrer).origin + new URL(input.referrer).pathname
+      : undefined
   } catch {
     referrer = undefined
   }
   const utm = Object.fromEntries(
-    UTM_KEYS.map((k) => [k.replace('utm_', ''), input.utm?.[k]?.replace(/[^\w\-. ]/g, '').slice(0, 100) || undefined]),
+    UTM_KEYS.map((k) => [
+      k.replace('utm_', ''),
+      input.utm?.[k]?.replace(/[^\w\-. ]/g, '').slice(0, 100) || undefined,
+    ]),
   )
 
   const leadId = `ADV-${new Date(now).toISOString().slice(0, 10).replace(/-/g, '')}-${randomUUID().slice(0, 8).toUpperCase()}`
   const channels: Array<'email' | 'webhook'> = []
-  const routing = (form as { routing?: { emailRecipients?: Array<{ email: string }>; webhookEnabled?: boolean } }).routing
-  if (process.env.LEAD_EMAIL_ENABLED === 'true' && routing?.emailRecipients?.length) channels.push('email')
+  const routing = (
+    form as { routing?: { emailRecipients?: Array<{ email: string }>; webhookEnabled?: boolean } }
+  ).routing
+  if (process.env.LEAD_EMAIL_ENABLED === 'true' && routing?.emailRecipients?.length)
+    channels.push('email')
   if (routing?.webhookEnabled && process.env.LEAD_WEBHOOK_URL) channels.push('webhook')
 
   try {
@@ -200,9 +255,23 @@ export async function submitEnquiry(payload: Payload, raw: unknown, now = Date.n
       overrideAccess: true,
       select: { leadId: true },
     })
-    if (again.docs[0]) return { ok: true, leadId: again.docs[0].leadId as string, duplicate: true, confirmation: form.confirmationMessage }
-    payload.logger.error({ msg: 'Lead persistence failed', err: err instanceof Error ? err.message : 'unknown' })
-    return { ok: false, status: 500, error: 'We could not save your enquiry. Please try again or contact us directly.', category: 'server' }
+    if (again.docs[0])
+      return {
+        ok: true,
+        leadId: again.docs[0].leadId as string,
+        duplicate: true,
+        confirmation: form.confirmationMessage,
+      }
+    payload.logger.error({
+      msg: 'Lead persistence failed',
+      err: err instanceof Error ? err.message : 'unknown',
+    })
+    return {
+      ok: false,
+      status: 500,
+      error: 'We could not save your enquiry. Please try again or contact us directly.',
+      category: 'server',
+    }
   }
 
   return { ok: true, leadId, duplicate: false, confirmation: form.confirmationMessage }

@@ -7,9 +7,20 @@ import { encodePathForUrl } from '@/lib/routing/normalize'
 type LinkLike = Partial<CMSLinkType> & { appearance?: ButtonLink['appearance'] }
 
 /** Resolves a CMS link group to an href; returns null when the reference is missing or unpublished. */
+/**
+ * Allows site-relative paths, in-page anchors and http(s)/mailto/tel URLs. Anything else (for example
+ * `javascript:` stored in a draft, where field validation does not run) renders as no link.
+ */
+export function safeHref(url: string | null | undefined): string | null {
+  const value = url?.trim()
+  if (!value) return null
+  if (/^(\/(?!\/)|#|\?)/.test(value)) return value
+  return /^(https?:|mailto:|tel:)/i.test(value) ? value : null
+}
+
 export function resolveHref(link: LinkLike | null | undefined): string | null {
   if (!link) return null
-  if (link.type === 'custom') return link.url?.trim() || null
+  if (link.type === 'custom') return safeHref(link.url)
   const ref = link.reference
   if (!ref || typeof ref.value !== 'object' || ref.value === null) return null
   const path = (ref.value as { path?: string | null; _status?: string | null }).path
@@ -34,7 +45,16 @@ export function CMSLink({ link, className, children, appearance, ...rest }: Prop
   const label = children ?? link?.label
   if (!href || !label) return null
   const look = appearance ?? link?.appearance ?? 'plain'
-  const cls = [look === 'primary' ? 'btn btn-primary' : look === 'secondary' ? 'btn btn-secondary' : look === 'text' ? 'link-text' : '', className]
+  const cls = [
+    look === 'primary'
+      ? 'btn btn-primary'
+      : look === 'secondary'
+        ? 'btn btn-secondary'
+        : look === 'text'
+          ? 'link-text'
+          : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ')
   const newTab = Boolean(link?.newTab)
@@ -44,16 +64,31 @@ export function CMSLink({ link, className, children, appearance, ...rest }: Prop
   else if (href.toLowerCase().endsWith('.pdf')) trackAttrs['data-track'] = 'download_profile'
   if (rest['data-cta-location']) trackAttrs['data-cta-location'] = rest['data-cta-location']
 
-  if (isExternal(href) || href.startsWith('mailto:') || href.startsWith('tel:') || href.endsWith('.pdf')) {
+  if (
+    isExternal(href) ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:') ||
+    href.endsWith('.pdf')
+  ) {
     return (
-      <a href={href} className={cls} {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...trackAttrs}>
+      <a
+        href={href}
+        className={cls}
+        {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        {...trackAttrs}
+      >
         {label}
         {newTab ? <span className="sr-only"> (opens in a new tab)</span> : null}
       </a>
     )
   }
   return (
-    <Link href={href} className={cls} {...(newTab ? { target: '_blank', rel: 'noopener' } : {})} {...trackAttrs}>
+    <Link
+      href={href}
+      className={cls}
+      {...(newTab ? { target: '_blank', rel: 'noopener' } : {})}
+      {...trackAttrs}
+    >
       {label}
     </Link>
   )

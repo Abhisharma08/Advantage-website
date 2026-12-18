@@ -1,8 +1,18 @@
 import type { CollectionConfig } from 'payload'
 
-import { contentStaff, createContent, publishers, readPublishedOrStaff, updateContent } from '@/access'
+import {
+  createContent,
+  publishers,
+  readPublishedOrStaff,
+  readVersionsContent,
+  updateContent,
+} from '@/access'
 import { type RouteStrategy } from '@/fields/route'
-import { preventUnauthorisedPublish, preventUnauthorisedUnpublish, setCreatedBy } from '@/hooks/publishGuard'
+import {
+  preventUnauthorisedPublish,
+  preventUnauthorisedUnpublish,
+  setCreatedBy,
+} from '@/hooks/publishGuard'
 import { computePath, releaseRoute, syncRoute, type RoutedCollection } from '@/hooks/routes'
 import { getServerSideURL } from '@/lib/url'
 
@@ -24,7 +34,10 @@ export function previewUrl(collection: RoutedCollection) {
 }
 
 /** Common config for draft-enabled, routed content collections. */
-export function routedCollectionBase(slug: RoutedCollection, strategy: RouteStrategy): Pick<CollectionConfig, 'access' | 'hooks' | 'versions'> & {
+export function routedCollectionBase(
+  slug: RoutedCollection,
+  strategy: RouteStrategy,
+): Pick<CollectionConfig, 'access' | 'hooks' | 'versions'> & {
   admin: NonNullable<CollectionConfig['admin']>
 } {
   return {
@@ -33,7 +46,7 @@ export function routedCollectionBase(slug: RoutedCollection, strategy: RouteStra
       create: createContent,
       update: updateContent,
       delete: publishers,
-      readVersions: contentStaff,
+      readVersions: readVersionsContent,
     },
     admin: {
       group: ADMIN_GROUPS.content,

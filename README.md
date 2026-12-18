@@ -51,7 +51,6 @@ Steps 1–3 are only needed to refresh the source capture; the committed `data/s
 | `pnpm test:int` | Unit + integration tests against the real PostgreSQL **test** database (`TEST_DATABASE_URL`) |
 | `pnpm test:e2e` | Playwright (desktop + mobile) incl. axe accessibility scans; set `E2E_BASE_URL` to test a running build |
 | `pnpm test` | Both of the above |
-| `pnpm qa:source-screenshots` | Full-page screenshots of every live-site page (design reference) → `data/source/screenshots/` (git-ignored) |
 | `pnpm test:lighthouse [url]` | Lighthouse lab runs (mobile + desktop) per template → `data/reports/lighthouse.md` |
 | `pnpm generate:types` / `generate:importmap` | Regenerate `src/payload-types.ts` / admin import map after schema changes |
 | `pnpm migration:create <name>` / `migration:run` / `migration:status` | Payload database migrations (`src/migrations`, committed) |

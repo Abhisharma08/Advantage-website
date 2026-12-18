@@ -115,7 +115,7 @@
   .route-rule {
     display: none;
   }
-  /* Small green label above headings (as on the live site's “ABOUT US”). */
+  /* Small green label above headings. */
   .eyebrow {
     display: block;
     margin-bottom: 0.75rem;
@@ -273,9 +273,9 @@
     color: var(--color-route);
   }
 
-  /* data-dark-hero is only set by the page banner and full-bleed hero components, which always
-     open a page. Fixed header that sits transparently over a dark banner/hero at the top of the page
-     (like the live site) and turns solid white once the page scrolls. */
+  /* Fixed header: transparent over a dark banner/hero at the top of the page, solid white once the
+     page scrolls. data-dark-hero is only set by the page banner and hero components, which always
+     open a page. */
   .site-header {
     position: fixed;
     inset: 0 0 auto 0;
@@ -344,7 +344,7 @@
 }
 
 @layer components {
-  /* Chevron on “more” style pill buttons (as on the live site). */
+  /* Chevron on “more” style pill buttons. */
   .btn-more::after {
     content: '';
     width: 0.45em;
@@ -361,7 +361,7 @@
 }
 
 @layer components {
-  /* Content-section lists render as green-tick checklists (live-site style); long lists flow
+  /* Content-section lists render as green-tick checklists; long lists flow
      into columns. Article bodies keep ordinary bullets. */
   .checklist ul {
     list-style: none;

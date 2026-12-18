@@ -20,7 +20,9 @@ Nothing here is automated. Each line needs a named approver and date.
 ## Permissions & security
 - [ ] Named administrator(s), editors, authors, sales users created; test accounts removed
 - [ ] `PAYLOAD_SECRET`, `REVALIDATE_SECRET`, DB and S3 credentials unique to production, stored in a secret manager
-- [ ] CSP reviewed in report-only mode, then `CSP_ENFORCE=true`
+- [ ] Reverse proxy overwrites `X-Forwarded-For` with the client address; `TRUST_PROXY=true` and `TRUST_PROXY_HOPS` set
+- [ ] Turnstile keys set (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`); a test enquiry succeeds
+- [ ] Browser console on home, a service page, an article and the contact page shows no CSP violations
 - [ ] `/admin` access restricted at the proxy (IP allowlist/SSO) if required
 
 ## Integrations

@@ -18,7 +18,7 @@ import {
 import { validateUrl } from './link'
 
 /**
- * Restricted Lexical editor (master prompt §7): headings H2–H4, paragraphs, lists, links,
+ * Restricted Lexical editor: headings H2–H4, paragraphs, lists, links,
  * images (from the media library), quotes, rules (tables: use the Comparison table block). No raw HTML, code or embeds.
  */
 export const contentEditor = lexicalEditor({
@@ -37,7 +37,10 @@ export const contentEditor = lexicalEditor({
       fields: ({ defaultFields }) =>
         defaultFields.map((f) =>
           'name' in f && f.name === 'url'
-            ? ({ ...f, validate: (value: unknown) => (value ? validateUrl(value) : true) } as typeof f)
+            ? ({
+                ...f,
+                validate: (value: unknown) => (value ? validateUrl(value) : true),
+              } as typeof f)
             : f,
         ),
     }),

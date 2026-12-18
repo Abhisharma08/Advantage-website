@@ -30,9 +30,9 @@ The dashboard shows drafts awaiting review, recently updated articles and (for a
 
 ## Page banners
 
-Inner pages open with a photo banner behind the title (as on the previous site). Pages use a **Hero** section with the **Banner** variant; services, articles and case studies use the **Banner image** field in the sidebar. If no banner is set, the **Default banner** from Site settings → Identity is used. Choose wide, dark-enough photos — the title is white.
+Inner pages open with a photo banner behind the title. Pages use a **Hero** section with the **Banner** variant; services, articles and case studies use the **Banner image** field in the sidebar. If no banner is set, the **Default banner** from Site settings → Identity is used. Choose wide, dark-enough photos — the title is white.
 
-## Section styles (live-site layouts)
+## Section styles
 
 - **Feature list → Style**: *Grid of cards*; *List* (icon beside title, e.g. service pages); *Green panel* (e.g. “Our brand activation strategies”); *Tinted cards beside the intro* (About → Mission / Vision); *Cards with green edge beside a photo* (About → Our Story). Each has an optional green **Eyebrow** label.
 - **Text & image → Side panel**: leave the photo empty and fill the side panel to show a tinted checklist box instead.

@@ -17,7 +17,7 @@ Visitors ─▶ CDN / reverse proxy (TLS, HTTP→HTTPS, caching of /_next/static
 ## 2. Environment
 
 Copy `.env.example`; set per environment (never reuse staging secrets in production):
-`NEXT_PUBLIC_SERVER_URL=https://advanintegrated.in`, `PAYLOAD_SECRET` (32+ random), `REVALIDATE_SECRET`, `DATABASE_URL` (TLS), `S3_*` + `S3_PUBLIC_URL`, `SMTP_*`, `LEAD_EMAIL_ENABLED`, `LEAD_WEBHOOK_URL/SECRET`, `TRUST_PROXY=true` (behind your proxy), `SITE_ALLOW_INDEXING=true` (**production only**), `CSP_ENFORCE` (after report-only review).
+`NEXT_PUBLIC_SERVER_URL=https://advanintegrated.in`, `PAYLOAD_SECRET` (32+ random), `REVALIDATE_SECRET`, `DATABASE_URL` (TLS), `S3_*` + `S3_PUBLIC_URL`, `SMTP_*`, `LEAD_EMAIL_ENABLED`, `LEAD_WEBHOOK_URL/SECRET`, `TRUST_PROXY=true` + `TRUST_PROXY_HOPS` (behind your proxy — required for per-visitor rate limits), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY` (bot check on enquiry forms), `SITE_ALLOW_INDEXING=true` (**production only**).
 
 ## 3. Build & release *(untested against real infrastructure)*
 
@@ -68,3 +68,12 @@ Verified locally: `docker build` with DB secrets, container health `healthy`, us
 ## 8. Restart policy & scaling
 
 `restart: unless-stopped` (Compose) / equivalent orchestrator policy; health check `/healthz` every 15 s. Scale horizontally only after moving rate limiting to a shared store and pinning the job runner to one instance.
+
+## 9. Security controls
+
+- **Roles** (enforced server-side for REST, GraphQL and the Local API): admin — everything; editor — create, edit and publish content; author — drafts only, may change published content only as a draft, edits only their own documents and uploads, sees version history of their own documents only, and any edit to a client/testimonial/team record returns it to *pending*; sales — leads only.
+- **Sign-in**: 5 failed attempts lock an account for 15 minutes (the response does not reveal whether an account exists); deactivated accounts cannot sign in; with `TRUST_PROXY=true`, at most `LOGIN_RATE_LIMIT` (20) sign-ins and 5 password-reset requests per address per 15 minutes; 3 reset emails per account per hour.
+- **Enquiry form**: same-origin JSON only, 32 KB limit, honeypot, minimum fill time, Turnstile when configured; `ENQUIRY_RATE_LIMIT` (5) per address and `ENQUIRY_GLOBAL_RATE_LIMIT` (60) site-wide per 10 minutes. Without `TRUST_PROXY=true` only the site-wide limit applies.
+- **Content-Security-Policy**: enforced. Public pages use a per-request nonce with `'strict-dynamic'` (no inline scripts without the nonce); the admin, API and internal routes use a fixed policy. Adding a third-party script to the site requires adding its host to `src/lib/security/csp.ts`.
+- **Rate limits are in memory** (one Node instance). When running several instances, move them to a shared store such as Redis.
+- **Dependencies**: run `pnpm audit` before each release.

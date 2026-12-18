@@ -1,7 +1,17 @@
 import { z } from 'zod'
 
-/** Safe, pre-defined enquiry fields (master prompt §12). Editors choose from these only. */
-export const ALLOWED_FORM_FIELDS = ['name', 'company', 'email', 'phone', 'service', 'budget', 'timeline', 'message', 'consent'] as const
+/** Safe, pre-defined enquiry fields. Editors choose from these only. */
+export const ALLOWED_FORM_FIELDS = [
+  'name',
+  'company',
+  'email',
+  'phone',
+  'service',
+  'budget',
+  'timeline',
+  'message',
+  'consent',
+] as const
 export type FormFieldName = (typeof ALLOWED_FORM_FIELDS)[number]
 
 const text = (max: number) =>
@@ -28,15 +38,24 @@ export const FIELD_SCHEMAS: Record<FormFieldName, z.ZodType<string | boolean | u
   consent: z.boolean(),
 }
 
-export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const
+export const UTM_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+] as const
 
 export const submissionEnvelope = z.object({
   formKey: z.string().trim().min(1).max(80),
-  idempotencyKey: z.string().trim().regex(/^[A-Za-z0-9-]{16,64}$/),
+  idempotencyKey: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9-]{16,64}$/),
   data: z.record(z.string(), z.unknown()),
   // anti-spam
   website: z.string().max(0).optional().or(z.literal('')), // honeypot — must stay empty
-  startedAt: z.number().int().optional(),
+  startedAt: z.number().int().positive(), // set when the form is shown; fast or missing = automated
   // attribution (no PII)
   sourcePath: z.string().max(300).optional(),
   referrer: z.string().max(500).optional(),

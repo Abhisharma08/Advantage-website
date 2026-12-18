@@ -7,16 +7,42 @@ import { isMediaDoc, Media } from './Media'
 
 export function formatDate(iso?: string | null) {
   if (!iso) return null
-  return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(iso))
+  return new Intl.DateTimeFormat('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  }).format(new Date(iso))
 }
 
-export function PostCard({ post, headingLevel = 3 }: { post: Pick<Post, 'title' | 'path' | 'excerpt' | 'coverImage' | 'publishedAt' | 'displayType' | 'categories' | 'client'>; headingLevel?: 2 | 3 }) {
+export function PostCard({
+  post,
+  headingLevel = 3,
+}: {
+  post: Pick<
+    Post,
+    | 'title'
+    | 'path'
+    | 'excerpt'
+    | 'coverImage'
+    | 'publishedAt'
+    | 'displayType'
+    | 'categories'
+    | 'client'
+  >
+  headingLevel?: 2 | 3
+}) {
   const H = headingLevel === 2 ? 'h2' : 'h3'
   const href = encodePathForUrl(post.path ?? '/')
   return (
-    // Live-site blog card: image, navy title, green “Posted on” date, excerpt, Read More pill.
+    // Blog card: image, navy title, green “Posted on” date, excerpt, Read More pill.
     <article className="flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] bg-white shadow-[0_14px_36px_-22px_rgba(5,7,72,0.45)] ring-1 ring-rule">
-      <Media media={post.coverImage} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full object-cover" />
+      <Media
+        media={post.coverImage}
+        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+        size="card"
+        imgClassName="aspect-video h-auto w-full object-cover"
+      />
       <div className="flex flex-1 flex-col px-5 pt-5 pb-6">
         <H className="text-step-1 font-semibold leading-snug">
           <Link href={href} className="hover:text-signal hover:underline">
@@ -30,7 +56,11 @@ export function PostCard({ post, headingLevel = 3 }: { post: Pick<Post, 'title' 
         ) : null}
         {post.excerpt ? <p className="mt-2 line-clamp-3 text-body">{post.excerpt}</p> : null}
         <div className="mt-auto pt-5">
-          <Link href={href} className="btn btn-primary btn-more min-h-10 px-5 py-2 text-step--1" aria-label={`Read more: ${post.title}`}>
+          <Link
+            href={href}
+            className="btn btn-primary btn-more min-h-10 px-5 py-2 text-step--1"
+            aria-label={`Read more: ${post.title}`}
+          >
             Read More
           </Link>
         </div>
@@ -40,36 +70,76 @@ export function PostCard({ post, headingLevel = 3 }: { post: Pick<Post, 'title' 
 }
 
 /** Photo tile for a service (cover image, else banner); used on the services hub and service pages. */
-export function ServiceTile({ service, headingLevel = 3 }: { service: Pick<Service, 'title' | 'navigationLabel' | 'summary' | 'path' | 'coverImage' | 'bannerImage'>; headingLevel?: 2 | 3 }) {
-  const img = isMediaDoc(service.coverImage) && !service.coverImage.mimeType?.startsWith('video/') ? service.coverImage : service.bannerImage
+export function ServiceTile({
+  service,
+  headingLevel = 3,
+}: {
+  service: Pick<
+    Service,
+    'title' | 'navigationLabel' | 'summary' | 'path' | 'coverImage' | 'bannerImage'
+  >
+  headingLevel?: 2 | 3
+}) {
+  const img =
+    isMediaDoc(service.coverImage) && !service.coverImage.mimeType?.startsWith('video/')
+      ? service.coverImage
+      : service.bannerImage
   const H = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <article className="group relative">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-ink">
         {isMediaDoc(img) ? (
           <div className="absolute inset-0">
-            <Media media={img} fill sizes="(min-width: 1024px) 20rem, 50vw" size="card" className="h-full w-full" imgClassName="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" alt="" />
+            <Media
+              media={img}
+              fill
+              sizes="(min-width: 1024px) 20rem, 50vw"
+              size="card"
+              className="h-full w-full"
+              imgClassName="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+              alt=""
+            />
           </div>
         ) : null}
-        <div aria-hidden="true" className="absolute bottom-0 left-0 h-1.5 w-0 bg-route transition-[width] duration-300 group-hover:w-1/3 motion-reduce:transition-none" />
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 h-1.5 w-0 bg-route transition-[width] duration-300 group-hover:w-1/3 motion-reduce:transition-none"
+        />
       </div>
       <H className="mt-3 text-step-0 leading-snug sm:mt-4 sm:text-step-1">
-        <Link href={encodePathForUrl(service.path ?? '/')} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+        <Link
+          href={encodePathForUrl(service.path ?? '/')}
+          className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
+        >
           {service.navigationLabel || service.title}
         </Link>
       </H>
-      {service.summary ? <p className="mt-1 hidden text-body sm:line-clamp-2">{service.summary}</p> : null}
+      {service.summary ? (
+        <p className="mt-1 hidden text-body sm:line-clamp-2">{service.summary}</p>
+      ) : null}
     </article>
   )
 }
 
-export function ServiceRow({ service }: { service: Pick<Service, 'title' | 'navigationLabel' | 'summary' | 'path' | 'coverImage'> }) {
+export function ServiceRow({
+  service,
+}: {
+  service: Pick<Service, 'title' | 'navigationLabel' | 'summary' | 'path' | 'coverImage'>
+}) {
   return (
     <article className="group relative grid grid-cols-[5.5rem_1fr] gap-4 border-t border-rule py-5 sm:grid-cols-[8rem_1fr]">
-      <Media media={service.coverImage} sizes="128px" size="thumbnail" imgClassName="aspect-square h-auto w-full rounded-[var(--radius-sm)] object-cover" />
+      <Media
+        media={service.coverImage}
+        sizes="128px"
+        size="thumbnail"
+        imgClassName="aspect-square h-auto w-full rounded-[var(--radius-sm)] object-cover"
+      />
       <div>
         <h3 className="text-step-1">
-          <Link href={encodePathForUrl(service.path ?? '/')} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+          <Link
+            href={encodePathForUrl(service.path ?? '/')}
+            className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
+          >
             {service.navigationLabel || service.title}
           </Link>
         </h3>
@@ -90,7 +160,19 @@ export type WorkItem = {
   date?: string | null
 }
 
-export function workFromPost(p: Pick<Post, 'id' | 'title' | 'path' | 'excerpt' | 'coverImage' | 'client' | 'relatedServices' | 'publishedAt'>): WorkItem {
+export function workFromPost(
+  p: Pick<
+    Post,
+    | 'id'
+    | 'title'
+    | 'path'
+    | 'excerpt'
+    | 'coverImage'
+    | 'client'
+    | 'relatedServices'
+    | 'publishedAt'
+  >,
+): WorkItem {
   return {
     key: `posts:${p.id}`,
     title: p.title,
@@ -103,7 +185,19 @@ export function workFromPost(p: Pick<Post, 'id' | 'title' | 'path' | 'excerpt' |
   }
 }
 
-export function workFromCase(c: Pick<CaseStudy, 'id' | 'title' | 'path' | 'summary' | 'coverImage' | 'client' | 'relatedServices' | 'publishedAt'>): WorkItem {
+export function workFromCase(
+  c: Pick<
+    CaseStudy,
+    | 'id'
+    | 'title'
+    | 'path'
+    | 'summary'
+    | 'coverImage'
+    | 'client'
+    | 'relatedServices'
+    | 'publishedAt'
+  >,
+): WorkItem {
   return {
     key: `case-studies:${c.id}`,
     title: c.title,
@@ -121,15 +215,30 @@ export function WorkCard({ item, headingLevel = 3 }: { item: WorkItem; headingLe
   return (
     <article className="group relative">
       <div className="overflow-hidden rounded-[var(--radius-md)] bg-rule">
-        <Media media={item.cover as never} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" size="card" imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+        <Media
+          media={item.cover as never}
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+          size="card"
+          imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        />
       </div>
-      {item.clientName ? <p className="mt-4 text-step--1 font-semibold text-signal [.on-dark_&]:text-route">{item.clientName}</p> : null}
+      {item.clientName ? (
+        <p className="mt-4 text-step--1 font-semibold text-signal [.on-dark_&]:text-route">
+          {item.clientName}
+        </p>
+      ) : null}
       <H className="mt-1 text-step-1">
-        <Link href={encodePathForUrl(item.path)} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4" data-track="view_case_study">
+        <Link
+          href={encodePathForUrl(item.path)}
+          className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
+          data-track="view_case_study"
+        >
           {item.title}
         </Link>
       </H>
-      {item.summary ? <p className="mt-2 line-clamp-2 text-stone [.on-dark_&]:text-white/80">{item.summary}</p> : null}
+      {item.summary ? (
+        <p className="mt-2 line-clamp-2 text-stone [.on-dark_&]:text-white/80">{item.summary}</p>
+      ) : null}
     </article>
   )
 }

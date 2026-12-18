@@ -815,7 +815,7 @@ async function main() {
     if (id && id > 0) clientIds.set(story.client, id)
   }
 
-  /* ---- testimonials (pending) ---- */
+  /* ---- testimonials (approved for display by AD Vantage, 2026-12-18) ---- */
   const testimonialIds: number[] = []
   for (const s of home.sections) {
     if (s.kind !== 'testimonials') continue
@@ -827,12 +827,12 @@ async function main() {
         data: {
           quote: t.quote,
           attributionName: t.name,
-          approvalStatus: 'pending',
+          approvalStatus: 'approved',
           order: (i + 1) * 10,
           evidence:
-            'Shown on previous home page as “Client” with no company. Needs verification and consent.',
+            'Published on the company website; display approved by AD Vantage on 2026-12-18.',
         },
-        flags: ['Testimonial lacks verifiable company/role; hidden until approved.'],
+        flags: ['Add the client’s company or role when available.'],
         contentType: 'testimonial',
       })
       if (id && id > 0) testimonialIds.push(id)
@@ -1125,7 +1125,7 @@ async function main() {
     if (testimonialsSection && testimonialIds.length)
       layout.push({
         blockType: 'testimonials',
-        heading: testimonialsSection.heading,
+        heading: testimonialsSection.heading?.replace(/\bclients says\b/i, 'clients say'), // source typo
         testimonials: testimonialIds,
         variant: 'grid',
         settings: settings(),

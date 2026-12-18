@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T07:59:33.042Z",
+  "generatedAt": "2026-12-18T08:08:12.496Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -18,8 +18,7 @@
       "unchanged": 3
     },
     "services": {
-      "unchanged": 39,
-      "updated": 1
+      "unchanged": 40
     },
     "posts": {
       "unchanged": 40
@@ -28,7 +27,8 @@
       "updated": 1
     },
     "pages": {
-      "unchanged": 9
+      "updated": 1,
+      "unchanged": 8
     },
     "redirects": {
       "updated": 1
@@ -342,7 +342,7 @@
       "collection": "testimonials",
       "outcome": "unchanged",
       "flags": [
-        "Testimonial lacks verifiable company/role; hidden until approved."
+        "Add the client’s company or role when available."
       ]
     },
     {
@@ -350,7 +350,7 @@
       "collection": "testimonials",
       "outcome": "unchanged",
       "flags": [
-        "Testimonial lacks verifiable company/role; hidden until approved."
+        "Add the client’s company or role when available."
       ]
     },
     {
@@ -358,7 +358,7 @@
       "collection": "testimonials",
       "outcome": "unchanged",
       "flags": [
-        "Testimonial lacks verifiable company/role; hidden until approved."
+        "Add the client’s company or role when available."
       ]
     },
     {
@@ -621,7 +621,7 @@
     {
       "sourceKey": "/retail-branding-agency-in-india",
       "collection": "services",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Contains marketing superlatives (best/top/leading) — approve or soften.",
@@ -1017,7 +1017,7 @@
     {
       "sourceKey": "/",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Testimonials (Amar Mishra, Jyothi Jain, Aadesh Rawal) lack verifiable company/role; imported as pending approval.",
         "Home composed from source sections; section headings/ordering need approval.",

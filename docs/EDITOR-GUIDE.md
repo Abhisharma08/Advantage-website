@@ -51,6 +51,10 @@ Inner pages open with a photo banner behind the title. Pages use a **Hero** sect
 - The blog has a search box (`/blog?search=…`); search result views are not indexed by search engines.
 - Client logos show only for clients whose **Approval status** is *Approved*.
 
+## Hero video
+
+A hero can play a muted background video over its photo. **Video** is used on tablets and desktops (MP4, about 10 MB or less); **Video for phones** is an optional lighter, upright version (e.g. 412×640, about 4 MB). Without a phone version, phones show the photo. Visitors who prefer reduced motion or have data saver on always see the photo.
+
 ## Home page slider
 
 The home page Hero section uses the **Slider** variant. The hero's own fields are slide 1 (it carries the page H1). Open **Slider → Additional slides** to add, reorder (drag) or remove slides (up to 5 extra). Each slide needs a heading and a landscape photo at least 1600 px wide — set the focal point on the photo. Turn **Advance automatically** off to make the slider manual, or change **Seconds per slide**. Visitors can always pause, go back or pick a slide; auto-rotation stops while the slider is hovered or focused and never runs for people who prefer reduced motion. Any other page can use the Slider variant too.

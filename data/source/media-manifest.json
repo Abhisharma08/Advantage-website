@@ -2810,6 +2810,15 @@
       "mime": "video/mp4",
       "status": "ok",
       "alt": ""
+    },
+    "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4#phone": {
+      "url": "https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4#phone",
+      "file": "media/images/ad-vantage-promo-vdo.phone.mp4",
+      "sha256": "0ec6af2bd31d4ec68563eef66c62cb67b75bbcfaadd4e20ec059f5e3cbf078dc",
+      "bytes": 4547131,
+      "mime": "video/mp4",
+      "status": "ok",
+      "alt": "AD Vantage showreel: metro branding across Bengaluru (phone version)"
     }
   }
 }

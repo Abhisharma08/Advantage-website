@@ -18,6 +18,7 @@ type SlideProps = {
   intro?: string | null
   media?: HeroBlockType['media']
   video?: HeroBlockType['video']
+  videoPhone?: HeroBlockType['videoPhone']
   primaryCta?: CTA
   secondaryCta?: CTA
   priority: boolean
@@ -35,13 +36,17 @@ function FullBleedSlide({
   intro,
   media,
   video,
+  videoPhone,
   primaryCta,
   secondaryCta,
   priority,
   reserveControls,
   centred,
 }: SlideProps & { centred?: boolean }) {
-  const videoDoc = isMediaDoc(video) && video.mimeType?.startsWith('video/') ? video : null
+  const asVideo = (v: unknown) =>
+    isMediaDoc(v) && v.mimeType?.startsWith('video/') && v.url ? v : null
+  const videoDoc = asVideo(video)
+  const phoneDoc = asVideo(videoPhone)
   return (
     <div className="on-dark relative isolate flex h-full min-h-[34rem] flex-col overflow-hidden bg-night text-white sm:min-h-[min(88vh,48rem)]">
       <div className="absolute inset-0 -z-20">
@@ -55,8 +60,11 @@ function FullBleedSlide({
             className="h-full w-full"
           />
         ) : null}
-        {videoDoc?.url ? (
-          <HeroVideoClient src={mediaSrc(videoDoc.url)} type={videoDoc.mimeType ?? 'video/mp4'} />
+        {videoDoc || phoneDoc ? (
+          <HeroVideoClient
+            wide={videoDoc ? mediaSrc(videoDoc.url) : null}
+            phone={phoneDoc ? mediaSrc(phoneDoc.url) : null}
+          />
         ) : null}
       </div>
       <div aria-hidden="true" className="photo-band-overlay absolute inset-0 -z-10" />
@@ -173,6 +181,7 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
             intro={block.intro}
             media={block.media}
             video={block.video}
+            videoPhone={block.videoPhone}
             primaryCta={block.primaryCta}
             secondaryCta={block.secondaryCta}
             priority={ctx.isFirst}
@@ -221,6 +230,7 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
         intro={block.intro}
         media={block.media}
         video={block.video}
+        videoPhone={block.videoPhone}
         primaryCta={block.primaryCta}
         secondaryCta={block.secondaryCta}
         priority={ctx.isFirst}

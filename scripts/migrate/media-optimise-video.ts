@@ -1,9 +1,11 @@
 /**
- * Web version of an oversized source video (the home showreel): 1280×720, 30 fps, H.264, no audio,
- * two-pass ~800 kbit/s, fast start. Records the result in media-manifest.json under the original
- * URL, so `pnpm migrate:content` imports it like any other source file.
+ * Web versions of an oversized source video (the home showreel): H.264, no audio, two-pass, fast start.
+ * - desktop: 1280×720, 30 fps, ~800 kbit/s (about 9 MB for 96 s), recorded under the source URL;
+ * - phone (--phone): centre crop to the tall phone hero, 412×640, ~380 kbit/s (about 4 MB),
+ *   recorded under `<source-url>#phone`.
+ * `pnpm migrate:content` then imports them like any other source file.
  *
- *   FFMPEG=/path/to/ffmpeg pnpm migrate:media:video <source-url> <downloaded-original.mp4>
+ *   FFMPEG=/path/to/ffmpeg pnpm migrate:media:video [--phone] <source-url> <downloaded-original.mp4>
  */
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -14,23 +16,45 @@ import path from 'node:path'
 import type { MediaManifestEntry } from './media-download'
 
 const DATA = path.resolve('data/source')
-const [url, original] = process.argv.slice(2)
+const phone = process.argv.includes('--phone')
+const [url, original] = process.argv.slice(2).filter((a) => a !== '--phone')
 const ffmpeg = process.env.FFMPEG ?? 'ffmpeg'
 if (!url || !original) {
   console.error(
-    'Usage: FFMPEG=/path/to/ffmpeg pnpm migrate:media:video <source-url> <original.mp4>',
+    'Usage: FFMPEG=/path/to/ffmpeg pnpm migrate:media:video [--phone] <source-url> <original.mp4>',
   )
   process.exit(1)
 }
 
-const rel = `media${new URL(url).pathname.replace(/\.mp4$/i, '.720p.mp4')}`
+const key = phone ? `${url}#phone` : url
+const rel = `media${new URL(url).pathname.replace(/\.mp4$/i, phone ? '.phone.mp4' : '.720p.mp4')}`
 const out = path.join(DATA, rel)
 mkdirSync(path.dirname(out), { recursive: true })
-const passlog = path.join(tmpdir(), `video-pass-${process.pid}`)
+
+const shape = phone
+  ? [
+      '-vf',
+      'crop=ih*9/14:ih,scale=412:640:flags=lanczos,fps=30',
+      '-b:v',
+      '380k',
+      '-maxrate',
+      '700k',
+      '-bufsize',
+      '1400k',
+    ]
+  : [
+      '-vf',
+      'scale=1280:-2:flags=lanczos,fps=30',
+      '-b:v',
+      '800k',
+      '-maxrate',
+      '1400k',
+      '-bufsize',
+      '2800k',
+    ]
 const args = [
   '-an',
-  '-vf',
-  'scale=1280:-2:flags=lanczos,fps=30',
+  ...shape,
   '-c:v',
   'libx264',
   '-profile:v',
@@ -41,15 +65,10 @@ const args = [
   'yuv420p',
   '-preset',
   'slower',
-  '-b:v',
-  '800k',
-  '-maxrate',
-  '1400k',
-  '-bufsize',
-  '2800k',
   '-g',
   '60',
 ]
+const passlog = path.join(tmpdir(), `video-pass-${process.pid}`)
 const run = (extra: string[]) => {
   const r = spawnSync(ffmpeg, ['-v', 'error', '-y', '-i', original, ...args, ...extra], {
     stdio: 'inherit',
@@ -73,15 +92,16 @@ const manifestPath = path.join(DATA, 'media-manifest.json')
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
   entries: Record<string, MediaManifestEntry>
 }
-const before = manifest.entries[url]
-manifest.entries[url] = {
-  url,
+manifest.entries[key] = {
+  url: key,
   file: rel,
   sha256: createHash('sha256').update(buf).digest('hex'),
   bytes: buf.length,
   mime: 'video/mp4',
   status: 'ok',
-  alt: before?.alt || 'AD Vantage showreel: metro branding across Bengaluru',
+  alt:
+    manifest.entries[key]?.alt ||
+    `AD Vantage showreel: metro branding across Bengaluru${phone ? ' (phone version)' : ''}`,
 }
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
 console.log(`${rel}: ${(buf.length / 1048576).toFixed(1)} MB`)

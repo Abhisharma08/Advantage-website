@@ -310,9 +310,13 @@ export interface HeroBlock {
    */
   media?: (number | null) | Media;
   /**
-   * Optional muted background video (MP4). The image is used as poster and for reduced-motion users.
+   * Optional muted background video (MP4, about 10 MB or less). Plays over the image on tablets and desktops; the image stays for visitors who prefer reduced motion or save data.
    */
   video?: (number | null) | Media;
+  /**
+   * Optional lighter, upright version for phones (e.g. 412×640, about 4 MB). Without it, phones show the image only.
+   */
+  videoPhone?: (number | null) | Media;
   primaryCta?: CMSLink;
   secondaryCta?: CMSLink;
   slides?:
@@ -2300,6 +2304,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
   alignment?: T;
   media?: T;
   video?: T;
+  videoPhone?: T;
   primaryCta?: T | CMSLinkSelect<T>;
   secondaryCta?: T | CMSLinkSelect<T>;
   slides?:

@@ -70,7 +70,18 @@ export const HeroBlock: Block = {
       filterOptions: { mimeType: { contains: 'video' } },
       admin: {
         description:
-          'Optional muted background video (MP4). The image is used as poster and for reduced-motion users.',
+          'Optional muted background video (MP4, about 10 MB or less). Plays over the image on tablets and desktops; the image stays for visitors who prefer reduced motion or save data.',
+      },
+    },
+    {
+      name: 'videoPhone',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Video for phones',
+      filterOptions: { mimeType: { contains: 'video' } },
+      admin: {
+        description:
+          'Optional lighter, upright version for phones (e.g. 412×640, about 4 MB). Without it, phones show the image only.',
       },
     },
     linkGroup({ name: 'primaryCta', label: 'Primary button' }),

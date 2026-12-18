@@ -37,6 +37,8 @@ pnpm migrate:extract               # 2. raw HTML → data/source/extracted.json 
 pnpm migrate:media:download        # 3. download authorised media (validated, hashed)
 FFMPEG=/path/to/ffmpeg pnpm migrate:media:video https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4 <original.mp4>
                                   #    web version of the home showreel (oversized originals are not downloaded)
+FFMPEG=/path/to/ffmpeg pnpm migrate:media:video --phone https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4 <original.mp4>
+                                  #    upright phone version (412×640, ~4 MB)
 pnpm migrate:content:dry-run       # 4. plan only — writes data/reports/import-dry-run.json
 pnpm migrate:content               # 5. idempotent import (upsert by source key; editor-modified records are skipped)
 pnpm migrate:validate -- --base-url=http://localhost:3000   # 6. reconciliation + live HTTP checks → data/reports/migration-report.md

@@ -1058,6 +1058,7 @@ async function main() {
         interval: 7,
         // Showreel: web version made by `pnpm migrate:media:video` (plays over the photo on larger screens).
         video: mediaId(video?.src) ?? undefined,
+        videoPhone: video?.src ? (mediaId(`${video.src}#phone`) ?? undefined) : undefined,
         primaryCta: internalLink(
           video?.cta?.href ?? '/contact',
           video?.cta?.label ?? 'Get to know more',

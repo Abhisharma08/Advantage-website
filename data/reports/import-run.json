@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T08:52:43.662Z",
+  "generatedAt": "2026-12-18T08:59:37.905Z",
   "mode": "write",
   "media": {
-    "created": 1,
-    "existing": 307,
+    "created": 0,
+    "existing": 308,
     "failed": 0,
     "skippedMissingFile": 0
   },

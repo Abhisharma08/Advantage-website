@@ -1053,7 +1053,8 @@ async function main() {
           primaryCta: internalLink(sl.path, sl.cta),
           secondaryCta: internalLink('/contact', 'Request a quote'),
         })).filter((sl) => sl.media),
-        autoplay: true,
+        // Slides change only when visitors use the arrows or dots (no pause button needed).
+        autoplay: false,
         interval: 7,
         // Showreel: web version made by `pnpm migrate:media:video` (plays over the photo on larger screens).
         video: mediaId(video?.src) ?? undefined,

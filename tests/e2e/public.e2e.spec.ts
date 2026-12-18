@@ -126,8 +126,8 @@ test.describe('public site', () => {
     await expect(carousel.locator('[aria-live]').first()).toHaveAttribute('aria-live', 'polite')
     await page.getByRole('button', { name: 'Previous slide' }).click()
     await expect(slides.first()).toHaveAttribute('aria-hidden', 'false')
-    await page.getByRole('button', { name: 'Stop automatic slide show' }).click()
-    await expect(page.getByRole('button', { name: 'Start automatic slide show' })).toBeVisible()
+    // Manual slider: no rotation, so no pause control.
+    await expect(page.getByRole('button', { name: /automatic slide show/ })).toHaveCount(0)
   })
 
   test('testimonials carousel is manual and accessible', async ({ page }) => {

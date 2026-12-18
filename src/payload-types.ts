@@ -333,7 +333,7 @@ export interface HeroBlock {
       }[]
     | null;
   /**
-   * Always paused for visitors who prefer reduced motion, and while hovered or focused.
+   * Adds a pause button (required for moving content). Always paused for visitors who prefer reduced motion, and while hovered or focused.
    */
   autoplay?: boolean | null;
   interval?: number | null;

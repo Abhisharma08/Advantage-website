@@ -11,14 +11,20 @@ export const HeroBlock: Block = {
   labels: { singular: 'Hero', plural: 'Heroes' },
   admin: { group: 'Page structure' },
   fields: [
-    { name: 'eyebrow', type: 'text', admin: { description: 'Short label above the heading (optional).' } },
+    {
+      name: 'eyebrow',
+      type: 'text',
+      admin: { description: 'Short label above the heading (optional).' },
+    },
     { name: 'heading', type: 'text', required: true },
     {
       name: 'useAsPageHeading',
       type: 'checkbox',
       defaultValue: true,
       label: 'Use as the page H1',
-      admin: { description: 'Each page must have exactly one H1. Untick if another block provides it.' },
+      admin: {
+        description: 'Each page must have exactly one H1. Untick if another block provides it.',
+      },
     },
     { name: 'intro', type: 'textarea' },
     {
@@ -53,14 +59,19 @@ export const HeroBlock: Block = {
       name: 'media',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Image (focal point is set on the media item). Ignored for text-only heroes.' },
+      admin: {
+        description: 'Image (focal point is set on the media item). Ignored for text-only heroes.',
+      },
     },
     {
       name: 'video',
       type: 'upload',
       relationTo: 'media',
       filterOptions: { mimeType: { contains: 'video' } },
-      admin: { description: 'Optional muted background video (MP4). The image is used as poster and for reduced-motion users.' },
+      admin: {
+        description:
+          'Optional muted background video (MP4). The image is used as poster and for reduced-motion users.',
+      },
     },
     linkGroup({ name: 'primaryCta', label: 'Primary button' }),
     linkGroup({ name: 'secondaryCta', label: 'Secondary button' }),
@@ -69,7 +80,8 @@ export const HeroBlock: Block = {
       label: 'Slider',
       admin: {
         condition: (_, s) => s?.variant === 'slider',
-        description: 'The fields above are slide 1 (it carries the page H1). Add further slides here; drag to reorder.',
+        description:
+          'The fields above are slide 1 (it carries the page H1). Add further slides here; drag to reorder.',
       },
       fields: [
         {
@@ -79,10 +91,23 @@ export const HeroBlock: Block = {
           maxRows: 5,
           admin: { initCollapsed: true },
           fields: [
-            { name: 'eyebrow', type: 'text', admin: { description: 'Short label above the heading, e.g. the service name.' } },
+            {
+              name: 'eyebrow',
+              type: 'text',
+              admin: { description: 'Short label above the heading, e.g. the service name.' },
+            },
             { name: 'heading', type: 'text', required: true },
             { name: 'intro', type: 'textarea' },
-            { name: 'media', type: 'upload', relationTo: 'media', required: true, admin: { description: 'Landscape photo, at least 1600 px wide. Set the focal point on the image.' } },
+            {
+              name: 'media',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+              admin: {
+                description:
+                  'Landscape photo, at least 1600 px wide. Set the focal point on the image.',
+              },
+            },
             linkGroup({ name: 'primaryCta', label: 'Primary button' }),
             linkGroup({ name: 'secondaryCta', label: 'Secondary button' }),
           ],
@@ -95,9 +120,21 @@ export const HeroBlock: Block = {
               type: 'checkbox',
               defaultValue: true,
               label: 'Advance automatically',
-              admin: { width: '50%', description: 'Always paused for visitors who prefer reduced motion, and while hovered or focused.' },
+              admin: {
+                width: '50%',
+                description:
+                  'Adds a pause button (required for moving content). Always paused for visitors who prefer reduced motion, and while hovered or focused.',
+              },
             },
-            { name: 'interval', type: 'number', defaultValue: 7, min: 4, max: 20, label: 'Seconds per slide', admin: { width: '50%' } },
+            {
+              name: 'interval',
+              type: 'number',
+              defaultValue: 7,
+              min: 4,
+              max: 20,
+              label: 'Seconds per slide',
+              admin: { width: '50%' },
+            },
           ],
         },
       ],
@@ -120,7 +157,11 @@ export const CtaBlock: Block = {
       maxRows: 2,
       fields: [linkGroup({ name: 'link', withAppearance: true, required: true })],
     },
-    { name: 'showContactShortcuts', type: 'checkbox', label: 'Show phone / WhatsApp / email from site settings' },
+    {
+      name: 'showContactShortcuts',
+      type: 'checkbox',
+      label: 'Show phone / WhatsApp / email from site settings',
+    },
     sectionSettings,
   ],
 }
@@ -160,7 +201,9 @@ export const TextImageBlock: Block = {
       name: 'media',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Photo or short video. Leave empty to show the side panel below instead.' },
+      admin: {
+        description: 'Photo or short video. Leave empty to show the side panel below instead.',
+      },
       validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) =>
         value || siblingData?.aside ? true : 'Add a photo/video or a side panel',
     },
@@ -169,7 +212,9 @@ export const TextImageBlock: Block = {
       type: 'richText',
       editor: simpleEditor,
       label: 'Side panel (instead of a photo)',
-      admin: { description: 'Tinted panel, e.g. a heading and a checklist. Shown when no photo is set.' },
+      admin: {
+        description: 'Tinted panel, e.g. a heading and a checklist. Shown when no photo is set.',
+      },
     },
     {
       name: 'imagePosition',
@@ -191,7 +236,11 @@ export const FeatureListBlock: Block = {
   labels: { singular: 'Feature list', plural: 'Feature lists' },
   admin: { group: 'Content' },
   fields: [
-    { name: 'eyebrow', type: 'text', admin: { description: 'Small green label above the heading (optional).' } },
+    {
+      name: 'eyebrow',
+      type: 'text',
+      admin: { description: 'Small green label above the heading (optional).' },
+    },
     { name: 'heading', type: 'text' },
     { name: 'intro', type: 'richText', editor: simpleEditor },
     {
@@ -227,13 +276,23 @@ export const FeatureListBlock: Block = {
           type: 'row',
           fields: [
             { name: 'icon', type: 'select', options: ICON_OPTIONS, admin: { width: '50%' } },
-            { name: 'image', type: 'upload', relationTo: 'media', admin: { width: '50%', description: 'Optional image instead of an icon' } },
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { width: '50%', description: 'Optional image instead of an icon' },
+            },
           ],
         },
         linkGroup({ name: 'link', label: 'Optional link' }),
       ],
     },
-    { name: 'sideImage', type: 'upload', relationTo: 'media', admin: { description: 'Optional image shown beside the list' } },
+    {
+      name: 'sideImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Optional image shown beside the list' },
+    },
     sectionSettings,
   ],
 }
@@ -271,7 +330,9 @@ export const FaqBlock: Block = {
       name: 'items',
       type: 'array',
       minRows: 1,
-      admin: { description: 'Only factual questions the business has actually answered. No invented FAQs.' },
+      admin: {
+        description: 'Only factual questions the business has actually answered. No invented FAQs.',
+      },
       fields: [
         { name: 'question', type: 'text', required: true },
         { name: 'answer', type: 'richText', editor: simpleEditor, required: true },
@@ -292,7 +353,10 @@ export const StatsBlock: Block = {
       name: 'items',
       type: 'array',
       minRows: 1,
-      admin: { description: 'Only verified figures are shown publicly. Record the source for every figure.' },
+      admin: {
+        description:
+          'Only verified figures are shown publicly. Record the source for every figure.',
+      },
       fields: [
         {
           type: 'row',
@@ -302,8 +366,18 @@ export const StatsBlock: Block = {
             { name: 'label', type: 'text', required: true, admin: { width: '33%' } },
           ],
         },
-        { name: 'source', type: 'text', required: true, admin: { description: 'Where this figure comes from (document, report, date).' } },
-        { name: 'verified', type: 'checkbox', label: 'Verified and approved for publication', defaultValue: false },
+        {
+          name: 'source',
+          type: 'text',
+          required: true,
+          admin: { description: 'Where this figure comes from (document, report, date).' },
+        },
+        {
+          name: 'verified',
+          type: 'checkbox',
+          label: 'Verified and approved for publication',
+          defaultValue: false,
+        },
       ],
     },
     sectionSettings,
@@ -317,13 +391,32 @@ export const ComparisonTableBlock: Block = {
   admin: { group: 'Content' },
   fields: [
     { name: 'heading', type: 'text' },
-    { name: 'caption', type: 'text', admin: { description: 'Describes the table for screen readers.' }, required: true },
-    { name: 'columns', type: 'array', minRows: 2, maxRows: 6, fields: [{ name: 'label', type: 'text', required: true }] },
+    {
+      name: 'caption',
+      type: 'text',
+      admin: { description: 'Describes the table for screen readers.' },
+      required: true,
+    },
+    {
+      name: 'columns',
+      type: 'array',
+      minRows: 2,
+      maxRows: 6,
+      fields: [{ name: 'label', type: 'text', required: true }],
+    },
     {
       name: 'rows',
       type: 'array',
       minRows: 1,
-      fields: [{ name: 'cells', type: 'array', minRows: 1, maxRows: 6, fields: [{ name: 'value', type: 'text' }] }],
+      fields: [
+        {
+          name: 'cells',
+          type: 'array',
+          minRows: 1,
+          maxRows: 6,
+          fields: [{ name: 'value', type: 'text' }],
+        },
+      ],
     },
     sectionSettings,
   ],

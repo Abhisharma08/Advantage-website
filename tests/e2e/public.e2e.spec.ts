@@ -1,25 +1,46 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const TEMPLATES = ['/', '/services', '/metro-advertising', '/our-work', '/blog', '/blog/metro-branding-bengaluru', '/contact', '/about']
+const TEMPLATES = [
+  '/',
+  '/services',
+  '/metro-advertising',
+  '/our-work',
+  '/blog',
+  '/blog/metro-branding-bengaluru',
+  '/contact',
+  '/about',
+]
 
 test.describe('public site', () => {
   for (const path of TEMPLATES) {
-    test(`${path} renders with one H1, metadata and no serious a11y violations`, async ({ page }) => {
+    test(`${path} renders with one H1, metadata and no serious a11y violations`, async ({
+      page,
+    }) => {
       const res = await page.goto(path)
       expect(res?.status()).toBe(200)
       await expect(page.locator('h1')).toHaveCount(1)
       await expect(page).toHaveTitle(/.+/)
-      expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toMatch(/^https?:\/\//)
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toMatch(
+        /^https?:\/\//,
+      )
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      )
       expect(overflow).toBeLessThanOrEqual(1)
-      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
-      const serious = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      const axe = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+      const serious = axe.violations.filter(
+        (v) => v.impact === 'serious' || v.impact === 'critical',
+      )
       expect(serious.map((v) => `${v.id}: ${v.nodes.length} nodes`)).toEqual([])
     })
   }
 
-  test('legacy variants redirect once to the canonical URL; unknown paths are 404', async ({ request }) => {
+  test('legacy variants redirect once to the canonical URL; unknown paths are 404', async ({
+    request,
+  }) => {
     for (const [from, to] of [
       ['/Contact', '/contact'],
       ['/mall-activation-services/', '/mall-activation-services'],
@@ -53,11 +74,16 @@ test.describe('public site', () => {
     expect(JSON.stringify(parsed)).toContain('AD Vantage Integrated Marketing')
     expect(JSON.stringify(parsed)).not.toMatch(/aggregateRating|review/i)
     await page.goto('/blog/metro-branding-bengaluru')
-    const article = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((b) => JSON.parse(b)).flat()
+    const article = (await page.locator('script[type="application/ld+json"]').allTextContents())
+      .map((b) => JSON.parse(b))
+      .flat()
     expect(article.some((d: { '@type'?: string }) => d['@type'] === 'BlogPosting')).toBe(true)
   })
 
-  test('services mega menu stays inside the viewport and is keyboard operable', async ({ page, isMobile }) => {
+  test('services mega menu stays inside the viewport and is keyboard operable', async ({
+    page,
+    isMobile,
+  }) => {
     test.skip(isMobile, 'desktop only')
     for (const width of [1024, 1440]) {
       await page.setViewportSize({ width, height: 900 })
@@ -69,19 +95,26 @@ test.describe('public site', () => {
       const box = (await panel.boundingBox())!
       expect(box.x).toBeGreaterThanOrEqual(0)
       expect(box.x + box.width).toBeLessThanOrEqual(width + 1)
-      await expect(panel.getByRole('link', { name: 'Metro Branding' })).toHaveAttribute('aria-current', 'page')
+      await expect(panel.getByRole('link', { name: 'Metro Branding' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      )
       await expect(panel.getByRole('link', { name: /Explore retail branding/i })).toBeVisible()
       await page.keyboard.press('Escape')
       await expect(panel).toBeHidden()
       await expect(button).toBeFocused()
-      const navHeight = await page.locator('nav[aria-label="Main"]').evaluate((n) => n.getBoundingClientRect().height)
+      const navHeight = await page
+        .locator('nav[aria-label="Main"]')
+        .evaluate((n) => n.getBoundingClientRect().height)
       expect(navHeight).toBeLessThan(60) // top-level items stay on one line
     }
   })
 
   test('home hero slider is an accessible carousel', async ({ page }) => {
     await page.goto('/')
-    const carousel = page.locator('[aria-roledescription="carousel"]')
+    const carousel = page
+      .locator('[aria-roledescription="carousel"]')
+      .filter({ has: page.getByRole('button', { name: 'Next slide' }) })
     await expect(carousel).toHaveCount(1)
     const slides = carousel.locator('[aria-roledescription="slide"]')
     expect(await slides.count()).toBeGreaterThan(1)
@@ -90,11 +123,33 @@ test.describe('public site', () => {
     await page.getByRole('button', { name: 'Next slide' }).click()
     await expect(slides.nth(1)).toHaveAttribute('aria-hidden', 'false')
     await expect(slides.first()).toHaveAttribute('inert', '')
-    await expect(page.locator('[aria-roledescription="carousel"] [aria-live]')).toHaveAttribute('aria-live', 'polite')
+    await expect(carousel.locator('[aria-live]').first()).toHaveAttribute('aria-live', 'polite')
     await page.getByRole('button', { name: 'Previous slide' }).click()
     await expect(slides.first()).toHaveAttribute('aria-hidden', 'false')
     await page.getByRole('button', { name: 'Stop automatic slide show' }).click()
     await expect(page.getByRole('button', { name: 'Start automatic slide show' })).toBeVisible()
+  })
+
+  test('testimonials carousel is manual and accessible', async ({ page }) => {
+    await page.goto('/')
+    const carousel = page
+      .locator('[aria-roledescription="carousel"]')
+      .filter({ has: page.getByRole('button', { name: 'Next testimonial' }) })
+    await expect(carousel).toHaveCount(1)
+    const slides = carousel.locator('[aria-roledescription="slide"]')
+    const count = await slides.count()
+    expect(count).toBeGreaterThan(1)
+    await expect(slides.first()).not.toHaveAttribute('inert', '')
+    // Never advances on its own.
+    await page.waitForTimeout(1500)
+    await expect(slides.first()).not.toHaveAttribute('inert', '')
+    await carousel.getByRole('button', { name: 'Next testimonial' }).click()
+    await expect(slides.nth(1)).not.toHaveAttribute('inert', '')
+    await expect(slides.first()).toHaveAttribute('inert', '')
+    await carousel.getByRole('button', { name: 'Previous testimonial' }).click()
+    await carousel.getByRole('button', { name: 'Previous testimonial' }).click()
+    await expect(slides.nth(count - 1)).not.toHaveAttribute('inert', '') // wraps around
+    await expect(carousel.locator('[aria-live]')).toHaveAttribute('aria-live', 'polite')
   })
 
   test('mobile menu is keyboard operable', async ({ page, isMobile }) => {
@@ -108,7 +163,9 @@ test.describe('public site', () => {
     await mobileNav.locator('summary', { hasText: 'Services' }).click()
     await mobileNav.locator('summary', { hasText: 'Outdoor Ads' }).click()
     await expect(mobileNav.getByRole('link', { name: 'Metro Branding' })).toBeVisible()
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    )
     expect(overflow).toBeLessThanOrEqual(1)
     await page.keyboard.press('Escape')
     await expect(page.getByRole('navigation', { name: 'Main (mobile)' })).toBeHidden()

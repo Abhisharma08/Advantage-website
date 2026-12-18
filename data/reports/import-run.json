@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:48:57.183Z",
+  "generatedAt": "2026-12-18T07:49:32.679Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -27,8 +27,8 @@
       "updated": 1
     },
     "pages": {
-      "unchanged": 8,
-      "updated": 1
+      "unchanged": 7,
+      "updated": 2
     },
     "redirects": {
       "updated": 1
@@ -1030,7 +1030,7 @@
     {
       "sourceKey": "/services",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": []
     },
     {
@@ -1078,7 +1078,7 @@
     {
       "sourceKey": "/privacy-policy",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
       ]
@@ -1086,7 +1086,7 @@
     {
       "sourceKey": "/terms-conditions",
       "collection": "pages",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
       ]

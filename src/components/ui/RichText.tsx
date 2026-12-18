@@ -59,7 +59,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   autolink: guardLink(linkConverters.autolink) as never,
   heading: ({ node, nodesToJSX }) => {
     const Tag = node.tag as 'h2' | 'h3' | 'h4'
-    const id = slugify(textOf(node as never)).slice(0, 60) || undefined
+    const id = headingId(textOf(node as never)) || undefined
     return <Tag id={id}>{nodesToJSX({ nodes: node.children })}</Tag>
   },
   upload: ({ node }) => {
@@ -98,6 +98,27 @@ export function RichText({
       disableContainer={false}
     />
   )
+}
+
+/** Anchor id used for a heading; matches the ids rendered by the heading converter above. */
+export function headingId(text: string): string {
+  return slugify(text).slice(0, 60)
+}
+
+/** Top-level H2 headings of a Lexical document, for a contents list. */
+export function lexicalHeadings(data: unknown): Array<{ id: string; text: string }> {
+  if (!data || typeof data !== 'object' || !('root' in (data as object))) return []
+  const children = ((data as { root: { children?: unknown[] } }).root.children ?? []) as Array<{
+    type?: string
+    tag?: string
+  }>
+  return children
+    .filter((n) => n.type === 'heading' && n.tag === 'h2')
+    .map((n) => {
+      const text = textOf(n as never).trim()
+      return { id: headingId(text), text }
+    })
+    .filter((h) => h.id && h.text)
 }
 
 /** Plain text from a Lexical document (for excerpts and structured data). */

@@ -885,7 +885,7 @@ async function main() {
     const body = p.sections.flatMap((s) => (s.kind === 'richText' ? s.body : s.kind === 'textImage' ? s.body : []))
     const h1 = p.hero.heading ?? (lp === '/privacy-policy' ? 'Privacy Policy' : 'Terms and Conditions')
     const withoutH1 = body.filter((b, i) => !(i < 2 && b.type === 'heading' && blockText([b]) === h1))
-    pageDefs.push({ path: lp, title: h1, slug: lp.slice(1), pageType: 'legal', flags, layout: [minimalHero(h1), { blockType: 'richText', content: lex(withoutH1), width: 'prose', settings: settings() }] })
+    pageDefs.push({ path: lp, title: h1, slug: lp.slice(1), pageType: 'legal', flags, layout: [minimalHero(h1), { blockType: 'richText', content: lex(withoutH1), width: 'document', settings: settings() }] })
   }
 
   const pageIdByPath = new Map<string, number>()

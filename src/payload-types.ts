@@ -633,7 +633,7 @@ export interface RichTextBlock {
     [k: string]: unknown;
   };
   cta?: CMSLink;
-  width?: ('prose' | 'wide') | null;
+  width?: ('prose' | 'wide' | 'document') | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;

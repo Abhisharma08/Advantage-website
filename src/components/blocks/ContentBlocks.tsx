@@ -3,30 +3,82 @@ import React from 'react'
 import { CMSLink } from '@/components/ui/CMSLink'
 import { Icon } from '@/components/ui/Icon'
 import { isMediaDoc, Media } from '@/components/ui/Media'
-import { RichText } from '@/components/ui/RichText'
+import { lexicalHeadings, RichText } from '@/components/ui/RichText'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { slugify } from '@/lib/routing/normalize'
 import { mediaSrc } from '@/lib/url'
 import type { BlockProps } from './types'
 
+function RichTextCta({ block }: { block: BlockProps<'richText'>['block'] }) {
+  if (!block.cta || !(block.cta.url || block.cta.reference)) return null
+  return (
+    <div className="mt-7">
+      <CMSLink
+        link={block.cta}
+        appearance="primary"
+        className="btn-more"
+        data-cta-location="rich-text"
+      />
+    </div>
+  )
+}
+
+/**
+ * Long document (legal pages): an “On this page” contents list beside a readable text column.
+ * The list is sticky on large screens and collapsible on small ones.
+ */
+function DocumentLayout({ block }: { block: BlockProps<'richText'>['block'] }) {
+  const headings = lexicalHeadings(block.content)
+  const body = (
+    <div className="min-w-0">
+      <RichText data={block.content} className="max-w-[72ch] [&_h2]:scroll-mt-28" />
+      <RichTextCta block={block} />
+    </div>
+  )
+  if (headings.length < 3) return <div className="mx-auto max-w-[72ch]">{body}</div>
+  const list = (
+    <ol className="space-y-1 text-step--1">
+      {headings.map((h) => (
+        <li key={h.id}>
+          <a
+            href={`#${h.id}`}
+            className="block rounded-[var(--radius-sm)] px-3 py-1.5 text-body hover:bg-paper hover:text-ink"
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+  return (
+    <div className="grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+      <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:self-start">
+        <details className="rounded-[var(--radius-md)] bg-paper p-4 lg:hidden">
+          <summary className="cursor-pointer font-semibold text-ink">On this page</summary>
+          <div className="mt-3">{list}</div>
+        </details>
+        <div className="hidden border-l-2 border-route pl-3 lg:block">
+          <p className="mb-2 px-3 font-semibold text-ink">On this page</p>
+          {list}
+        </div>
+      </nav>
+      {body}
+    </div>
+  )
+}
+
 export function RichTextBlock({ block }: BlockProps<'richText'>) {
   return (
     <Section settings={block.settings}>
       <div className="container-site">
-        <RichText
-          data={block.content}
-          className={['checklist', block.width === 'wide' ? 'max-w-5xl' : 'measure'].join(' ')}
-        />
-        {block.cta && (block.cta.url || block.cta.reference) ? (
-          <div className="mt-7">
-            <CMSLink
-              link={block.cta}
-              appearance="primary"
-              className="btn-more"
-              data-cta-location="rich-text"
-            />
+        {block.width === 'document' ? (
+          <DocumentLayout block={block} />
+        ) : (
+          <div className={block.width === 'wide' ? 'mx-auto max-w-5xl' : 'measure mx-auto'}>
+            <RichText data={block.content} className="checklist" />
+            <RichTextCta block={block} />
           </div>
-        ) : null}
+        )}
       </div>
     </Section>
   )

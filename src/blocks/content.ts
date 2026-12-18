@@ -140,6 +140,7 @@ export const RichTextBlock: Block = {
       options: [
         { label: 'Readable column', value: 'prose' },
         { label: 'Wide', value: 'wide' },
+        { label: 'Long document with contents list (e.g. legal pages)', value: 'document' },
       ],
     },
     sectionSettings,

@@ -35,6 +35,8 @@ Open `/admin` on an empty database and create the first user — it automaticall
 pnpm migrate:crawl                 # 1. re-crawl the live site (robots-aware, conservative)
 pnpm migrate:extract               # 2. raw HTML → data/source/extracted.json (structured, no raw HTML in the CMS)
 pnpm migrate:media:download        # 3. download authorised media (validated, hashed)
+FFMPEG=/path/to/ffmpeg pnpm migrate:media:video https://advanintegrated.in/images/ad-vantage-promo-vdo.mp4 <original.mp4>
+                                  #    web version of the home showreel (oversized originals are not downloaded)
 pnpm migrate:content:dry-run       # 4. plan only — writes data/reports/import-dry-run.json
 pnpm migrate:content               # 5. idempotent import (upsert by source key; editor-modified records are skipped)
 pnpm migrate:validate -- --base-url=http://localhost:3000   # 6. reconciliation + live HTTP checks → data/reports/migration-report.md

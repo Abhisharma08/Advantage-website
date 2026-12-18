@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T07:49:32.679Z",
+  "generatedAt": "2026-12-18T07:59:33.042Z",
   "mode": "write",
   "media": {
     "created": 0,
@@ -18,7 +18,8 @@
       "unchanged": 3
     },
     "services": {
-      "unchanged": 40
+      "unchanged": 39,
+      "updated": 1
     },
     "posts": {
       "unchanged": 40
@@ -27,8 +28,7 @@
       "updated": 1
     },
     "pages": {
-      "unchanged": 7,
-      "updated": 2
+      "unchanged": 9
     },
     "redirects": {
       "updated": 1
@@ -621,7 +621,7 @@
     {
       "sourceKey": "/retail-branding-agency-in-india",
       "collection": "services",
-      "outcome": "unchanged",
+      "outcome": "updated",
       "flags": [
         "Generic source <title> (\"Advan Integrated\"); new SEO title needs approval.",
         "Contains marketing superlatives (best/top/leading) — approve or soften.",
@@ -1078,7 +1078,7 @@
     {
       "sourceKey": "/privacy-policy",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
       ]
@@ -1086,7 +1086,7 @@
     {
       "sourceKey": "/terms-conditions",
       "collection": "pages",
-      "outcome": "updated",
+      "outcome": "unchanged",
       "flags": [
         "Legal text migrated verbatim; requires client/legal review (do not invent clauses)."
       ]

@@ -24,7 +24,14 @@ import { blockText } from './lib/ast'
 import { blocksToLexical, plainParagraphs, relinkLexical, type LexicalDoc } from './lib/lexical'
 import type { MediaManifestEntry } from './media-download'
 import type { ExtractedPage } from './extract'
-import { CAMPAIGN_STORIES, CLIENT_LOGOS, GENERIC_SOURCE_TITLES, INSIGHT_SERVICES, SERVICE_GROUPS, TITLE_OVERRIDES } from './mapping'
+import {
+  CAMPAIGN_STORIES,
+  CLIENT_LOGOS,
+  GENERIC_SOURCE_TITLES,
+  INSIGHT_SERVICES,
+  SERVICE_GROUPS,
+  TITLE_OVERRIDES,
+} from './mapping'
 
 const DRY = process.argv.includes('--dry-run')
 const FORCE = process.argv.includes('--force')
@@ -32,14 +39,25 @@ const DATA = path.resolve(process.cwd(), 'data/source')
 const REPORT_DIR = path.resolve(process.cwd(), 'data/reports')
 const CTX = { disableRevalidate: true, skipAutoRedirect: true, migration: true }
 
-type Outcome = 'imported' | 'updated' | 'unchanged' | 'skipped' | 'review' | 'error' | 'editorModified'
-type LogRow = { sourceKey: string; collection: string; path?: string; outcome: Outcome; flags: string[]; error?: string }
+type Outcome =
+  'imported' | 'updated' | 'unchanged' | 'skipped' | 'review' | 'error' | 'editorModified'
+type LogRow = {
+  sourceKey: string
+  collection: string
+  path?: string
+  outcome: Outcome
+  flags: string[]
+  error?: string
+}
 
 const log: LogRow[] = []
 const missingMedia = new Set<string>()
 let payload: Payload
 
-const sha = (v: unknown) => createHash('sha256').update(typeof v === 'string' ? v : JSON.stringify(v)).digest('hex')
+const sha = (v: unknown) =>
+  createHash('sha256')
+    .update(typeof v === 'string' ? v : JSON.stringify(v))
+    .digest('hex')
 
 /* ------------------------------------------------------------------ media */
 
@@ -62,7 +80,9 @@ function isDecorativeIcon(url: string) {
 }
 
 async function importMedia() {
-  const manifest = JSON.parse(await readFile(path.join(DATA, 'media-manifest.json'), 'utf8')) as { entries: Record<string, MediaManifestEntry> }
+  const manifest = JSON.parse(await readFile(path.join(DATA, 'media-manifest.json'), 'utf8')) as {
+    entries: Record<string, MediaManifestEntry>
+  }
   Object.assign(mediaManifest, manifest.entries)
   const stats = { created: 0, existing: 0, failed: 0, skippedMissingFile: 0 }
   for (const entry of Object.values(manifest.entries)) {
@@ -72,13 +92,25 @@ async function importMedia() {
       stats.skippedMissingFile++
       continue
     }
-    const existing = await payload.find({ collection: 'media', where: { sha256: { equals: entry.sha256 } }, limit: 1, depth: 0, overrideAccess: true })
+    const existing = await payload.find({
+      collection: 'media',
+      where: { sha256: { equals: entry.sha256 } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    })
     if (existing.docs[0]) {
       mediaBySrc.set(entry.url, existing.docs[0].id)
       stats.existing++
       const override = ALT_OVERRIDES[entry.url]
       if (override && existing.docs[0].alt !== override && !DRY) {
-        await payload.update({ collection: 'media', id: existing.docs[0].id, data: { alt: override }, overrideAccess: true, context: CTX })
+        await payload.update({
+          collection: 'media',
+          id: existing.docs[0].id,
+          data: { alt: override },
+          overrideAccess: true,
+          context: CTX,
+        })
       }
       continue
     }
@@ -88,7 +120,11 @@ async function importMedia() {
     }
     const decorative = isDecorativeIcon(entry.url)
     const clientKey = entry.url.match(/\/client\/([^/.]+)\./)?.[1]
-    const alt = ALT_OVERRIDES[entry.url] ?? (clientKey && CLIENT_LOGOS[clientKey] ? `${CLIENT_LOGOS[clientKey]} logo` : entry.alt || humanise(entry.url))
+    const alt =
+      ALT_OVERRIDES[entry.url] ??
+      (clientKey && CLIENT_LOGOS[clientKey]
+        ? `${CLIENT_LOGOS[clientKey]} logo`
+        : entry.alt || humanise(entry.url))
     try {
       const doc = await payload.create({
         collection: 'media',
@@ -99,7 +135,8 @@ async function importMedia() {
           alt: decorative ? '' : alt,
           decorative,
           rights: 'unverified',
-          rightsNotes: 'Migrated from advanintegrated.in. Confirm ownership/consent before production.',
+          rightsNotes:
+            'Migrated from advanintegrated.in. Confirm ownership/consent before production.',
           sourceUrl: entry.url,
           sha256: entry.sha256,
         },
@@ -108,7 +145,13 @@ async function importMedia() {
       stats.created++
     } catch (err) {
       stats.failed++
-      log.push({ sourceKey: entry.url, collection: 'media', outcome: 'error', flags: [], error: err instanceof Error ? err.message : String(err) })
+      log.push({
+        sourceKey: entry.url,
+        collection: 'media',
+        outcome: 'error',
+        flags: [],
+        error: err instanceof Error ? err.message : String(err),
+      })
     }
   }
   console.log('[import] media', stats)
@@ -136,12 +179,37 @@ type UpsertArgs = {
   contentType?: string
 }
 
-async function upsert({ collection, sourceKey, sourceUrl, sourceHash, data, flags = [], where, draftable, contentType }: UpsertArgs) {
+async function upsert({
+  collection,
+  sourceKey,
+  sourceUrl,
+  sourceHash,
+  data,
+  flags = [],
+  where,
+  draftable,
+  contentType,
+}: UpsertArgs) {
   const checksum = sha({ collection, data })
   const query = where ?? { 'source.sourceKey': { equals: sourceKey } }
-  const existing = await payload.find({ collection, where: query as never, limit: 1, depth: 0, overrideAccess: true, ...(draftable ? { draft: true } : {}) })
-  const doc = existing.docs[0] as { id: number; updatedAt?: string; source?: { importChecksum?: string; importedAt?: string } } | undefined
-  const row: LogRow = { sourceKey, collection, path: data.path as string | undefined, outcome: 'imported', flags }
+  const existing = await payload.find({
+    collection,
+    where: query as never,
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+    ...(draftable ? { draft: true } : {}),
+  })
+  const doc = existing.docs[0] as
+    | { id: number; updatedAt?: string; source?: { importChecksum?: string; importedAt?: string } }
+    | undefined
+  const row: LogRow = {
+    sourceKey,
+    collection,
+    path: data.path as string | undefined,
+    outcome: 'imported',
+    flags,
+  }
 
   const source = {
     sourceUrl,
@@ -153,7 +221,11 @@ async function upsert({ collection, sourceKey, sourceUrl, sourceHash, data, flag
     reviewNotes: flags.join('\n') || undefined,
   }
   const hasSource = !['clients-no-source'].includes(collection)
-  const payloadData = { ...data, ...(hasSource && !where ? { source } : {}), ...(draftable ? { _status: 'published' } : {}) }
+  const payloadData = {
+    ...data,
+    ...(hasSource && !where ? { source } : {}),
+    ...(draftable ? { _status: 'published' } : {}),
+  }
 
   if (doc) {
     if (doc.source?.importChecksum === checksum) {
@@ -166,7 +238,10 @@ async function upsert({ collection, sourceKey, sourceUrl, sourceHash, data, flag
     const updatedAt = doc.updatedAt ? Date.parse(doc.updatedAt) : 0
     if (importedAt && updatedAt - importedAt > 120_000 && !FORCE) {
       row.outcome = 'editorModified'
-      row.flags = [...flags, 'Edited in the CMS after import — not overwritten (use --force after review).']
+      row.flags = [
+        ...flags,
+        'Edited in the CMS after import — not overwritten (use --force after review).',
+      ]
       log.push(row)
       await recordMigration(row, sourceUrl, sourceHash, checksum, doc.id, contentType)
       return doc.id
@@ -182,11 +257,34 @@ async function upsert({ collection, sourceKey, sourceUrl, sourceHash, data, flag
   const req = { transactionID, context: CTX } as unknown as PayloadRequest
   try {
     const result = doc
-      ? await payload.update({ collection, id: doc.id, data: payloadData as never, overrideAccess: true, req, context: CTX, depth: 0 })
-      : await payload.create({ collection, data: payloadData as never, overrideAccess: true, req, context: CTX, depth: 0 })
+      ? await payload.update({
+          collection,
+          id: doc.id,
+          data: payloadData as never,
+          overrideAccess: true,
+          req,
+          context: CTX,
+          depth: 0,
+        })
+      : await payload.create({
+          collection,
+          data: payloadData as never,
+          overrideAccess: true,
+          req,
+          context: CTX,
+          depth: 0,
+        })
     row.outcome = doc ? 'updated' : 'imported'
     if (flags.length) row.outcome = doc ? 'updated' : 'imported'
-    await recordMigration(row, sourceUrl, sourceHash, checksum, result.id as number, contentType, req)
+    await recordMigration(
+      row,
+      sourceUrl,
+      sourceHash,
+      checksum,
+      result.id as number,
+      contentType,
+      req,
+    )
     if (transactionID) await payload.db.commitTransaction(transactionID)
     log.push(row)
     return result.id as number
@@ -202,7 +300,15 @@ async function upsert({ collection, sourceKey, sourceUrl, sourceHash, data, flag
   }
 }
 
-async function recordMigration(row: LogRow, sourceUrl: string | undefined, sourceHash: string | undefined, checksum: string, id: number, contentType?: string, req?: PayloadRequest) {
+async function recordMigration(
+  row: LogRow,
+  sourceUrl: string | undefined,
+  sourceHash: string | undefined,
+  checksum: string,
+  id: number,
+  contentType?: string,
+  req?: PayloadRequest,
+) {
   if (DRY) return
   const data = {
     sourceKey: `${row.collection}:${row.sourceKey}`,
@@ -217,9 +323,29 @@ async function recordMigration(row: LogRow, sourceUrl: string | undefined, sourc
     editorialFlags: row.flags,
     lastRunAt: new Date().toISOString(),
   }
-  const existing = await payload.find({ collection: 'migration-records', where: { sourceKey: { equals: data.sourceKey } }, limit: 1, depth: 0, overrideAccess: true, req })
-  if (existing.docs[0]) await payload.update({ collection: 'migration-records', id: existing.docs[0].id, data: data as never, overrideAccess: true, req })
-  else await payload.create({ collection: 'migration-records', data: data as never, overrideAccess: true, req })
+  const existing = await payload.find({
+    collection: 'migration-records',
+    where: { sourceKey: { equals: data.sourceKey } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+    req,
+  })
+  if (existing.docs[0])
+    await payload.update({
+      collection: 'migration-records',
+      id: existing.docs[0].id,
+      data: data as never,
+      overrideAccess: true,
+      req,
+    })
+  else
+    await payload.create({
+      collection: 'migration-records',
+      data: data as never,
+      overrideAccess: true,
+      req,
+    })
 }
 
 /* ------------------------------------------------------------ conversions */
@@ -234,20 +360,70 @@ const resolveLink = (href: string) => {
   }
 }
 const lex = (blocks: BlockNode[], normalise = true): LexicalDoc =>
-  blocksToLexical(blocks, { resolveLink, resolveMedia: mediaId, onMissingMedia: (s) => missingMedia.add(s), normalise })
+  blocksToLexical(blocks, {
+    resolveLink,
+    resolveMedia: mediaId,
+    onMissingMedia: (s) => missingMedia.add(s),
+    normalise,
+  })
 
-const settings = (background: 'default' | 'muted' | 'brand' | 'dark' = 'default', spacing: 'compact' | 'default' | 'spacious' = 'default') => ({ background, spacing })
+const settings = (
+  background: 'default' | 'muted' | 'brand' | 'dark' = 'default',
+  spacing: 'compact' | 'default' | 'spacious' = 'default',
+) => ({ background, spacing })
 const internalLink = (p: string, label: string) => {
   const ref = resolveLink(p)
   return ref ? { type: 'reference', reference: ref, label } : { type: 'custom', url: p, label }
 }
 
-function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Record<string, unknown>> {
+/** Icon from the site's icon set for a feature title (used when no icon artwork exists). */
+const ICON_KEYWORDS: Array<[RegExp, string]> = [
+  [/demograph|customer|audience|people|team|society|community/i, 'users'],
+  [/research|planning|analysis|data|insight/i, 'chart'],
+  [/experience|event|activation|engagement/i, 'spark'],
+  [/layout|space|store|shop|showroom|retail|interior/i, 'store'],
+  [/strategy|design|creative|concept|idea/i, 'layers'],
+  [/product|paradigm|brand|position/i, 'megaphone'],
+  [/digital|screen|display|led/i, 'screen'],
+  [/outdoor|hoarding|billboard/i, 'billboard'],
+  [/transit|bus|metro|vehicle|cab/i, 'bus'],
+  [/location|map|route|wayfinding/i, 'pin'],
+]
+export function iconFor(title: string): string {
+  return ICON_KEYWORDS.find(([re]) => re.test(title))?.[1] ?? 'check'
+}
+
+function sectionToBlocks(
+  s: SectionDraft,
+  flags: string[],
+  i: number,
+): Array<Record<string, unknown>> {
   const bg = i % 2 === 1 ? 'muted' : 'default'
   switch (s.kind) {
     case 'textImage': {
       const media = mediaId(s.image.src)
-      if (!media) return s.body.length ? [{ blockType: 'richText', content: lex([...(s.heading ? [{ type: 'heading', level: 2, children: [{ type: 'text', text: s.heading }] } as BlockNode] : []), ...s.body]), width: 'prose', settings: settings(bg) }] : []
+      if (!media)
+        return s.body.length
+          ? [
+              {
+                blockType: 'richText',
+                content: lex([
+                  ...(s.heading
+                    ? [
+                        {
+                          type: 'heading',
+                          level: 2,
+                          children: [{ type: 'text', text: s.heading }],
+                        } as BlockNode,
+                      ]
+                    : []),
+                  ...s.body,
+                ]),
+                width: 'prose',
+                settings: settings(bg),
+              },
+            ]
+          : []
       return [
         {
           blockType: 'textImage',
@@ -255,7 +431,15 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
           body: lex(
             s.body
               // Drop a paragraph that only repeats the button label (e.g. “Call us : +91…” above the same button).
-              .filter((b) => !(s.cta && b.type === 'paragraph' && blockText([b]).replace(/\s+/g, ' ').trim() === s.cta.label.replace(/\s+/g, ' ').trim()))
+              .filter(
+                (b) =>
+                  !(
+                    s.cta &&
+                    b.type === 'paragraph' &&
+                    blockText([b]).replace(/\s+/g, ' ').trim() ===
+                      s.cta.label.replace(/\s+/g, ' ').trim()
+                  ),
+              )
               .map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)),
             false,
           ),
@@ -268,7 +452,25 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
     }
     case 'richText':
       return blockText(s.body).trim()
-        ? [{ blockType: 'richText', content: lex(s.body.map((b) => (b.type === 'heading' ? { ...b, children: b.children.map((c) => (c.type === 'text' ? { ...c, text: deShout(c.text, flags) ?? c.text } : c)) } : b))), width: 'prose', settings: settings(bg) }]
+        ? [
+            {
+              blockType: 'richText',
+              content: lex(
+                s.body.map((b) =>
+                  b.type === 'heading'
+                    ? {
+                        ...b,
+                        children: b.children.map((c) =>
+                          c.type === 'text' ? { ...c, text: deShout(c.text, flags) ?? c.text } : c,
+                        ),
+                      }
+                    : b,
+                ),
+              ),
+              width: 'prose',
+              settings: settings(bg),
+            },
+          ]
         : []
     case 'features':
       return [
@@ -279,21 +481,62 @@ function sectionToBlocks(s: SectionDraft, flags: string[], i: number): Array<Rec
           heading: deShout(s.heading, flags),
           intro: s.intro.length ? lex(s.intro, false) : undefined,
           columns: s.items.length % 4 === 0 ? '4' : '3',
-          items: s.items.map((it) => ({ title: deShout(it.title) ?? it.title, text: it.text, image: mediaId(it.icon?.src) ?? undefined })),
+          items: s.items.map((it) => {
+            const image = mediaId(it.icon?.src) ?? undefined
+            // Items without icon artwork get a matching icon from the site's icon set.
+            return {
+              title: deShout(it.title) ?? it.title,
+              text: it.text,
+              image,
+              icon: image ? undefined : iconFor(it.title),
+            }
+          }),
           sideImage: mediaId(s.image?.src) ?? undefined,
           settings: settings(bg),
         },
       ]
     case 'gallery': {
       const images = s.images.map((im) => mediaId(im.src)).filter((x): x is number => !!x)
-      return images.length ? [{ blockType: 'gallery', heading: s.heading, images: images.map((m) => ({ media: m })), variant: 'grid', lightbox: true, initialCount: 12, settings: settings(bg) }] : []
+      return images.length
+        ? [
+            {
+              blockType: 'gallery',
+              heading: s.heading,
+              images: images.map((m) => ({ media: m })),
+              variant: 'grid',
+              lightbox: true,
+              initialCount: 12,
+              settings: settings(bg),
+            },
+          ]
+        : []
     }
     case 'projects':
-      return [{ blockType: 'portfolioGrid', heading: s.heading ?? 'Our projects', mode: 'related', limit: 3, viewAllLabel: s.cta?.label ?? undefined, settings: settings('muted') }]
+      return [
+        {
+          blockType: 'portfolioGrid',
+          heading: s.heading ?? 'Our projects',
+          mode: 'related',
+          limit: 3,
+          viewAllLabel: s.cta?.label ?? undefined,
+          settings: settings('muted'),
+        },
+      ]
     case 'logos':
-      return [{ blockType: 'logoCloud', heading: s.heading, intro: s.intro, mode: 'all', limit: 40, settings: settings('brand') }]
+      return [
+        {
+          blockType: 'logoCloud',
+          heading: s.heading,
+          intro: s.intro,
+          mode: 'all',
+          limit: 40,
+          settings: settings('brand'),
+        },
+      ]
     case 'team':
-      flags.push('Team section excluded (spare-parts biographies / external emails) pending client approval.')
+      flags.push(
+        'Team section excluded (spare-parts biographies / external emails) pending client approval.',
+      )
       return []
     case 'cta':
       // Resolved against the preceding section by attachOrphanHeadings (button or green band).
@@ -317,14 +560,16 @@ const HERO_SLIDES = [
   {
     eyebrow: 'Inshop Branding Services',
     heading: 'Here style meets substance.',
-    image: 'https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp',
+    image:
+      'https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp',
     path: '/inshop-branding-services',
     cta: 'Explore in-shop branding',
   },
   {
     eyebrow: 'Dealership Activations',
     heading: 'Empower your dealers. Hike your sales.',
-    image: 'https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp',
+    image:
+      'https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp',
     path: '/dealer-activation-services',
     cta: 'Explore dealer activation',
   },
@@ -332,12 +577,36 @@ const HERO_SLIDES = [
 
 /** Descriptive alt text for photos whose source alt/filename was not descriptive. */
 const ALT_OVERRIDES: Record<string, string> = {
-  'https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp': 'Revolt showroom with in-shop branding, display stands and motorcycles',
-  'https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp': 'Visitors at Seagate and Prama product stands during a dealer event',
-  'https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp': 'Roadside pole branding for India Wood and Hettich leading to an exhibition venue',
+  'https://advanintegrated.in/images/service/1-inshop-branding-services-all-across-india-reach-us-now.webp':
+    'Revolt showroom with in-shop branding, display stands and motorcycles',
+  'https://advanintegrated.in/images/service/ignite-your-dealers-with-the-best-dealer-activation-services.webp':
+    'Visitors at Seagate and Prama product stands during a dealer event',
+  'https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp':
+    'Roadside pole branding for India Wood and Hettich leading to an exhibition venue',
 }
 
-const ACRONYMS = new Set(['OOH', 'DOOH', 'FOS', 'RWA', 'BTL', 'ATL', 'TVS', 'JBL', 'HUL', 'IT', '3D', 'AD', 'MICE', 'NGO', 'UTM', 'PGM', 'SIP', 'TOTO', 'IDFC', 'HP'])
+const ACRONYMS = new Set([
+  'OOH',
+  'DOOH',
+  'FOS',
+  'RWA',
+  'BTL',
+  'ATL',
+  'TVS',
+  'JBL',
+  'HUL',
+  'IT',
+  '3D',
+  'AD',
+  'MICE',
+  'NGO',
+  'UTM',
+  'PGM',
+  'SIP',
+  'TOTO',
+  'IDFC',
+  'HP',
+])
 
 /** Source headings in shouting caps ("OUR BRAND ACTIVATION STRATEGIES", "…THE BEST") → sentence case. */
 export function deShout(text: string | null | undefined, flags?: string[]): string | null {
@@ -358,17 +627,30 @@ export function deShout(text: string | null | undefined, flags?: string[]): stri
 }
 
 /** Attaches a section that is only a heading to the next heading-less section (layout clean-up). */
-function attachOrphanHeadings(layout: Array<Record<string, unknown>>): Array<Record<string, unknown>> {
+function attachOrphanHeadings(
+  layout: Array<Record<string, unknown>>,
+): Array<Record<string, unknown>> {
   const out: Array<Record<string, unknown>> = []
   for (let i = 0; i < layout.length; i++) {
     const b = layout[i]!
     const next = layout[i + 1]
-    const children = (b.content as { root?: { children?: Array<{ type: string; children?: Array<{ text?: string }> }> } } | undefined)?.root?.children
+    const children = (
+      b.content as
+        | { root?: { children?: Array<{ type: string; children?: Array<{ text?: string }> }> } }
+        | undefined
+    )?.root?.children
     // Source button rows: after a heading-only text → green CTA band; after other text → its button.
     if (next?.blockType === '__cta' && b.blockType === 'richText') {
-      const buttons = (next.buttons as Array<{ label: string; href: string }>).map((x) => ({ link: { ...internalLink(x.href, x.label), appearance: 'secondary' } }))
+      const buttons = (next.buttons as Array<{ label: string; href: string }>).map((x) => ({
+        link: { ...internalLink(x.href, x.label), appearance: 'secondary' },
+      }))
       if (children?.length === 1 && children[0]!.type === 'heading') {
-        out.push({ blockType: 'cta', heading: (children[0]!.children ?? []).map((c) => c.text ?? '').join(''), buttons, settings: settings('brand', 'compact') })
+        out.push({
+          blockType: 'cta',
+          heading: (children[0]!.children ?? []).map((c) => c.text ?? '').join(''),
+          buttons,
+          settings: settings('brand', 'compact'),
+        })
       } else {
         out.push({ ...b, cta: buttons[0]!.link })
       }
@@ -376,7 +658,14 @@ function attachOrphanHeadings(layout: Array<Record<string, unknown>>): Array<Rec
       continue
     }
     if (b.blockType === '__cta') continue
-    if (b.blockType === 'richText' && children?.length === 1 && children[0]!.type === 'heading' && next && !next.heading && ['featureList', 'gallery', 'portfolioGrid'].includes(String(next.blockType))) {
+    if (
+      b.blockType === 'richText' &&
+      children?.length === 1 &&
+      children[0]!.type === 'heading' &&
+      next &&
+      !next.heading &&
+      ['featureList', 'gallery', 'portfolioGrid'].includes(String(next.blockType))
+    ) {
       next.heading = (children[0]!.children ?? []).map((c) => c.text ?? '').join('')
       continue
     }
@@ -387,8 +676,10 @@ function attachOrphanHeadings(layout: Array<Record<string, unknown>>): Array<Rec
 
 function summaryFrom(page: ExtractedPage, flags: string[]): string {
   if (page.hero.subheading) return page.hero.subheading
-  const firstText = page.sections.flatMap((s) => (s.kind === 'textImage' || s.kind === 'richText' ? s.body : [])).find((b) => b.type === 'paragraph')
-  const text = firstText ? blockText([firstText]) : page.meta.description ?? ''
+  const firstText = page.sections
+    .flatMap((s) => (s.kind === 'textImage' || s.kind === 'richText' ? s.body : []))
+    .find((b) => b.type === 'paragraph')
+  const text = firstText ? blockText([firstText]) : (page.meta.description ?? '')
   flags.push('Card summary derived from the first paragraph — shorten/approve.')
   if (text.length <= 220) return text
   const cut = text.slice(0, 220)
@@ -397,8 +688,14 @@ function summaryFrom(page: ExtractedPage, flags: string[]): string {
 
 function seoFrom(page: ExtractedPage, flags: string[]) {
   const generic = !page.meta.title || GENERIC_SOURCE_TITLES.test(page.meta.title)
-  if (generic) flags.push(`Source <title> was generic (“${page.meta.title ?? ''}”); fallback title used — write an approved SEO title.`)
-  return { title: generic ? undefined : page.meta.title, description: page.meta.description ?? undefined }
+  if (generic)
+    flags.push(
+      `Source <title> was generic (“${page.meta.title ?? ''}”); fallback title used — write an approved SEO title.`,
+    )
+  return {
+    title: generic ? undefined : page.meta.title,
+    description: page.meta.description ?? undefined,
+  }
 }
 
 /* ------------------------------------------------------------------- main */
@@ -415,8 +712,14 @@ async function main() {
   const byPath = new Map(pages.map((p) => [p.path, p]))
 
   // Pre-load existing routes so links resolve on re-runs.
-  const existingRoutes = await payload.find({ collection: 'route-registry', limit: 2000, depth: 0, overrideAccess: true })
-  for (const r of existingRoutes.docs) routeIds.set(r.normalizedKey, { relationTo: r.ownerCollection, value: Number(r.ownerId) })
+  const existingRoutes = await payload.find({
+    collection: 'route-registry',
+    limit: 2000,
+    depth: 0,
+    overrideAccess: true,
+  })
+  for (const r of existingRoutes.docs)
+    routeIds.set(r.normalizedKey, { relationTo: r.ownerCollection, value: Number(r.ownerId) })
 
   const mediaStats = await importMedia()
 
@@ -425,7 +728,9 @@ async function main() {
   const navLabel = new Map<string, string>()
   const navGroup = new Map<string, string>()
   for (const item of extracted.navigation ?? []) {
-    const group = SERVICE_GROUPS.find((g) => g.sourceMenuLabel.toLowerCase() === item.group.toLowerCase())
+    const group = SERVICE_GROUPS.find(
+      (g) => g.sourceMenuLabel.toLowerCase() === item.group.toLowerCase(),
+    )
     if (!group) continue
     navLabel.set(item.href, item.label)
     navGroup.set(item.href, group.key)
@@ -435,10 +740,18 @@ async function main() {
   /* ---- service groups ---- */
   const homeFeatureItems = home.sections.flatMap((s) => (s.kind === 'features' ? s.items : []))
   const homeCards = new Map<string, (typeof homeFeatureItems)[number]>()
-  for (const [key, title] of [['retail-branding', /retail/i], ['outdoor-ads', /outdoor/i], ['brand-activation', /activation/i]] as const) {
+  for (const [key, title] of [
+    ['retail-branding', /retail/i],
+    ['outdoor-ads', /outdoor/i],
+    ['brand-activation', /activation/i],
+  ] as const) {
     const item = homeFeatureItems.find((it) => title.test(it.title))
     // Source typo: sentences run together without a space (“them.Through”).
-    if (item) homeCards.set(key, { ...item, text: item.text?.replace(/([a-z])\.(?=[A-Z][a-z])/g, '$1. ') ?? item.text })
+    if (item)
+      homeCards.set(key, {
+        ...item,
+        text: item.text?.replace(/([a-z])\.(?=[A-Z][a-z])/g, '$1. ') ?? item.text,
+      })
   }
   const groupIds = new Map<string, number>()
   for (const g of SERVICE_GROUPS) {
@@ -476,7 +789,8 @@ async function main() {
         approvalStatus: 'approved',
         featured: true,
         order: (order += 10),
-        usageNotes: 'Logo displayed on the previous website. Display approved by AD Vantage on 2026-12-17.',
+        usageNotes:
+          'Logo displayed on the previous website. Display approved by AD Vantage on 2026-12-17.',
       },
       flags: logoEntry?.status === 'ok' ? [] : ['Logo file missing on source site.'],
       contentType: 'client',
@@ -488,7 +802,13 @@ async function main() {
     const id = await upsert({
       collection: 'clients',
       sourceKey: `client:story:${story.client}`,
-      data: { name: story.client, approvalStatus: 'pending', featured: false, order: 500, usageNotes: 'Named in a campaign article on the previous website.' },
+      data: {
+        name: story.client,
+        approvalStatus: 'pending',
+        featured: false,
+        order: 500,
+        usageNotes: 'Named in a campaign article on the previous website.',
+      },
       flags: ['Client named in campaign article; confirm permission for public case-study use.'],
       contentType: 'client',
     })
@@ -504,7 +824,14 @@ async function main() {
         collection: 'testimonials',
         sourceKey: `testimonial:${normalizedKey('/' + t.name.replace(/\s+/g, '-'))}`,
         sourceUrl: home.sourceUrl,
-        data: { quote: t.quote, attributionName: t.name, approvalStatus: 'pending', order: (i + 1) * 10, evidence: 'Shown on previous home page as “Client” with no company. Needs verification and consent.' },
+        data: {
+          quote: t.quote,
+          attributionName: t.name,
+          approvalStatus: 'pending',
+          order: (i + 1) * 10,
+          evidence:
+            'Shown on previous home page as “Client” with no company. Needs verification and consent.',
+        },
         flags: ['Testimonial lacks verifiable company/role; hidden until approved.'],
         contentType: 'testimonial',
       })
@@ -523,8 +850,11 @@ async function main() {
     // Service pages: one calm white canvas (the template supplies its own section rhythm).
     const layout = attachOrphanHeadings(page.sections.flatMap((s) => sectionToBlocks(s, flags, 0)))
     const hubGroup = SERVICE_GROUPS.find((g) => g.hubPath === page.path)
-    const firstImage = page.sections.find((s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage')?.image
-    if (/best|top|leading|no\.?\s?1|#1|unbeatable/i.test(JSON.stringify(page.sections))) flags.push('Contains marketing superlatives (best/top/leading) — approve or soften.')
+    const firstImage = page.sections.find(
+      (s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage',
+    )?.image
+    if (/best|top|leading|no\.?\s?1|#1|unbeatable/i.test(JSON.stringify(page.sections)))
+      flags.push('Contains marketing superlatives (best/top/leading) — approve or soften.')
     const id = await upsert({
       collection: 'services',
       sourceKey: page.sourceKey,
@@ -535,7 +865,8 @@ async function main() {
       flags,
       data: {
         title: override.title ?? page.hero.heading ?? page.meta.title ?? page.path,
-        navigationLabel: override.navigationLabel ?? navLabel.get(page.path) ?? hubGroup?.name ?? undefined,
+        navigationLabel:
+          override.navigationLabel ?? navLabel.get(page.path) ?? hubGroup?.name ?? undefined,
         summary: summaryFrom(page, flags),
         coverImage: mediaId(firstImage?.src) ?? undefined,
         bannerImage: mediaId(page.hero.backgroundImage) ?? undefined,
@@ -556,7 +887,14 @@ async function main() {
     for (const g of SERVICE_GROUPS) {
       const sid = serviceIdByPath.get(g.hubPath)
       const gid = groupIds.get(g.key)
-      if (sid && gid) await payload.update({ collection: 'service-groups', id: gid, data: { hub: { relationTo: 'services', value: sid } }, overrideAccess: true, context: CTX })
+      if (sid && gid)
+        await payload.update({
+          collection: 'service-groups',
+          id: gid,
+          data: { hub: { relationTo: 'services', value: sid } },
+          overrideAccess: true,
+          context: CTX,
+        })
     }
   }
 
@@ -566,12 +904,19 @@ async function main() {
     const flags = [...page.editorialFlags]
     const slug = page.path.replace(/^\/blog\//, '')
     const story = CAMPAIGN_STORIES[slug]
-    const servicePaths = story?.services ?? INSIGHT_SERVICES.find(([re]) => re.test(slug))?.[1] ?? []
-    const relatedServices = servicePaths.map((p) => serviceIdByPath.get(p)).filter((x): x is number => !!x)
+    const servicePaths =
+      story?.services ?? INSIGHT_SERVICES.find(([re]) => re.test(slug))?.[1] ?? []
+    const relatedServices = servicePaths
+      .map((p) => serviceIdByPath.get(p))
+      .filter((x): x is number => !!x)
     if (!story && servicePaths.length) flags.push('Related services assigned by keyword — review.')
-    if (story) flags.push(`Campaign story for ${story.client}: confirm client approval before promoting under Our Work.`)
+    if (story)
+      flags.push(
+        `Campaign story for ${story.client}: confirm client approval before promoting under Our Work.`,
+      )
     const post = page.post!
-    if (/\?\s*$/.test(post.title) && / \?$/.test(post.title)) flags.push('Title spacing corrected (“ ?” → “?”).')
+    if (/\?\s*$/.test(post.title) && / \?$/.test(post.title))
+      flags.push('Title spacing corrected (“ ?” → “?”).')
     const id = await upsert({
       collection: 'posts',
       sourceKey: page.sourceKey,
@@ -603,7 +948,9 @@ async function main() {
     sourceKey: 'form:enquiry',
     where: { key: { equals: 'enquiry' } },
     contentType: 'form',
-    flags: ['Confirmation and consent wording are new interface copy — approve with privacy policy.'],
+    flags: [
+      'Confirmation and consent wording are new interface copy — approve with privacy policy.',
+    ],
     data: {
       title: 'Request a quote',
       key: 'enquiry',
@@ -613,19 +960,36 @@ async function main() {
         { name: 'email', label: 'Work email', required: true, width: 'half' },
         { name: 'phone', label: 'Phone', required: false, width: 'half' },
         { name: 'service', label: 'Service', required: true, width: 'full' },
-        { name: 'message', label: 'Campaign details', required: true, width: 'full', placeholder: 'Locations, timing and what you want to achieve' },
+        {
+          name: 'message',
+          label: 'Campaign details',
+          required: true,
+          width: 'full',
+          placeholder: 'Locations, timing and what you want to achieve',
+        },
         { name: 'consent', label: 'Consent', required: true, width: 'full' },
       ],
       submitLabel: 'Send enquiry',
-      confirmationMessage: plainParagraphs(['Thank you. We have received your enquiry and will contact you shortly.']),
-      consentText: 'I agree that AD Vantage may contact me about this enquiry, as described in the privacy policy.',
+      confirmationMessage: plainParagraphs([
+        'Thank you. We have received your enquiry and will contact you shortly.',
+      ]),
+      consentText:
+        'I agree that AD Vantage may contact me about this enquiry, as described in the privacy policy.',
       consentVersion: 'v1-2026-12',
       routing: { emailRecipients: [], webhookEnabled: false },
     },
   })
 
   /* ---- pages ---- */
-  const pageDefs: Array<{ path: string; title: string; pageType: string; layout: Array<Record<string, unknown>>; flags: string[]; slug: string; isHome?: boolean }> = []
+  const pageDefs: Array<{
+    path: string
+    title: string
+    pageType: string
+    layout: Array<Record<string, unknown>>
+    flags: string[]
+    slug: string
+    isHome?: boolean
+  }> = []
   // Inner-page title band (live-site style): the page's own banner photo, else the default banner.
   const defaultBannerSrc = byPath.get('/blog')?.hero.backgroundImage
   const minimalHero = (heading: string, intro?: string | null, bannerSrc?: string | null) => ({
@@ -641,17 +1005,34 @@ async function main() {
 
   // Home
   {
-    const flags = [...home.editorialFlags, 'Home composed from source sections; section headings/ordering need approval.', 'Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage.', 'Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero.']
-    const video = home.sections.find((s): s is Extract<SectionDraft, { kind: 'video' }> => s.kind === 'video')
-    const richs = home.sections.filter((s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText')
+    const flags = [
+      ...home.editorialFlags,
+      'Home composed from source sections; section headings/ordering need approval.',
+      'Hero photo taken from the Exhibition Venue Branding page (India Wood / Hettich roadside branding) — confirm usage.',
+      'Promo video (>60 MB) not imported — supply a web-optimised MP4 (≤10 MB) to enable the video hero.',
+    ]
+    const video = home.sections.find(
+      (s): s is Extract<SectionDraft, { kind: 'video' }> => s.kind === 'video',
+    )
+    const richs = home.sections.filter(
+      (s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText',
+    )
     const whatWeDo = richs.find((r) => /what we do/i.test(blockText(r.body)))
     const aboutIntro = richs.find((r) => /about us/i.test(blockText(r.body)))
     const spark = richs.find((r) => /creative spark/i.test(blockText(r.body)))
     const projects = home.sections.find((s) => s.kind === 'projects')
-    const logos = home.sections.find((s): s is Extract<SectionDraft, { kind: 'logos' }> => s.kind === 'logos')
-    const cta = home.sections.filter((s): s is Extract<SectionDraft, { kind: 'cta' }> => s.kind === 'cta').find((c) => c.heading)
-    const testimonialsSection = home.sections.find((s): s is Extract<SectionDraft, { kind: 'testimonials' }> => s.kind === 'testimonials')
-    const wwdParas = whatWeDo ? whatWeDo.body.filter((b) => b.type === 'paragraph').map((b) => blockText([b])) : []
+    const logos = home.sections.find(
+      (s): s is Extract<SectionDraft, { kind: 'logos' }> => s.kind === 'logos',
+    )
+    const cta = home.sections
+      .filter((s): s is Extract<SectionDraft, { kind: 'cta' }> => s.kind === 'cta')
+      .find((c) => c.heading)
+    const testimonialsSection = home.sections.find(
+      (s): s is Extract<SectionDraft, { kind: 'testimonials' }> => s.kind === 'testimonials',
+    )
+    const wwdParas = whatWeDo
+      ? whatWeDo.body.filter((b) => b.type === 'paragraph').map((b) => blockText([b]))
+      : []
     const sparkHeading = spark?.body.find((b) => b.type === 'heading')
     const layout: Array<Record<string, unknown>> = [
       {
@@ -661,7 +1042,10 @@ async function main() {
         variant: 'slider',
         alignment: 'center',
         useAsPageHeading: true,
-        media: mediaId('https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp') ?? undefined,
+        media:
+          mediaId(
+            'https://advanintegrated.in/images/service/classy-exhibition-venue-branding-services-in-india.webp',
+          ) ?? undefined,
         // Additional slides: each uses a service page's own heading/tagline and campaign photo.
         slides: HERO_SLIDES.map((sl) => ({
           eyebrow: sl.eyebrow,
@@ -673,13 +1057,18 @@ async function main() {
         autoplay: true,
         interval: 7,
         video: mediaId(video?.src) ?? undefined,
-        primaryCta: internalLink(video?.cta?.href ?? '/contact', video?.cta?.label ?? 'Get to know more'),
+        primaryCta: internalLink(
+          video?.cta?.href ?? '/contact',
+          video?.cta?.label ?? 'Get to know more',
+        ),
         settings: settings(),
       },
       // “Our creative spark” band with the source “Our Work” button.
       {
         blockType: 'hero',
-        heading: sparkHeading ? blockText([sparkHeading]) : 'Our creative spark—your business advantage.',
+        heading: sparkHeading
+          ? blockText([sparkHeading])
+          : 'Our creative spark—your business advantage.',
         variant: 'minimal',
         alignment: 'center',
         useAsPageHeading: false,
@@ -688,7 +1077,9 @@ async function main() {
       },
       {
         blockType: 'serviceCards',
-        heading: whatWeDo ? blockText(whatWeDo.body.filter((b) => b.type === 'heading').slice(-1)) || 'What we do' : 'What we do',
+        heading: whatWeDo
+          ? blockText(whatWeDo.body.filter((b) => b.type === 'heading').slice(-1)) || 'What we do'
+          : 'What we do',
         intro: wwdParas.join(' ') || undefined,
         mode: 'groups',
         variant: 'cards',
@@ -701,25 +1092,52 @@ async function main() {
       layout.push({
         blockType: 'textImage',
         heading: aboutHeading ? blockText([aboutHeading]) : 'About us',
-        body: lex(aboutIntro.body.filter((b) => b !== aboutHeading).map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)), false),
+        body: lex(
+          aboutIntro.body
+            .filter((b) => b !== aboutHeading)
+            .map((b) => (b.type === 'heading' ? { ...b, level: 3 as const } : b)),
+          false,
+        ),
         media: storyImage,
         imagePosition: 'right',
         cta: internalLink('/about', 'Read More'),
         settings: settings('brand'),
       })
-    } else if (aboutIntro) layout.push({ blockType: 'richText', content: lex(aboutIntro.body), width: 'prose', settings: settings() })
+    } else if (aboutIntro)
+      layout.push({
+        blockType: 'richText',
+        content: lex(aboutIntro.body),
+        width: 'prose',
+        settings: settings(),
+      })
     if (projects)
       layout.push({
         blockType: 'portfolioGrid',
         heading: 'Our Work',
-        intro: blockText(richs.find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) || undefined,
+        intro:
+          blockText(richs.find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) ||
+          undefined,
         mode: 'recent',
         limit: 6,
         viewAllLabel: (projects as { cta?: { label: string } }).cta?.label ?? 'Explore All',
         settings: settings('dark'),
       })
-    if (testimonialsSection && testimonialIds.length) layout.push({ blockType: 'testimonials', heading: testimonialsSection.heading, testimonials: testimonialIds, variant: 'grid', settings: settings() })
-    if (logos) layout.push({ blockType: 'logoCloud', heading: logos.heading, mode: 'featured', limit: 30, settings: settings('brand') })
+    if (testimonialsSection && testimonialIds.length)
+      layout.push({
+        blockType: 'testimonials',
+        heading: testimonialsSection.heading,
+        testimonials: testimonialIds,
+        variant: 'grid',
+        settings: settings(),
+      })
+    if (logos)
+      layout.push({
+        blockType: 'logoCloud',
+        heading: logos.heading,
+        mode: 'featured',
+        limit: 30,
+        settings: settings('brand'),
+      })
     if (cta && formId && formId > 0)
       layout.push({
         blockType: 'enquiryForm',
@@ -729,9 +1147,21 @@ async function main() {
         showContactDetails: true,
         settings: { ...settings('default'), anchorId: 'enquiry' },
       })
-    flags.push('Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new.')
-    flags.push('Home follows the live-site section order (hero, creative-spark band, What we do, About, Our Work, logos, contact form).')
-    pageDefs.push({ path: '/', title: 'Home', slug: 'home', isHome: true, pageType: 'landing', layout, flags })
+    flags.push(
+      'Hero slider: slide headings are the taglines from the Metro, Inshop and Dealer Activation pages (trimmed; dealer tagline condensed from “Dealer activation services that empower dealers & hike your sales”); button labels are new.',
+    )
+    flags.push(
+      'Home follows the live-site section order (hero, creative-spark band, What we do, About, Our Work, logos, contact form).',
+    )
+    pageDefs.push({
+      path: '/',
+      title: 'Home',
+      slug: 'home',
+      isHome: true,
+      pageType: 'landing',
+      layout,
+      flags,
+    })
   }
   // Services index
 
@@ -741,23 +1171,66 @@ async function main() {
    * service of Brand Activation / Outdoor Ads as photo tiles.
    */
   function servicesHubLayout(p: ExtractedPage, flags: string[]): Array<Record<string, unknown>> {
-    const textImages = p.sections.filter((s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage')
-    const checklist = p.sections.find((s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText')
+    const textImages = p.sections.filter(
+      (s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage',
+    )
+    const checklist = p.sections.find(
+      (s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText',
+    )
     const retail = textImages.find((s) => /retail/i.test(s.heading ?? ''))
     const outdoor = textImages.find((s) => /outdoor/i.test(s.heading ?? ''))
-    const chapter = (s: Extract<SectionDraft, { kind: 'textImage' }> | undefined, anchorId: string, extra: BlockNode[] = []) =>
-      s ? sectionToBlocks({ ...s, body: [...s.body, ...extra] }, flags, 0).map((b) => ({ ...b, settings: { ...(b.settings as object), anchorId } })) : []
-    const tiles = (key: string, heading: string, intro: string | null | undefined, background: 'default' | 'muted', anchorId?: string) => {
+    const chapter = (
+      s: Extract<SectionDraft, { kind: 'textImage' }> | undefined,
+      anchorId: string,
+      extra: BlockNode[] = [],
+    ) =>
+      s
+        ? sectionToBlocks({ ...s, body: [...s.body, ...extra] }, flags, 0).map((b) => ({
+            ...b,
+            settings: { ...(b.settings as object), anchorId },
+          }))
+        : []
+    const tiles = (
+      key: string,
+      heading: string,
+      intro: string | null | undefined,
+      background: 'default' | 'muted',
+      anchorId?: string,
+    ) => {
       const group = groupIds.get(key)
-      return group ? [{ blockType: 'serviceCards', mode: 'group', group, variant: 'tiles', limit: 60, heading, intro: intro ?? undefined, settings: { ...settings(background), ...(anchorId ? { anchorId } : {}) } }] : []
+      return group
+        ? [
+            {
+              blockType: 'serviceCards',
+              mode: 'group',
+              group,
+              variant: 'tiles',
+              limit: 60,
+              heading,
+              intro: intro ?? undefined,
+              settings: { ...settings(background), ...(anchorId ? { anchorId } : {}) },
+            },
+          ]
+        : []
     }
     const ba = SERVICE_GROUPS.find((g) => g.key === 'brand-activation')
     const oa = SERVICE_GROUPS.find((g) => g.key === 'outdoor-ads')
     return [
       minimalHero(p.hero.heading ?? 'Services', p.hero.subheading, p.hero.backgroundImage),
-      { blockType: 'serviceCards', mode: 'groups', variant: 'index', settings: settings('default', 'compact') },
+      {
+        blockType: 'serviceCards',
+        mode: 'groups',
+        variant: 'index',
+        settings: settings('default', 'compact'),
+      },
       ...chapter(retail, 'retail-branding', checklist?.body ?? []),
-      ...tiles('brand-activation', ba?.name ?? 'Brand Activation', homeCards.get('brand-activation')?.text, 'muted', 'brand-activation'),
+      ...tiles(
+        'brand-activation',
+        ba?.name ?? 'Brand Activation',
+        homeCards.get('brand-activation')?.text,
+        'muted',
+        'brand-activation',
+      ),
       ...chapter(outdoor, 'outdoor-ads'),
       ...tiles('outdoor-ads', `All ${oa?.name ?? 'Outdoor Ads'} services`, null, 'default'),
     ]
@@ -781,7 +1254,9 @@ async function main() {
     const flags = [...p.editorialFlags]
     // Live layout: intro beside Mission / Vision cards; “Our Story” cards beside the team photo.
     const intro = p.sections[0]
-    const story = p.sections.find((s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage')
+    const story = p.sections.find(
+      (s): s is Extract<SectionDraft, { kind: 'textImage' }> => s.kind === 'textImage',
+    )
     const layout: Array<Record<string, unknown>> = []
     if (intro?.kind === 'richText') {
       const body = intro.body
@@ -792,7 +1267,10 @@ async function main() {
       for (let k = firstH4; k >= 0 && k < body.length; k++) {
         const b = body[k]!
         if (b.type === 'heading' && b.level === 4) items.push({ title: blockText([b]), text: '' })
-        else if (b.type === 'paragraph' && items.length) items[items.length - 1]!.text = [items[items.length - 1]!.text, blockText([b])].filter(Boolean).join(' ')
+        else if (b.type === 'paragraph' && items.length)
+          items[items.length - 1]!.text = [items[items.length - 1]!.text, blockText([b])]
+            .filter(Boolean)
+            .join(' ')
         else if (b.type === 'heading') break
       }
       layout.push({
@@ -806,23 +1284,48 @@ async function main() {
       })
     }
     if (story) {
-      const items: Array<{ title: string; text: string }> = [{ title: story.heading ?? 'How we got started', text: '' }]
+      const items: Array<{ title: string; text: string }> = [
+        { title: story.heading ?? 'How we got started', text: '' },
+      ]
       for (const b of story.body) {
         if (b.type === 'heading') items.push({ title: blockText([b]), text: '' })
-        else if (b.type === 'paragraph') items[items.length - 1]!.text = [items[items.length - 1]!.text, blockText([b])].filter(Boolean).join(' ')
+        else if (b.type === 'paragraph')
+          items[items.length - 1]!.text = [items[items.length - 1]!.text, blockText([b])]
+            .filter(Boolean)
+            .join(' ')
       }
-      layout.push({ blockType: 'featureList', style: 'bordered', heading: 'Our Story', items: items.filter((x) => x.text), sideImage: mediaId(story.image.src) ?? undefined, settings: settings('muted') })
+      layout.push({
+        blockType: 'featureList',
+        style: 'bordered',
+        heading: 'Our Story',
+        items: items.filter((x) => x.text),
+        sideImage: mediaId(story.image.src) ?? undefined,
+        settings: settings('muted'),
+      })
     }
     const logos = p.sections.find((s) => s.kind === 'logos')
     if (logos) layout.push(...sectionToBlocks(logos, flags, 2))
-    if (p.sections.some((s) => s.kind === 'team')) flags.push('Team section excluded pending client approval of names/photos.')
-    pageDefs.push({ path: '/about', title: p.hero.heading ?? 'About Us', slug: 'about', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'About Us', null, p.hero.backgroundImage), ...layout] })
+    if (p.sections.some((s) => s.kind === 'team'))
+      flags.push('Team section excluded pending client approval of names/photos.')
+    pageDefs.push({
+      path: '/about',
+      title: p.hero.heading ?? 'About Us',
+      slug: 'about',
+      pageType: 'standard',
+      flags,
+      layout: [minimalHero(p.hero.heading ?? 'About Us', null, p.hero.backgroundImage), ...layout],
+    })
   }
   // Our work
   {
     const p = byPath.get('/our-work')!
-    const flags = [...p.editorialFlags, 'Portfolio photos are 400×284 thumbnails on the source; request high-resolution originals.']
-    const gallery = p.sections.find((s): s is Extract<SectionDraft, { kind: 'gallery' }> => s.kind === 'gallery')
+    const flags = [
+      ...p.editorialFlags,
+      'Portfolio photos are 400×284 thumbnails on the source; request high-resolution originals.',
+    ]
+    const gallery = p.sections.find(
+      (s): s is Extract<SectionDraft, { kind: 'gallery' }> => s.kind === 'gallery',
+    )
     // Prefer the descriptive alt text used for the same photos on the home page (set on media import).
     pageDefs.push({
       path: '/our-work',
@@ -831,9 +1334,31 @@ async function main() {
       pageType: 'hub',
       flags,
       layout: [
-        minimalHero(p.hero.heading ?? 'Our Work', blockText(home.sections.filter((s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText').find((r) => /work closely/i.test(blockText(r.body)))?.body ?? []) || null, p.hero.backgroundImage),
-        { blockType: 'portfolioGrid', heading: 'Campaign stories', mode: 'recent', limit: 60, showFilters: true, settings: settings() },
-        ...(gallery ? sectionToBlocks({ ...gallery, heading: 'Project photographs' }, flags, 1).map((b) => ({ ...b, initialCount: 16 })) : []),
+        minimalHero(
+          p.hero.heading ?? 'Our Work',
+          blockText(
+            home.sections
+              .filter(
+                (s): s is Extract<SectionDraft, { kind: 'richText' }> => s.kind === 'richText',
+              )
+              .find((r) => /work closely/i.test(blockText(r.body)))?.body ?? [],
+          ) || null,
+          p.hero.backgroundImage,
+        ),
+        {
+          blockType: 'portfolioGrid',
+          heading: 'Campaign stories',
+          mode: 'recent',
+          limit: 60,
+          showFilters: true,
+          settings: settings(),
+        },
+        ...(gallery
+          ? sectionToBlocks({ ...gallery, heading: 'Project photographs' }, flags, 1).map((b) => ({
+              ...b,
+              initialCount: 16,
+            }))
+          : []),
       ],
     })
   }
@@ -841,12 +1366,25 @@ async function main() {
   {
     const p = byPath.get('/client')!
     const flags = [...p.editorialFlags]
-    pageDefs.push({ path: '/client', title: p.hero.heading ?? 'Our Clients', slug: 'client', pageType: 'standard', flags, layout: [minimalHero(p.hero.heading ?? 'Our Clients', null, p.hero.backgroundImage), ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j))] })
+    pageDefs.push({
+      path: '/client',
+      title: p.hero.heading ?? 'Our Clients',
+      slug: 'client',
+      pageType: 'standard',
+      flags,
+      layout: [
+        minimalHero(p.hero.heading ?? 'Our Clients', null, p.hero.backgroundImage),
+        ...p.sections.flatMap((s, j) => sectionToBlocks(s, flags, j)),
+      ],
+    })
   }
   // Contact
   {
     const p = byPath.get('/contact')!
-    const flags = [...p.editorialFlags, 'Business hours conflict on source (9–6 vs 10–6); contact-page hours used pending confirmation.']
+    const flags = [
+      ...p.editorialFlags,
+      'Business hours conflict on source (9–6 vs 10–6); contact-page hours used pending confirmation.',
+    ]
     const body = p.sections.flatMap((s) => (s.kind === 'richText' ? s.body : []))
     const h2 = body.findIndex((b) => b.type === 'heading')
     const eyebrow = h2 > 0 ? blockText(body.slice(0, h2)) : undefined
@@ -860,9 +1398,28 @@ async function main() {
       layout: [
         minimalHero(p.hero.heading ?? 'Contact', null, p.hero.backgroundImage),
         ...(formId && formId > 0
-          ? [{ blockType: 'enquiryForm', layout: 'formLeft', eyebrow, heading: h2 >= 0 ? blockText([body[h2]!]) : 'Get in Touch', intro: intro ? blockText([intro]) : undefined, form: formId, showContactDetails: true, settings: { ...settings(), anchorId: 'enquiry' } }]
+          ? [
+              {
+                blockType: 'enquiryForm',
+                layout: 'formLeft',
+                eyebrow,
+                heading: h2 >= 0 ? blockText([body[h2]!]) : 'Get in Touch',
+                intro: intro ? blockText([intro]) : undefined,
+                form: formId,
+                showContactDetails: true,
+                settings: { ...settings(), anchorId: 'enquiry' },
+              },
+            ]
           : []),
-        { blockType: 'contactDetails', eyebrow: 'Find us', heading: 'Visit Our Office in Bengaluru', showHours: false, showWhatsApp: true, showMap: true, settings: settings() },
+        {
+          blockType: 'contactDetails',
+          eyebrow: 'Find us',
+          heading: 'Visit Our Office in Bengaluru',
+          showHours: false,
+          showWhatsApp: true,
+          showMap: true,
+          settings: settings(),
+        },
       ],
     })
   }
@@ -875,17 +1432,45 @@ async function main() {
       slug: 'blog',
       pageType: 'hub',
       flags: [...p.editorialFlags],
-      layout: [minimalHero(p.hero.heading ?? 'Latest Blogs', null, p.hero.backgroundImage), { blockType: 'articleFeed', mode: 'recent', displayType: 'all', limit: 12, paginate: true, settings: settings() }],
+      layout: [
+        minimalHero(p.hero.heading ?? 'Latest Blogs', null, p.hero.backgroundImage),
+        {
+          blockType: 'articleFeed',
+          mode: 'recent',
+          displayType: 'all',
+          limit: 12,
+          paginate: true,
+          settings: settings(),
+        },
+      ],
     })
   }
   // Legal
   for (const lp of ['/privacy-policy', '/terms-conditions']) {
     const p = byPath.get(lp)!
-    const flags = [...p.editorialFlags, 'Legal text migrated verbatim; requires client/legal review (do not invent clauses).']
-    const body = p.sections.flatMap((s) => (s.kind === 'richText' ? s.body : s.kind === 'textImage' ? s.body : []))
-    const h1 = p.hero.heading ?? (lp === '/privacy-policy' ? 'Privacy Policy' : 'Terms and Conditions')
-    const withoutH1 = body.filter((b, i) => !(i < 2 && b.type === 'heading' && blockText([b]) === h1))
-    pageDefs.push({ path: lp, title: h1, slug: lp.slice(1), pageType: 'legal', flags, layout: [minimalHero(h1), { blockType: 'richText', content: lex(withoutH1), width: 'document', settings: settings() }] })
+    const flags = [
+      ...p.editorialFlags,
+      'Legal text migrated verbatim; requires client/legal review (do not invent clauses).',
+    ]
+    const body = p.sections.flatMap((s) =>
+      s.kind === 'richText' ? s.body : s.kind === 'textImage' ? s.body : [],
+    )
+    const h1 =
+      p.hero.heading ?? (lp === '/privacy-policy' ? 'Privacy Policy' : 'Terms and Conditions')
+    const withoutH1 = body.filter(
+      (b, i) => !(i < 2 && b.type === 'heading' && blockText([b]) === h1),
+    )
+    pageDefs.push({
+      path: lp,
+      title: h1,
+      slug: lp.slice(1),
+      pageType: 'legal',
+      flags,
+      layout: [
+        minimalHero(h1),
+        { blockType: 'richText', content: lex(withoutH1), width: 'document', settings: settings() },
+      ],
+    })
   }
 
   const pageIdByPath = new Map<string, number>()
@@ -899,7 +1484,14 @@ async function main() {
       draftable: true,
       contentType: 'page',
       flags: def.flags,
-      data: { title: def.title, slug: def.slug, isHome: def.isHome ?? false, pageType: def.pageType, layout: def.layout, meta: seoFrom(src, def.flags) },
+      data: {
+        title: def.title,
+        slug: def.slug,
+        isHome: def.isHome ?? false,
+        pageType: def.pageType,
+        layout: def.layout,
+        meta: seoFrom(src, def.flags),
+      },
     })
     if (id && id > 0) {
       pageIdByPath.set(def.path, id)
@@ -915,7 +1507,15 @@ async function main() {
       headingLink: internalLink(g.hubPath, g.name),
       links: servicePages
         .filter((sp) => navGroup.get(sp.path) === g.key && sp.path !== g.hubPath)
-        .map((sp) => ref(sp.path, TITLE_OVERRIDES[sp.path]?.navigationLabel ?? navLabel.get(sp.path) ?? sp.hero.heading ?? sp.path)),
+        .map((sp) =>
+          ref(
+            sp.path,
+            TITLE_OVERRIDES[sp.path]?.navigationLabel ??
+              navLabel.get(sp.path) ??
+              sp.hero.heading ??
+              sp.path,
+          ),
+        ),
     }))
     await payload.updateGlobal({
       slug: 'header',
@@ -944,10 +1544,20 @@ async function main() {
           { heading: 'Services', links: SERVICE_GROUPS.map((g) => ref(g.hubPath, g.name)) },
           {
             heading: 'Quick links',
-            links: [ref('/about', 'About Us'), ref('/services', 'Services'), ref('/our-work', 'Our Work'), ref('/client', 'Our Clients'), ref('/blog', 'Blog'), ref('/contact', 'Contact Us')],
+            links: [
+              ref('/about', 'About Us'),
+              ref('/services', 'Services'),
+              ref('/our-work', 'Our Work'),
+              ref('/client', 'Our Clients'),
+              ref('/blog', 'Blog'),
+              ref('/contact', 'Contact Us'),
+            ],
           },
         ] as never,
-        legalLinks: [ref('/terms-conditions', 'Terms & Conditions'), ref('/privacy-policy', 'Privacy Policy')] as never,
+        legalLinks: [
+          ref('/terms-conditions', 'Terms & Conditions'),
+          ref('/privacy-policy', 'Privacy Policy'),
+        ] as never,
         copyright: 'AD Vantage Integrated Marketing',
       },
     })
@@ -972,7 +1582,8 @@ async function main() {
           region: 'Karnataka',
           postalCode: '560095',
           country: 'IN',
-          mapQuery: 'No 57, Huligadrivasa, 17th H Main, KHB Colony, Koramangala 5th Block, Bengaluru 560095',
+          mapQuery:
+            'No 57, Huligadrivasa, 17th H Main, KHB Colony, Koramangala 5th Block, Bengaluru 560095',
           // Embed of the business's Google Maps listing, supplied by AD Vantage (2026-12-17).
           mapEmbedUrl:
             'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3574.6448506238676!2d77.61816569999999!3d12.935616699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae154e96b4a4bb%3A0x514a685fed5d7e98!2sAD%20Vantage%20Integrated%20Marketing!5e1!3m2!1sen!2sin!4v1797517475452!5m2!1sen!2sin',
@@ -986,7 +1597,9 @@ async function main() {
           { platform: 'linkedin', url: 'https://www.linkedin.com/company/advan-integrated' },
         ],
         defaultBanner: mediaId(byPath.get('/blog')?.hero.backgroundImage) ?? undefined,
-        corporateProfile: mediaId('https://advanintegrated.in/images/Corporate-Profile-AD-Vantage-V11.2025.pdf') ?? undefined,
+        corporateProfile:
+          mediaId('https://advanintegrated.in/images/Corporate-Profile-AD-Vantage-V11.2025.pdf') ??
+          undefined,
         schemaType: 'LocalBusiness',
         verificationNotes:
           'Migrated 2026-12-16 from advanintegrated.in. To verify: business hours (header 9–6 + weekends by appointment vs contact page 10–6), legal company name, enquiry email (nhrao@ vs info@), markets served.',
@@ -1000,7 +1613,8 @@ async function main() {
         titleSuffix: ' | AD Vantage',
         defaultTitle: home.meta.title ?? 'AD Vantage Integrated Marketing',
         defaultDescription: home.meta.description ?? undefined,
-        defaultOgImage: mediaId('https://advanintegrated.in/images/advanintegrated.webp') ?? undefined,
+        defaultOgImage:
+          mediaId('https://advanintegrated.in/images/advanintegrated.webp') ?? undefined,
         allowIndexing: false,
         analyticsMode: 'none',
         requireConsent: true,
@@ -1014,23 +1628,44 @@ async function main() {
     sourceKey: 'redirect:/index',
     where: { fromKey: { equals: '/index' } },
     contentType: 'redirect',
-    data: { from: '/index', toType: 'reference', toReference: resolveLink('/') ?? undefined, reason: 'migration', active: true, notes: 'Source site served /index as an alias of the home page (301).' },
+    data: {
+      from: '/index',
+      toType: 'reference',
+      toReference: resolveLink('/') ?? undefined,
+      reason: 'migration',
+      active: true,
+      notes: 'Source site served /index as an alias of the home page (301).',
+    },
   })
 
   /* ---- relink pass: internal links → document references ---- */
   let relinked = 0
   if (!DRY) {
     for (const collection of ['services', 'posts', 'pages'] as const) {
-      const all = await payload.find({ collection, limit: 500, depth: 0, overrideAccess: true, draft: true })
+      const all = await payload.find({
+        collection,
+        limit: 500,
+        depth: 0,
+        overrideAccess: true,
+        draft: true,
+      })
       for (const doc of all.docs) {
         const d = doc as unknown as Record<string, unknown>
         let changed = false
         if (d.body) changed = relinkLexical(d.body, resolveLink) || changed
         for (const b of (d.layout ?? []) as Array<Record<string, unknown>>) {
-          for (const k of ['content', 'body', 'intro']) if (b[k] && typeof b[k] === 'object') changed = relinkLexical(b[k], resolveLink) || changed
+          for (const k of ['content', 'body', 'intro'])
+            if (b[k] && typeof b[k] === 'object')
+              changed = relinkLexical(b[k], resolveLink) || changed
         }
         if (changed) {
-          await payload.update({ collection, id: doc.id, data: { body: d.body, layout: d.layout, _status: 'published' } as never, overrideAccess: true, context: CTX })
+          await payload.update({
+            collection,
+            id: doc.id,
+            data: { body: d.body, layout: d.layout, _status: 'published' } as never,
+            overrideAccess: true,
+            context: CTX,
+          })
           relinked++
         }
       }
@@ -1053,9 +1688,14 @@ async function main() {
     missingMedia: [...missingMedia].sort(),
     rows: log,
   }
-  await writeFile(path.join(REPORT_DIR, DRY ? 'import-dry-run.json' : 'import-run.json'), JSON.stringify(report, null, 2))
+  await writeFile(
+    path.join(REPORT_DIR, DRY ? 'import-dry-run.json' : 'import-run.json'),
+    JSON.stringify(report, null, 2),
+  )
   console.log('[import] counts', JSON.stringify(counts))
-  console.log(`[import] relinked ${relinked}; missing media refs ${missingMedia.size}; errors ${log.filter((r) => r.outcome === 'error').length}`)
+  console.log(
+    `[import] relinked ${relinked}; missing media refs ${missingMedia.size}; errors ${log.filter((r) => r.outcome === 'error').length}`,
+  )
   if (!DRY) await purgeSiteCache()
 }
 
@@ -1063,9 +1703,14 @@ async function main() {
 async function purgeSiteCache() {
   const url = process.env.NEXT_PUBLIC_SERVER_URL
   const secret = process.env.REVALIDATE_SECRET
-  if (!url || !secret) return console.log('[import] cache purge skipped (REVALIDATE_SECRET not set)')
+  if (!url || !secret)
+    return console.log('[import] cache purge skipped (REVALIDATE_SECRET not set)')
   try {
-    const res = await fetch(`${url}/next/revalidate`, { method: 'POST', headers: { 'x-revalidate-secret': secret }, signal: AbortSignal.timeout(15_000) })
+    const res = await fetch(`${url}/next/revalidate`, {
+      method: 'POST',
+      headers: { 'x-revalidate-secret': secret },
+      signal: AbortSignal.timeout(15_000),
+    })
     console.log(`[import] site cache purge: HTTP ${res.status}`)
   } catch {
     console.log('[import] site cache purge skipped (site not reachable)')

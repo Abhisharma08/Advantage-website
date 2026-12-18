@@ -177,6 +177,14 @@ function FeatureIcon({ item, tone }: { item: FeatureItem; tone: 'plain' | 'onGre
     )
   }
   if (item.icon) {
+    if (tone === 'tile') {
+      // Same navy tile as uploaded icon artwork, so mixed lists look consistent.
+      return (
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[var(--radius-md)] bg-ink text-route">
+          <Icon name={item.icon} className="h-7 w-7" />
+        </span>
+      )
+    }
     return (
       <span className={tone === 'onGreen' ? 'text-white' : 'text-route'}>
         <Icon name={item.icon} className="h-10 w-10 shrink-0" />

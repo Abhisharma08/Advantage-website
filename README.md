@@ -2,6 +2,8 @@
 
 A CMS-driven rebuild of https://advanintegrated.in/ on **Next.js 16 (App Router) + Payload CMS 3 + PostgreSQL**, with the existing content, URLs, services and articles migrated.
 
+**Handover:** a complete overview — tech stack, architecture, CMS, features, security, configuration, deployment and the go-live checklist — is in [docs/HANDOVER.md](docs/HANDOVER.md).
+
 Every page, section, navigation item, contact detail, form and article is editable in the CMS at `/admin`. Pages are built from 24 reusable sections that editors can add, reorder, duplicate and remove.
 
 | | |

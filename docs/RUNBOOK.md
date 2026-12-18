@@ -24,7 +24,7 @@ Copy `.env.example`; set per environment (never reuse staging secrets in product
 ```bash
 # 1. Backup first (see §6). 2. Apply migrations as a one-off job:
 DATABASE_URL=… PAYLOAD_SECRET=… pnpm migration:run
-# 3. Build the image (build reads published content to pre-render pages):
+# 3. Build the image (the build reads the database for the shared layout):
 DATABASE_URL=… PAYLOAD_SECRET=… docker build \
   --secret id=database_url,env=DATABASE_URL --secret id=payload_secret,env=PAYLOAD_SECRET \
   --build-arg NEXT_PUBLIC_SERVER_URL=https://advanintegrated.in -t advantage-web:<git-sha> .

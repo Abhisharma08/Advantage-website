@@ -20,7 +20,7 @@ Additional verification performed during development:
 - Docker image (`linux`, Node 24 alpine): built with DB build-secrets, container `healthy`, runs as `nextjs`; routes, case/slash redirects, 404, `/_next/image` verified.
 - Admin live preview verified in the browser (iframe through `/next/preview`, draft banner shown).
 
-## What the suites cover (master prompt §16)
+## What the suites cover
 
 | Area | Evidence |
 |---|---|

@@ -1,0 +1,12 @@
+{
+  "name": "advantage-website",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "pnpm install --frozen-lockfile --config.node-linker=hoisted",
+    "build": "pnpm exec adapter-nextjs",
+    "output_directory": ".amplify"
+  }
+}

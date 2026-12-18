@@ -61,3 +61,8 @@ node_modules/
 /test-results/
 /playwright-report/
 /data/source/screenshots/
+/.amplify/
+
+# Neon connection string for the Amplify client preview (never commit)
+/.env.neon
+.neon

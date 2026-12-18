@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   // Trailing slashes are normalised by src/proxy.ts together with case, in a single redirect.
   skipTrailingSlashRedirect: true,
   images: {
+    // Hosts whose image optimiser cannot fetch CMS-served files (AWS Amplify) set NEXT_IMAGE_UNOPTIMIZED=true:
+    // the CMS already stores WebP renditions in four sizes, and components pick the right one.
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === 'true',
     localPatterns: [{ pathname: '/api/media/file/**' }],
     remotePatterns: mediaHost
       ? [

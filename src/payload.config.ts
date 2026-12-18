@@ -51,23 +51,29 @@ const plugins: Plugin[] = [
 ]
 
 // S3-compatible media storage (production / MinIO). Local disk is used when no bucket is configured.
-if (process.env.S3_BUCKET) {
-  plugins.push(
-    s3Storage({
-      collections: { media: true },
-      bucket: process.env.S3_BUCKET,
-      config: {
-        endpoint: process.env.S3_ENDPOINT || undefined,
-        region: process.env.S3_REGION || 'auto',
-        forcePathStyle: process.env.S3_FORCE_PATH_STYLE === 'true',
-        credentials: {
-          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
-        },
-      },
-    }),
-  )
-}
+// On AWS Amplify an S3 integration provides BUCKET_NAME / BUCKET_REGION and the app's role supplies
+// credentials, so access keys are only passed when set (S3-compatible services such as MinIO or R2).
+// The plugin is always registered with alwaysInsertFields, so the database schema (its hidden
+// _objectKey field) is the same with and without a bucket, and one set of migrations fits both.
+const mediaBucket = process.env.S3_BUCKET || process.env.BUCKET_NAME
+const s3AccessKeyId = process.env.S3_ACCESS_KEY_ID
+const s3SecretAccessKey = process.env.S3_SECRET_ACCESS_KEY
+plugins.push(
+  s3Storage({
+    enabled: Boolean(mediaBucket),
+    alwaysInsertFields: true,
+    collections: { media: true },
+    bucket: mediaBucket ?? '',
+    config: {
+      endpoint: process.env.S3_ENDPOINT || undefined,
+      region: process.env.S3_REGION || process.env.BUCKET_REGION || 'auto',
+      forcePathStyle: process.env.S3_FORCE_PATH_STYLE === 'true',
+      ...(s3AccessKeyId && s3SecretAccessKey
+        ? { credentials: { accessKeyId: s3AccessKeyId, secretAccessKey: s3SecretAccessKey } }
+        : {}),
+    },
+  }),
+)
 
 export default buildConfig({
   serverURL,
@@ -133,13 +139,13 @@ export default buildConfig({
             host: process.env.SMTP_HOST,
             port: Number(process.env.SMTP_PORT ?? 587),
             secure: process.env.SMTP_SECURE === 'true',
-            auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+            auth: process.env.SMTP_USER
+              ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+              : undefined,
           },
         })
       : undefined,
-  endpoints: [
-    enquiryEndpoint,
-  ],
+  endpoints: [enquiryEndpoint],
   jobs: {
     tasks: [
       {
@@ -157,10 +163,15 @@ export default buildConfig({
     shouldAutoRun: () => process.env.JOBS_AUTORUN !== 'false',
     jobsCollectionOverrides: ({ defaultJobsCollection }) => ({
       ...defaultJobsCollection,
-      admin: { ...(defaultJobsCollection.admin ?? {}), group: 'Administration', hidden: ({ user }) => !(user as { roles?: string[] } | null)?.roles?.includes('admin') },
+      admin: {
+        ...(defaultJobsCollection.admin ?? {}),
+        group: 'Administration',
+        hidden: ({ user }) => !(user as { roles?: string[] } | null)?.roles?.includes('admin'),
+      },
     }),
     access: {
-      run: ({ req }) => Boolean((req.user as { roles?: string[] } | null)?.roles?.includes('admin')),
+      run: ({ req }) =>
+        Boolean((req.user as { roles?: string[] } | null)?.roles?.includes('admin')),
     },
   },
   sharp,

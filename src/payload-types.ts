@@ -364,6 +364,8 @@ export interface Media {
   rightsNotes?: string | null;
   sourceUrl?: string | null;
   sha256?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -3046,6 +3048,8 @@ export interface MediaSelect<T extends boolean = true> {
   rightsNotes?: T;
   sourceUrl?: T;
   sha256?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

@@ -1,0 +1,7 @@
+# Not needed to build the site; kept out of Amplify uploads.
+*.docx
+/data/reports/
+/docs/
+/tests/
+/test-results/
+/playwright-report/

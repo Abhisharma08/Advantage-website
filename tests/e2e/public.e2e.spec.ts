@@ -169,6 +169,19 @@ test.describe('public site', () => {
     await expect(cards).toHaveCount(total)
   })
 
+  test('files from the previous website redirect to the media library', async ({ request }) => {
+    const res = await request.get('/images/Corporate-Profile-AD-Vantage-V11.2025.pdf', {
+      maxRedirects: 0,
+    })
+    expect(res.status()).toBe(301)
+    const location = res.headers()['location'] ?? ''
+    expect(location).toContain('/api/media/file/')
+    const file = await request.get(location)
+    expect(file.status()).toBe(200)
+    expect(file.headers()['content-type']).toContain('pdf')
+    expect((await request.get('/images/no-such-file.webp', { maxRedirects: 0 })).status()).toBe(404)
+  })
+
   test('mobile menu is keyboard operable', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only')
     await page.goto('/')

@@ -106,8 +106,9 @@ can.
 | A | `@` | server IP |
 | A | `www` | server IP |
 
-Do the same for every domain in `REDIRECT_DOMAINS` (currently `advanintegrated.com` and
-`advanintegrated.co.in`): an `A` record for `@` to the server IP, and `www` as an `A` record to the
+`advanintegrated.com` and `advanintegrated.co.in` currently stay on GoDaddy domain forwarding to
+`advanintegrated.in` (it forwards the home page only), and `REDIRECT_DOMAINS` is empty. To serve
+them from this server instead, list them in `REDIRECT_DOMAINS`, then do the same DNS change for each: an `A` record for `@` to the server IP, and `www` as an `A` record to the
 server IP or a `CNAME` to `@`. Turn off any registrar "domain forwarding" on them: the server does
 the redirect, keeping the path (GoDaddy's forwarding only redirected the home page). Leave
 `MX` and other mail records alone.

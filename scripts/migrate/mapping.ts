@@ -80,7 +80,8 @@ export const CLIENT_LOGOS: Record<string, string> = {
   agrimlogo: 'Agrim',
   ariseNshine: 'Arise N Shine',
   continental: 'Continental',
-  ei: 'EI',
+  // ei (Empire Interior Products) removed at AD Vantage's request on 2026-12-24; the CMS record is
+  // kept as Rejected (hidden).
   hearzap: 'HearZap',
   hewlet: 'Hewlett Packard Enterprise',
   hikoki: 'HiKOKI',

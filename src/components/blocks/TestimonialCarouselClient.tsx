@@ -119,7 +119,8 @@ export function TestimonialCarouselClient({
           {items.map((t, i) => {
             const active = i === index
             return (
-              <figure
+              // The slide semantics sit on a wrapper: <figure> may not take role="group".
+              <div
                 key={t.id}
                 role="group"
                 aria-roledescription="slide"
@@ -134,32 +135,34 @@ export function TestimonialCarouselClient({
                     : 'pointer-events-none translate-x-6 opacity-0',
                 ].join(' ')}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 48 36"
-                  className="h-10 w-14 text-route sm:h-12 sm:w-16"
-                  fill="currentColor"
-                >
-                  <path d="M0 36V22C0 9.5 6.4 2.2 19.2 0l2 4.6C14.4 6.4 11 10.4 10.6 16.6H20V36H0zm28 0V22C28 9.5 34.4 2.2 47.2 0l.8 4.6c-6.8 1.8-10.2 5.8-10.6 12H48V36H28z" />
-                </svg>
-                <blockquote className="mt-6 text-[clamp(1.2rem,1rem+0.8vw,1.65rem)] leading-relaxed font-medium text-white">
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-8 flex items-center gap-4">
-                  <span
+                <figure>
+                  <svg
                     aria-hidden="true"
-                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-route text-step-0 font-bold text-night"
+                    viewBox="0 0 48 36"
+                    className="h-10 w-14 text-route sm:h-12 sm:w-16"
+                    fill="currentColor"
                   >
-                    {initials(t.name)}
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-white">{t.name}</span>
-                    {t.detail ? (
-                      <span className="block text-step--1 text-white/70">{t.detail}</span>
-                    ) : null}
-                  </span>
-                </figcaption>
-              </figure>
+                    <path d="M0 36V22C0 9.5 6.4 2.2 19.2 0l2 4.6C14.4 6.4 11 10.4 10.6 16.6H20V36H0zm28 0V22C28 9.5 34.4 2.2 47.2 0l.8 4.6c-6.8 1.8-10.2 5.8-10.6 12H48V36H28z" />
+                  </svg>
+                  <blockquote className="mt-6 text-[clamp(1.2rem,1rem+0.8vw,1.65rem)] leading-relaxed font-medium text-white">
+                    {t.quote}
+                  </blockquote>
+                  <figcaption className="mt-8 flex items-center gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-route text-step-0 font-bold text-night"
+                    >
+                      {initials(t.name)}
+                    </span>
+                    <span>
+                      <span className="block font-semibold text-white">{t.name}</span>
+                      {t.detail ? (
+                        <span className="block text-step--1 text-white/70">{t.detail}</span>
+                      ) : null}
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
             )
           })}
         </div>

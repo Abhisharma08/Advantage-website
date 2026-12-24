@@ -66,3 +66,6 @@ node_modules/
 # Neon connection string for the Amplify client preview (never commit)
 /.env.neon
 .neon
+
+# Production settings filled in on the server (never commit)
+/deploy/.env.production

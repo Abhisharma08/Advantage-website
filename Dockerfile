@@ -19,12 +19,21 @@ FROM base AS deps
 COPY package.json pnpm-lock.yaml .npmrc ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
+# Migrations only (dependencies + source, no build): applies schema changes before a build.
+FROM base AS migrator
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+ENV NODE_ENV=production
+CMD ["pnpm", "migration:run"]
+
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ARG NEXT_PUBLIC_SERVER_URL
+# Public Turnstile site key: read in the browser, so it is fixed at build time.
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 ARG SKIP_BUILD_STATIC_GENERATION=false
-ENV NEXT_PUBLIC_SERVER_URL=${NEXT_PUBLIC_SERVER_URL} SKIP_BUILD_STATIC_GENERATION=${SKIP_BUILD_STATIC_GENERATION} NODE_ENV=production
+ENV NEXT_PUBLIC_SERVER_URL=${NEXT_PUBLIC_SERVER_URL} NEXT_PUBLIC_TURNSTILE_SITE_KEY=${NEXT_PUBLIC_TURNSTILE_SITE_KEY} SKIP_BUILD_STATIC_GENERATION=${SKIP_BUILD_STATIC_GENERATION} NODE_ENV=production
 RUN --mount=type=secret,id=database_url,env=DATABASE_URL \
     --mount=type=secret,id=payload_secret,env=PAYLOAD_SECRET \
     PAYLOAD_SECRET=${PAYLOAD_SECRET:-build-only-placeholder-secret-not-used-at-runtime-000} pnpm build

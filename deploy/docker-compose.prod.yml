@@ -1,0 +1,103 @@
+# Production on a single VPS: PostgreSQL + the site + Caddy (HTTPS).
+# Run from the repository root with the server's settings in deploy/.env.production:
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env.production <command>
+# Full procedure: docs/DEPLOY-VPS.md
+name: advantage-prod
+
+services:
+  postgres:
+    # Same major version as the preview database (Neon), so its dump restores as-is.
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-advantage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-advantage}
+    # Loopback only: reachable from this server (builds, backups), never from the internet.
+    ports:
+      - '127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432'
+    volumes:
+      # PostgreSQL 18 images keep data under /var/lib/postgresql/<version>.
+      - pgdata:/var/lib/postgresql
+    networks: [private]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # One-off: apply database migrations before a build or release.
+  #   docker compose ... run --rm migrate
+  migrate:
+    profiles: [tools]
+    build:
+      context: ..
+      target: migrator
+    image: advantage-migrate:latest
+    env_file: .env.production
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-advantage}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-advantage}
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [private]
+
+  app:
+    build:
+      context: ..
+      # The build reads the database (shared layout), reached on the host's loopback port.
+      network: host
+      args:
+        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:?Set NEXT_PUBLIC_SERVER_URL}
+        # Browser-side value: changing it needs a rebuild, not only a restart.
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+      secrets: [database_url, payload_secret]
+    image: advantage-web:latest
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-advantage}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-advantage}
+      MEDIA_DIR: /app/media
+      # Caddy appends the visitor's address to X-Forwarded-For: one trusted proxy.
+      TRUST_PROXY: 'true'
+      TRUST_PROXY_HOPS: '1'
+      INTERNAL_URL: http://127.0.0.1:3000
+    volumes:
+      - media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [private]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+    networks: [private]
+
+secrets:
+  database_url:
+    environment: BUILD_DATABASE_URL
+  payload_secret:
+    environment: PAYLOAD_SECRET
+
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:
+
+networks:
+  private:

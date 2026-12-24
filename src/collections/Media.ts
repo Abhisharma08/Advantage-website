@@ -62,7 +62,8 @@ export const Media: CollectionConfig = {
     afterChange: [async ({ doc, req }) => (await revalidate(req, [CONTENT_TAG]), doc)],
   },
   upload: {
-    staticDir: path.resolve(dirname, '../../media'),
+    // Uploads on local disk (when no S3 bucket is configured). MEDIA_DIR pins it in containers.
+    staticDir: process.env.MEDIA_DIR || path.resolve(dirname, '../../media'),
     mimeTypes: ALLOWED_MIME_TYPES,
     focalPoint: true,
     crop: true,

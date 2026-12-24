@@ -315,12 +315,12 @@ All settings are environment variables; [.env.example](.env.example) lists each 
 
 ## Deployment and operations
 
-One Docker image runs anywhere containers run, with managed PostgreSQL and an S3-compatible bucket behind a TLS reverse proxy or CDN. Verified locally; production infrastructure is still to be chosen. Full procedures: [docs/RUNBOOK.md](docs/RUNBOOK.md) and [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
+The live site runs on a single VPS with Docker: PostgreSQL 18, the site with uploads on a disk volume, and Caddy for HTTPS with automatic certificates (`deploy/`). Step-by-step: **[docs/DEPLOY-VPS.md](docs/DEPLOY-VPS.md)**, rehearsed end to end locally. The client-approval preview runs on AWS Amplify with Neon and S3. General procedures: [docs/RUNBOOK.md](docs/RUNBOOK.md) and [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
 
 **Release**
 
 1. Back up the database and the media bucket together.
-2. Run migrations as a one-off step: `DATABASE_URL=… PAYLOAD_SECRET=… pnpm migration:run` (all 12 only add to the schema).
+2. Run migrations as a one-off step: `DATABASE_URL=… PAYLOAD_SECRET=… pnpm migration:run` (all 14 only add to the schema).
 3. Build with secrets passed as BuildKit secrets:
    ```bash
    docker build --secret id=database_url,env=DATABASE_URL --secret id=payload_secret,env=PAYLOAD_SECRET \
@@ -385,6 +385,7 @@ One Docker image runs anywhere containers run, with managed PostgreSQL and an S3
 
 | Document | For |
 | --- | --- |
+| [docs/DEPLOY-VPS.md](docs/DEPLOY-VPS.md) | Going live and updating on the VPS: setup, content, DNS, backups, rollback |
 | [docs/HANDOVER.md](docs/HANDOVER.md) | Client handover summary |
 | [docs/EDITOR-GUIDE.md](docs/EDITOR-GUIDE.md) | Editors: sections, media, publishing, SEO settings |
 | [docs/RUNBOOK.md](docs/RUNBOOK.md) | Operations: architecture, environment, release, caching, monitoring, backups, security controls |

@@ -212,6 +212,8 @@ export function workFromCase(
 
 export function WorkCard({ item, headingLevel = 3 }: { item: WorkItem; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? 'h2' : 'h3'
+  // The campaign graphic already carries its own headline, so the card adds only who it was for
+  // and a short title; the summary lives on the campaign page.
   return (
     <article className="group relative">
       <div className="overflow-hidden rounded-[var(--radius-md)] bg-rule">
@@ -219,26 +221,28 @@ export function WorkCard({ item, headingLevel = 3 }: { item: WorkItem; headingLe
           media={item.cover as never}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
           size="card"
-          imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
         />
       </div>
       {item.clientName ? (
-        <p className="mt-4 text-step--1 font-semibold text-signal [.on-dark_&]:text-route">
+        <p className="mt-4 text-step--1 font-medium text-signal [.on-dark_&]:text-route">
           {item.clientName}
         </p>
       ) : null}
-      <H className="mt-1 text-step-1">
+      <H
+        className={[
+          'line-clamp-2 text-step-0 leading-snug font-medium tracking-normal',
+          item.clientName ? 'mt-1' : 'mt-4',
+        ].join(' ')}
+      >
         <Link
           href={encodePathForUrl(item.path)}
-          className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
+          className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
           data-track="view_case_study"
         >
           {item.title}
         </Link>
       </H>
-      {item.summary ? (
-        <p className="mt-2 line-clamp-2 text-stone [.on-dark_&]:text-white/80">{item.summary}</p>
-      ) : null}
     </article>
   )
 }

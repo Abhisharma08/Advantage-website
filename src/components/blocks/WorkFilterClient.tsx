@@ -21,23 +21,31 @@ export function WorkFilterClient({
   return (
     <div>
       {filters.length > 1 ? (
-        <div role="group" aria-label="Filter work by service" className="mb-8 flex flex-wrap gap-2">
-          <FilterButton pressed={active === null} onClick={() => setActive(null)}>
-            All work
-          </FilterButton>
-          {filters.map((f) => (
-            <FilterButton key={f.id} pressed={active === f.id} onClick={() => setActive(f.id)}>
-              {f.label}
-            </FilterButton>
-          ))}
+        <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label htmlFor="work-filter" className="font-medium text-ink">
+            Show work for
+          </label>
+          <select
+            id="work-filter"
+            value={active ?? ''}
+            onChange={(e) => setActive(e.target.value ? Number(e.target.value) : null)}
+            className="min-h-11 rounded-full border border-ink/20 bg-white py-2 pr-10 pl-4 text-ink"
+          >
+            <option value="">All services</option>
+            {filters.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.label}
+              </option>
+            ))}
+          </select>
+          <p className="text-step--1 text-stone" aria-live="polite">
+            {shown.length} {shown.length === 1 ? 'project' : 'projects'}
+          </p>
         </div>
       ) : null}
-      <p className="sr-only" aria-live="polite">
-        Showing {shown.length} projects
-      </p>
       <ul
         className={[
-          'grid gap-x-8 gap-y-12 sm:grid-cols-2',
+          'grid gap-x-8 gap-y-14 sm:grid-cols-2',
           items.length >= 3 ? 'lg:grid-cols-3' : '',
         ].join(' ')}
       >
@@ -46,29 +54,5 @@ export function WorkFilterClient({
         ))}
       </ul>
     </div>
-  )
-}
-
-function FilterButton({
-  pressed,
-  onClick,
-  children,
-}: {
-  pressed: boolean
-  onClick: () => void
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={[
-        'min-h-11 rounded-full border px-4 py-2 text-step--1 font-semibold',
-        pressed ? 'border-ink bg-ink text-white' : 'border-rule bg-white text-ink hover:border-ink',
-      ].join(' ')}
-    >
-      {children}
-    </button>
   )
 }

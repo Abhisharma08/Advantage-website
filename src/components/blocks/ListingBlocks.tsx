@@ -93,7 +93,7 @@ async function RouteMap({
                     aria-hidden="true"
                     className={`absolute top-1 bottom-1 left-0 w-1.5 rounded-full ${line}`}
                   />
-                  <LineHeading className="text-step-2 [font-variation-settings:'wdth'_110]">
+                  <LineHeading className="text-step-2">
                     {hub ? (
                       <Link
                         href={encodePathForUrl(hub)}
@@ -547,20 +547,18 @@ export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGr
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
-        <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-10">
-          <SectionHeading
-            id={id}
-            heading={block.heading}
-            intro={block.intro}
-            align={block.viewAllLabel ? 'left' : 'center'}
-            className={['mb-0 md:mb-0', block.viewAllLabel ? '' : 'w-full'].join(' ')}
-          />
-          {block.viewAllLabel ? (
-            <Link href="/our-work" className="link-text shrink-0">
-              {block.viewAllLabel}
-            </Link>
-          ) : null}
-        </div>
+        <SplitHeading
+          id={id}
+          heading={block.heading}
+          intro={block.intro}
+          action={
+            block.viewAllLabel ? (
+              <Link href="/our-work" className="link-text btn-more font-semibold">
+                {block.viewAllLabel}
+              </Link>
+            ) : null
+          }
+        />
         <WorkFilterClient
           filters={filters}
           items={items.map((i) => ({

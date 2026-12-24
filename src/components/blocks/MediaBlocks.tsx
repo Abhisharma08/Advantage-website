@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { isMediaDoc, Media } from '@/components/ui/Media'
-import { Section, SectionHeading, SplitHeading } from '@/components/ui/Section'
+import { Section, SplitHeading } from '@/components/ui/Section'
 import { listClients } from '@/lib/cms/queries'
 import { slugify } from '@/lib/routing/normalize'
 import { mediaSrc } from '@/lib/url'
@@ -30,7 +30,7 @@ export function GalleryBlock({ block }: BlockProps<'gallery'>) {
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
-        <SectionHeading id={id} heading={block.heading} intro={block.intro} />
+        <SplitHeading id={id} heading={block.heading} intro={block.intro} />
         <GalleryClient
           items={items}
           initialCount={block.initialCount ?? 12}

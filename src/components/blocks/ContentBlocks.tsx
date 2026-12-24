@@ -169,7 +169,7 @@ export function TextImageBlock({ block }: BlockProps<'textImage'>) {
             <p className="mb-3 font-semibold text-signal-dark">{block.eyebrow}</p>
           ) : null}
           {block.heading ? (
-            <h2 id={id} className="text-step-3 [font-variation-settings:'wdth'_108]">
+            <h2 id={id} className="text-step-3">
               {block.heading}
             </h2>
           ) : null}

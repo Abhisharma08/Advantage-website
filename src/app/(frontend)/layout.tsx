@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo } from 'next/font/google'
+import { Instrument_Sans } from 'next/font/google'
 import { headers } from 'next/headers'
 import React from 'react'
 
@@ -12,12 +12,11 @@ import { indexingAllowed } from '@/lib/seo/metadata'
 import { getServerSideURL, mediaSrc } from '@/lib/url'
 import './globals.css'
 
-// Archivo (variable, with a width axis): semi-expanded for headings, the wide letterforms of
-// billboard and transit lettering; normal width for reading text. One file covers both.
-const archivo = Archivo({
+// Instrument Sans (variable): a crisp, quiet grotesque that stays legible at small sizes and lets
+// the campaign imagery do the talking. Semibold headings, regular reading text; one font file.
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
+  variable: '--font-instrument',
   display: 'swap',
 })
 
@@ -44,7 +43,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
     headers().then((h) => h.get('x-nonce') ?? undefined),
   ])
   return (
-    <html lang="en-IN" className={archivo.variable}>
+    <html lang="en-IN" className={instrumentSans.variable}>
       <body>
         <a
           href="#main"

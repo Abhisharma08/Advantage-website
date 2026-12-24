@@ -51,7 +51,7 @@ export async function Header() {
               ) : null}
             </>
           ) : (
-            <span className="text-step-1 font-extrabold [font-variation-settings:'wdth'_120]">{settings.siteName}</span>
+            <span className="text-step-1 font-extrabold">{settings.siteName}</span>
           )}
         </Link>
         <DesktopNav items={items} cta={cta} />

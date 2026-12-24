@@ -2,7 +2,7 @@
 
 /*
  * AD Vantage design tokens — aligned with the live advanintegrated.in brand:
- * Archivo (semi-expanded headings), dark-navy headings (#050748), brand green (#4abc1e) for accents and fills,
+ * Instrument Sans (semibold headings), dark-navy headings (#050748), brand green (#4abc1e) for accents and fills,
  * light-green tint bands (#e3ffd9) and a near-black navy footer (#000014).
  * Text-bearing green (buttons, dates, links) uses a deeper green of the same hue (#2e7d0f)
  * so white/green text meets WCAG AA (the source green is 2.47:1 on white).
@@ -21,7 +21,7 @@
   --color-night: #000014;
   --color-danger: #b3261e;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
 
   --text-step--1: 0.875rem;
   --text-step-0: 1.0625rem;
@@ -53,11 +53,10 @@
   h3,
   h4 {
     color: var(--color-ink);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.15;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
-    font-variation-settings: 'wdth' 112;
   }
   h1 {
     font-size: var(--text-step-5);
@@ -67,15 +66,13 @@
   }
   h3 {
     font-size: var(--text-step-2);
-    font-weight: 650;
-    letter-spacing: -0.005em;
-    font-variation-settings: 'wdth' 104;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   h4 {
     font-size: var(--text-step-1);
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: 0;
-    font-variation-settings: 'wdth' 104;
   }
   .on-dark h1,
   .on-dark h2,

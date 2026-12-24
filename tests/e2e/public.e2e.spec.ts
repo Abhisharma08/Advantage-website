@@ -152,6 +152,23 @@ test.describe('public site', () => {
     await expect(carousel.locator('[aria-live]')).toHaveAttribute('aria-live', 'polite')
   })
 
+  test('our work: the service filter narrows the list and can be reset', async ({ page }) => {
+    await page.goto('/our-work')
+    const filter = page.getByLabel('Show work for')
+    const cards = page.locator('main ul li article')
+    const total = await cards.count()
+    expect(total).toBeGreaterThan(1)
+    const options = await filter.locator('option').allTextContents()
+    expect(options[0]).toBe('All services')
+    await filter.selectOption({ label: options[1]! })
+    const filtered = await cards.count()
+    expect(filtered).toBeGreaterThan(0)
+    expect(filtered).toBeLessThanOrEqual(total)
+    await expect(page.getByText(new RegExp(`^${filtered} projects?$`))).toBeVisible()
+    await filter.selectOption({ label: 'All services' })
+    await expect(cards).toHaveCount(total)
+  })
+
   test('mobile menu is keyboard operable', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'mobile only')
     await page.goto('/')

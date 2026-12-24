@@ -45,6 +45,9 @@ export function robotsTxt({
     'Allow: /',
     'Disallow: /admin',
     'Disallow: /api/',
+    // Images, video and PDFs are served from the media library under /api/; keep them crawlable
+    // (image search, page rendering). The longer, more specific rule wins over Disallow: /api/.
+    'Allow: /api/media/file/',
     'Disallow: /next/',
     'Disallow: /*?search=',
     '',

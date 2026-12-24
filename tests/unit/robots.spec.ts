@@ -19,6 +19,7 @@ describe('robots.txt', () => {
       'Allow: /',
       'Disallow: /admin',
       'Disallow: /api/',
+      'Allow: /api/media/file/',
       'Disallow: /next/',
       'Disallow: /*?search=',
       `Sitemap: ${base}/sitemap.xml`,

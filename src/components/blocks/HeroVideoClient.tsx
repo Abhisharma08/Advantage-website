@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useSyncExternalStore } from 'react'
+import React, { useEffect, useState, useSyncExternalStore } from 'react'
 
 const WIDE = '(min-width: 768px)'
 const REDUCE = '(prefers-reduced-motion: reduce)'
@@ -21,14 +21,36 @@ function screen(): 'wide' | 'phone' | 'none' {
 
 /**
  * Background video layered over the hero photo. The photo stays the first thing painted (fast
- * LCP); the matching video (desktop or the lighter upright phone version) loads afterwards and
- * fades in once it is actually playing. Screens without a matching video keep the photo.
+ * LCP); the matching video (desktop or the lighter upright phone version) starts downloading only
+ * after the page has loaded and the browser is idle, so it never competes with the photo, fonts or
+ * scripts, and fades in once it is actually playing. Screens without a matching video keep the photo.
  */
+function useAfterLoad(): boolean {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    let idle: number | undefined
+    const go = () => {
+      const ric = window.requestIdleCallback
+      idle = ric
+        ? ric(() => setReady(true), { timeout: 2000 })
+        : window.setTimeout(() => setReady(true), 200)
+    }
+    if (document.readyState === 'complete') go()
+    else window.addEventListener('load', go, { once: true })
+    return () => {
+      window.removeEventListener('load', go)
+      if (idle !== undefined) (window.cancelIdleCallback ?? window.clearTimeout)(idle)
+    }
+  }, [])
+  return ready
+}
+
 export function HeroVideoClient({ wide, phone }: { wide: string | null; phone: string | null }) {
   const mode = useSyncExternalStore(subscribe, screen, () => 'none' as const)
   const [playing, setPlaying] = useState<string | null>(null)
+  const ready = useAfterLoad()
   const src = mode === 'wide' ? wide : mode === 'phone' ? phone : null
-  if (!src) return null
+  if (!src || !ready) return null
   return (
     <video
       key={src}

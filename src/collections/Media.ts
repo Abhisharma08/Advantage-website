@@ -65,6 +65,12 @@ export const Media: CollectionConfig = {
     // Uploads on local disk (when no S3 bucket is configured). MEDIA_DIR pins it in containers.
     staticDir: process.env.MEDIA_DIR || path.resolve(dirname, '../../media'),
     mimeTypes: ALLOWED_MIME_TYPES,
+    // Browsers keep files for a week, then revalidate in the background. A replaced file gets a new
+    // URL from Payload only if its name changes, so keep this moderate rather than immutable.
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400')
+      return headers
+    },
     focalPoint: true,
     crop: true,
     adminThumbnail: 'thumbnail',

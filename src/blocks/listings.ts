@@ -44,7 +44,10 @@ export const ServiceCardsBlock: Block = {
       },
       options: [
         { label: 'Photo tiles', value: 'tiles' },
-        { label: 'Photo panels (service groups: tall photo, name on it)', value: 'panels' },
+        {
+          label: 'Directory (service groups: photo, summary and their services as links)',
+          value: 'panels',
+        },
         { label: 'Cards with images (rows)', value: 'cards' },
         { label: 'Compact list', value: 'list' },
         { label: 'Route map (service groups only)', value: 'map' },
@@ -94,7 +97,7 @@ export const PortfolioGridBlock: Block = {
       defaultValue: 'grid',
       options: [
         { label: 'Grid', value: 'grid' },
-        { label: 'Strip (large cards in a row you can swipe or step through)', value: 'strip' },
+        { label: 'Featured (one large campaign with three listed beside it)', value: 'strip' },
       ],
     },
     { name: 'showFilters', type: 'checkbox', label: 'Show service filters', defaultValue: false },

@@ -2,7 +2,7 @@ import React from 'react'
 
 import { isMediaDoc, Media } from '@/components/ui/Media'
 import { Section, SplitHeading } from '@/components/ui/Section'
-import { LogoMarqueeClient } from './LogoMarqueeClient'
+import { LogoMarquee } from './LogoMarquee'
 import { listClients } from '@/lib/cms/queries'
 import { slugify } from '@/lib/routing/normalize'
 import { mediaSrc } from '@/lib/url'
@@ -62,7 +62,7 @@ export async function LogoCloudBlock({ block }: BlockProps<'logoCloud'>) {
       <div className="container-site">
         <SplitHeading id={id} heading={block.heading} intro={block.intro} />
         {block.display === 'marquee' ? (
-          <LogoMarqueeClient label={block.heading ?? 'Clients'} count={withLogos.length}>
+          <LogoMarquee label={block.heading ?? 'Clients'} count={withLogos.length}>
             {withLogos.map((c) => (
               <li
                 key={c.id}
@@ -77,7 +77,7 @@ export async function LogoCloudBlock({ block }: BlockProps<'logoCloud'>) {
                 />
               </li>
             ))}
-          </LogoMarqueeClient>
+          </LogoMarquee>
         ) : (
           <ul className="flex flex-wrap justify-center gap-y-10 border-t border-rule pt-10">
             {withLogos.map((c) => (

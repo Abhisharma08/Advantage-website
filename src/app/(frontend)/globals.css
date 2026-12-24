@@ -337,7 +337,7 @@
   }
 }
 
-/* Client logo marquee (LogoMarqueeClient): two copies of the list slide by one copy, endlessly. */
+/* Client logo marquee (LogoMarquee): two copies of the list slide by one copy, endlessly. */
 .marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
@@ -353,8 +353,7 @@
   align-items: center;
 }
 .marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track,
-.marquee[data-paused='true'] .marquee-track {
+.marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
 @keyframes marquee {
@@ -375,8 +374,7 @@
     justify-content: center;
     row-gap: 2.5rem;
   }
-  .marquee-dup,
-  .marquee-toggle {
+  .marquee-dup {
     display: none;
   }
 }

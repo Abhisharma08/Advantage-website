@@ -1105,7 +1105,7 @@ async function main() {
         media: storyImage,
         layout: 'bleed',
         imagePosition: 'left',
-        cta: internalLink('/about', 'Read More'),
+        cta: internalLink('/about', 'More about us'),
         settings: settings('brand'),
       })
     } else if (aboutIntro)

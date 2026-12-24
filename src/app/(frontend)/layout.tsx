@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Roboto } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import { headers } from 'next/headers'
 import React from 'react'
 
@@ -12,10 +12,12 @@ import { indexingAllowed } from '@/lib/seo/metadata'
 import { getServerSideURL, mediaSrc } from '@/lib/url'
 import './globals.css'
 
-const roboto = Roboto({
+// Archivo (variable, with a width axis): semi-expanded for headings, the wide letterforms of
+// billboard and transit lettering; normal width for reading text. One file covers both.
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-roboto',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
@@ -42,7 +44,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
     headers().then((h) => h.get('x-nonce') ?? undefined),
   ])
   return (
-    <html lang="en-IN" className={roboto.variable}>
+    <html lang="en-IN" className={archivo.variable}>
       <body>
         <a
           href="#main"

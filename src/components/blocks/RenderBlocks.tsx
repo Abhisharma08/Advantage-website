@@ -87,21 +87,36 @@ async function renderBlock(block: LayoutBlock, ctx: BlockContext): Promise<React
   }
 }
 
-export async function RenderBlocks({ blocks, ctx }: { blocks: LayoutBlock[] | null | undefined; ctx: Omit<BlockContext, 'isFirst'> }) {
+export async function RenderBlocks({
+  blocks,
+  ctx,
+}: {
+  blocks: LayoutBlock[] | null | undefined
+  ctx: Omit<BlockContext, 'isFirst'>
+}) {
   if (!blocks?.length) return null
   const rendered = await Promise.all(
     blocks.map(async (block, i) => {
       try {
         return await renderBlock(block, { ...ctx, isFirst: i === 0 })
       } catch (err) {
-        console.error(`[RenderBlocks] ${block.blockType} failed`, err instanceof Error ? err.message : err)
+        console.error(
+          `[RenderBlocks] ${block.blockType} failed`,
+          err instanceof Error ? err.message : err,
+        )
         return null
       }
     }),
   )
   // Each block is rendered (and awaited) inside try/catch above, so a malformed
   // section is dropped and logged instead of failing the whole page.
-  return <>{rendered.map((node, i) => <React.Fragment key={blocks[i]!.id ?? i}>{node}</React.Fragment>)}</>
+  return (
+    <>
+      {rendered.map((node, i) => (
+        <React.Fragment key={blocks[i]!.id ?? i}>{node}</React.Fragment>
+      ))}
+    </>
+  )
 }
 
 /** True when the layout provides the page H1 via a hero block. */

@@ -8,11 +8,20 @@ export const EnquiryFormBlock: Block = {
   labels: { singular: 'Contact / enquiry form', plural: 'Enquiry forms' },
   admin: { group: 'Conversion' },
   fields: [
-    { name: 'eyebrow', type: 'text', admin: { description: 'Small green label above the heading (optional).' } },
+    {
+      name: 'eyebrow',
+      type: 'text',
+      admin: { description: 'Small green label above the heading (optional).' },
+    },
     { name: 'heading', type: 'text', defaultValue: 'Request a quote' },
     { name: 'intro', type: 'textarea' },
     { name: 'form', type: 'relationship', relationTo: 'forms', required: true },
-    { name: 'showContactDetails', type: 'checkbox', label: 'Show contact details beside the form', defaultValue: true },
+    {
+      name: 'showContactDetails',
+      type: 'checkbox',
+      label: 'Show contact details beside the form',
+      defaultValue: true,
+    },
     {
       name: 'layout',
       type: 'select',

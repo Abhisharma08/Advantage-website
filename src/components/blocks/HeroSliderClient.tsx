@@ -20,7 +20,17 @@ function subscribeReducedMotion(cb: () => void) {
   return () => mq.removeEventListener('change', cb)
 }
 
-export function HeroSliderClient({ slides, autoplay, intervalSeconds, label }: { slides: Slide[]; autoplay: boolean; intervalSeconds: number; label: string }) {
+export function HeroSliderClient({
+  slides,
+  autoplay,
+  intervalSeconds,
+  label,
+}: {
+  slides: Slide[]
+  autoplay: boolean
+  intervalSeconds: number
+  label: string
+}) {
   const id = useId()
   const count = slides.length
   const [index, setIndex] = useState(0)
@@ -150,7 +160,11 @@ export function HeroSliderClient({ slides, autoplay, intervalSeconds, label }: {
                           className="absolute inset-y-0 left-0 rounded-full bg-route"
                           style={
                             running
-                              ? { width: '100%', transformOrigin: 'left', animation: `hero-progress ${intervalSeconds}s linear forwards` }
+                              ? {
+                                  width: '100%',
+                                  transformOrigin: 'left',
+                                  animation: `hero-progress ${intervalSeconds}s linear forwards`,
+                                }
                               : { width: '100%' }
                           }
                         />

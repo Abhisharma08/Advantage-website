@@ -20,20 +20,39 @@ export const ServiceCardsBlock: Block = {
         { label: 'Choose manually', value: 'manual' },
       ],
     },
-    { name: 'group', type: 'relationship', relationTo: 'service-groups', admin: { condition: (_, s) => s?.mode === 'group' } },
-    { name: 'services', type: 'relationship', relationTo: 'services', hasMany: true, admin: { condition: (_, s) => s?.mode === 'manual' } },
+    {
+      name: 'group',
+      type: 'relationship',
+      relationTo: 'service-groups',
+      admin: { condition: (_, s) => s?.mode === 'group' },
+    },
+    {
+      name: 'services',
+      type: 'relationship',
+      relationTo: 'services',
+      hasMany: true,
+      admin: { condition: (_, s) => s?.mode === 'manual' },
+    },
     { name: 'limit', type: 'number', min: 1, max: 60, defaultValue: 24 },
     {
       name: 'variant',
       type: 'select',
       defaultValue: 'cards',
-      admin: { description: 'Group index: each card links to the section on this page whose Anchor ID equals the group key (e.g. brand-activation).' },
+      admin: {
+        description:
+          'Group index: each card links to the section on this page whose Anchor ID equals the group key (e.g. brand-activation).',
+      },
       options: [
         { label: 'Photo tiles', value: 'tiles' },
+        { label: 'Photo panels (service groups: tall photo, name on it)', value: 'panels' },
         { label: 'Cards with images (rows)', value: 'cards' },
         { label: 'Compact list', value: 'list' },
         { label: 'Route map (service groups only)', value: 'map' },
-        { label: 'Group index — photo cards that jump to sections on this page (service groups only)', value: 'index' },
+        {
+          label:
+            'Group index — photo cards that jump to sections on this page (service groups only)',
+          value: 'index',
+        },
       ],
     },
     sectionSettings,
@@ -63,11 +82,27 @@ export const PortfolioGridBlock: Block = {
       type: 'relationship',
       relationTo: ['case-studies', 'posts'],
       hasMany: true,
-      admin: { condition: (_, s) => s?.mode === 'manual', description: 'Case studies or campaign-story articles.' },
+      admin: {
+        condition: (_, s) => s?.mode === 'manual',
+        description: 'Case studies or campaign-story articles.',
+      },
     },
     { name: 'limit', type: 'number', min: 1, max: 60, defaultValue: 6 },
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'grid',
+      options: [
+        { label: 'Grid', value: 'grid' },
+        { label: 'Strip (large cards in a row you can swipe or step through)', value: 'strip' },
+      ],
+    },
     { name: 'showFilters', type: 'checkbox', label: 'Show service filters', defaultValue: false },
-    { name: 'viewAllLabel', type: 'text', admin: { description: 'Optional “view all” link label (links to /our-work).' } },
+    {
+      name: 'viewAllLabel',
+      type: 'text',
+      admin: { description: 'Optional “view all” link label (links to /our-work).' },
+    },
     sectionSettings,
   ],
 }
@@ -91,9 +126,25 @@ export const ArticleFeedBlock: Block = {
         { label: 'Choose manually', value: 'manual' },
       ],
     },
-    { name: 'category', type: 'relationship', relationTo: 'categories', admin: { condition: (_, s) => s?.mode === 'category' } },
-    { name: 'service', type: 'relationship', relationTo: 'services', admin: { condition: (_, s) => s?.mode === 'service' } },
-    { name: 'posts', type: 'relationship', relationTo: 'posts', hasMany: true, admin: { condition: (_, s) => s?.mode === 'manual' } },
+    {
+      name: 'category',
+      type: 'relationship',
+      relationTo: 'categories',
+      admin: { condition: (_, s) => s?.mode === 'category' },
+    },
+    {
+      name: 'service',
+      type: 'relationship',
+      relationTo: 'services',
+      admin: { condition: (_, s) => s?.mode === 'service' },
+    },
+    {
+      name: 'posts',
+      type: 'relationship',
+      relationTo: 'posts',
+      hasMany: true,
+      admin: { condition: (_, s) => s?.mode === 'manual' },
+    },
     {
       name: 'displayType',
       type: 'select',
@@ -156,7 +207,10 @@ export const TeamGridBlock: Block = {
       type: 'relationship',
       relationTo: 'team',
       hasMany: true,
-      admin: { description: 'Only approved team members are displayed publicly. Leave empty to show all approved members.' },
+      admin: {
+        description:
+          'Only approved team members are displayed publicly. Leave empty to show all approved members.',
+      },
     },
     sectionSettings,
   ],

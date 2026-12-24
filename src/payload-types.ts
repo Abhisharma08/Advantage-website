@@ -303,7 +303,7 @@ export interface HeroBlock {
    */
   useAsPageHeading?: boolean | null;
   intro?: string | null;
-  variant?: ('split' | 'fullBleed' | 'slider' | 'banner' | 'minimal') | null;
+  variant?: ('split' | 'fullBleed' | 'slider' | 'banner' | 'minimal' | 'statement') | null;
   alignment?: ('left' | 'center') | null;
   /**
    * Image (focal point is set on the media item). Ignored for text-only heroes.
@@ -701,6 +701,7 @@ export interface TextImageBlock {
     };
     [k: string]: unknown;
   } | null;
+  layout?: ('standard' | 'bleed') | null;
   imagePosition?: ('right' | 'left') | null;
   cta?: CMSLink;
   settings?: SectionSettings;
@@ -788,7 +789,7 @@ export interface ServiceCardsBlock {
   /**
    * Group index: each card links to the section on this page whose Anchor ID equals the group key (e.g. brand-activation).
    */
-  variant?: ('tiles' | 'cards' | 'list' | 'map' | 'index') | null;
+  variant?: ('tiles' | 'panels' | 'cards' | 'list' | 'map' | 'index') | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
@@ -866,6 +867,7 @@ export interface PortfolioGridBlock {
       )[]
     | null;
   limit?: number | null;
+  layout?: ('grid' | 'strip') | null;
   showFilters?: boolean | null;
   /**
    * Optional “view all” link label (links to /our-work).
@@ -2368,6 +2370,7 @@ export interface TextImageBlockSelect<T extends boolean = true> {
   body?: T;
   media?: T;
   aside?: T;
+  layout?: T;
   imagePosition?: T;
   cta?: T | CMSLinkSelect<T>;
   settings?: T | SectionSettingsSelect<T>;
@@ -2425,6 +2428,7 @@ export interface PortfolioGridBlockSelect<T extends boolean = true> {
   mode?: T;
   items?: T;
   limit?: T;
+  layout?: T;
   showFilters?: T;
   viewAllLabel?: T;
   settings?: T | SectionSettingsSelect<T>;

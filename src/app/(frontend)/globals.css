@@ -345,6 +345,13 @@
 
 @layer components {
   /* Chevron on “more” style pill buttons. */
+  /* Chevron after text links that use btn-more. */
+  .link-text.btn-more::after {
+    display: inline-block;
+    vertical-align: 0.1em;
+    margin-left: 0.35em;
+  }
+
   .btn-more::after {
     content: '';
     width: 0.45em;

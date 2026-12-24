@@ -1071,8 +1071,8 @@ async function main() {
         heading: sparkHeading
           ? blockText([sparkHeading])
           : 'Our creative spark—your business advantage.',
-        variant: 'minimal',
-        alignment: 'center',
+        variant: 'statement',
+        alignment: 'left',
         useAsPageHeading: false,
         primaryCta: internalLink('/our-work', 'Our Work'),
         settings: settings(),
@@ -1084,7 +1084,7 @@ async function main() {
           : 'What we do',
         intro: wwdParas.join(' ') || undefined,
         mode: 'groups',
-        variant: 'cards',
+        variant: 'panels',
         settings: settings('default'),
       },
     ]
@@ -1101,7 +1101,8 @@ async function main() {
           false,
         ),
         media: storyImage,
-        imagePosition: 'right',
+        layout: 'bleed',
+        imagePosition: 'left',
         cta: internalLink('/about', 'Read More'),
         settings: settings('brand'),
       })
@@ -1121,6 +1122,7 @@ async function main() {
           undefined,
         mode: 'recent',
         limit: 6,
+        layout: 'strip',
         viewAllLabel: (projects as { cta?: { label: string } }).cta?.label ?? 'Explore All',
         settings: settings('dark'),
       })
@@ -1138,13 +1140,19 @@ async function main() {
         heading: logos.heading,
         mode: 'featured',
         limit: 30,
-        settings: settings('brand'),
+        settings: settings('default'),
       })
     if (cta && formId && formId > 0)
       layout.push({
         blockType: 'enquiryForm',
         heading: cta.heading,
-        intro: cta.text ?? undefined,
+        // Source line is in capitals ("LETS WORK TOGETHER"): sentence case, apostrophe restored.
+        intro: cta.text
+          ? cta.text
+              .toLowerCase()
+              .replace(/^lets\b/, "let's")
+              .replace(/^./, (c) => c.toUpperCase())
+          : undefined,
         form: formId,
         showContactDetails: true,
         settings: { ...settings('default'), anchorId: 'enquiry' },

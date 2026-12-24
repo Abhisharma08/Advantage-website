@@ -123,6 +123,42 @@ export function HeroBlock({ block, ctx }: BlockProps<'hero'>) {
     )
   }
 
+  if (block.variant === 'statement') {
+    // A single large line that sets the tone between sections, its link on the same baseline.
+    return (
+      <header
+        id={block.settings?.anchorId || undefined}
+        className="bg-white pt-16 pb-6 md:pt-24 md:pb-8"
+      >
+        <div className="container-site">
+          <span aria-hidden="true" className="mb-8 block h-1.5 w-16 bg-route" />
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+            <Heading className="max-w-[20ch] text-[clamp(2.2rem,1.3rem+3.4vw,4.4rem)] leading-[1.05] tracking-[-0.02em]">
+              {block.heading}
+            </Heading>
+            <div className="flex flex-wrap gap-x-8 gap-y-3 lg:pb-3">
+              <CMSLink
+                link={block.primaryCta}
+                appearance="text"
+                className="btn-more text-step-1 font-semibold"
+                data-cta-location="statement"
+              />
+              <CMSLink
+                link={block.secondaryCta}
+                appearance="text"
+                className="btn-more text-step-1 font-semibold"
+                data-cta-location="statement"
+              />
+            </div>
+          </div>
+          {block.intro ? (
+            <p className="measure mt-6 text-step-1 text-stone">{block.intro}</p>
+          ) : null}
+        </div>
+      </header>
+    )
+  }
+
   if (block.variant === 'minimal' || (!hasImage && !hasVideo)) {
     return (
       <header

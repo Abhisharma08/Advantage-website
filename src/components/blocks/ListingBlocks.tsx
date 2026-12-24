@@ -13,7 +13,7 @@ import {
 import { Icon } from '@/components/ui/Icon'
 import { isMediaDoc, Media } from '@/components/ui/Media'
 import { RichText } from '@/components/ui/RichText'
-import { Section, SectionHeading } from '@/components/ui/Section'
+import { Section, SectionHeading, SplitHeading } from '@/components/ui/Section'
 import {
   listCaseStudies,
   listPosts,
@@ -28,6 +28,7 @@ import type { CaseStudy, Post, Service, ServiceGroup } from '@/payload-types'
 import type { BlockProps } from './types'
 import { TestimonialCarouselClient } from './TestimonialCarouselClient'
 import { WorkFilterClient } from './WorkFilterClient'
+import { WorkStripClient } from './WorkStripClient'
 
 const LINE_COLOURS = ['bg-signal', 'bg-route', 'bg-stone'] as const
 const STOP_RING = ['border-signal', 'border-route', 'border-stone'] as const
@@ -220,6 +221,91 @@ async function GroupIndex({
   )
 }
 
+/**
+ * Service groups as tall photo panels: the group's name sits on its photo above a green placement
+ * bar, the description and link below. Uses the hub service's cover photo when there is one
+ * (larger than the group's own card image).
+ */
+async function GroupPanels({
+  heading,
+  intro,
+  settings,
+}: {
+  heading?: string | null
+  intro?: string | null
+  settings: BlockProps<'serviceCards'>['block']['settings']
+}) {
+  const groups = (await listServiceGroups()).filter((g) => hubPath(g))
+  if (!groups.length) return null
+  const hubIds = groups
+    .map((g) => (g.hub && typeof g.hub.value === 'object' && g.hub.value ? g.hub.value.id : null))
+    .filter((x): x is number => typeof x === 'number')
+  const hubs = hubIds.length ? await listServices({ ids: hubIds, limit: hubIds.length }) : []
+  const photoFor = (g: ServiceGroup) => {
+    const hubId = g.hub && typeof g.hub.value === 'object' && g.hub.value ? g.hub.value.id : null
+    const cover = hubs.find((h) => h.id === hubId)?.coverImage
+    return isMediaDoc(cover) && !cover.mimeType?.startsWith('video/') ? cover : g.image
+  }
+  const id = heading ? `h-${slugify(heading).slice(0, 40)}` : undefined
+  return (
+    <Section settings={settings} labelledBy={id}>
+      <div className="container-site">
+        <SplitHeading id={id} heading={heading} intro={intro} />
+        <ul className="grid gap-x-6 gap-y-12 md:grid-cols-3">
+          {groups.map((g) => {
+            const photo = photoFor(g)
+            return (
+              <li key={g.id}>
+                <article className="group relative">
+                  <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-ink md:aspect-[4/5]">
+                    {isMediaDoc(photo) ? (
+                      <div className="absolute inset-0 -z-20">
+                        <Media
+                          media={photo}
+                          fill
+                          sizes="(min-width: 768px) 32vw, 100vw"
+                          size="feature"
+                          className="h-full w-full"
+                          imgClassName="transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
+                          alt=""
+                        />
+                      </div>
+                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 bg-gradient-to-t from-night/85 via-night/25 to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-6">
+                      <span
+                        aria-hidden="true"
+                        className="mb-4 block h-1.5 w-12 bg-route transition-[width] duration-300 group-hover:w-20 motion-reduce:transition-none"
+                      />
+                      <h3 className="text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-tight text-white">
+                        <Link
+                          href={encodePathForUrl(hubPath(g)!)}
+                          className="after:absolute after:inset-0 focus-visible:outline-none"
+                        >
+                          {g.name}
+                        </Link>
+                      </h3>
+                    </div>
+                  </div>
+                  {g.description ? (
+                    <p className="mt-5 line-clamp-5 text-body">{g.description}</p>
+                  ) : null}
+                  <p className="mt-4 font-semibold text-signal group-hover:underline group-hover:underline-offset-4">
+                    Explore {g.name.toLowerCase()}
+                  </p>
+                </article>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </Section>
+  )
+}
+
 async function GroupCards({
   heading,
   intro,
@@ -280,6 +366,8 @@ async function GroupCards({
 }
 
 export async function ServiceCardsBlock({ block }: BlockProps<'serviceCards'>) {
+  if (block.mode === 'groups' && block.variant === 'panels')
+    return <GroupPanels heading={block.heading} intro={block.intro} settings={block.settings} />
   if (block.mode === 'groups' && block.variant === 'index')
     return <GroupIndex heading={block.heading} intro={block.intro} settings={block.settings} />
   if (block.mode === 'groups' && block.variant === 'map')
@@ -389,6 +477,37 @@ async function collectWork(
     .slice(0, limit)
 }
 
+/** A large work card for the strip: the campaign image uncropped at 16:9, client and title. */
+function StripCard({ item }: { item: WorkItem }) {
+  return (
+    <article className="group relative">
+      <div className="overflow-hidden rounded-[var(--radius-md)] bg-white/5 ring-1 ring-white/10">
+        <Media
+          media={item.cover as never}
+          sizes="(min-width: 1024px) 40vw, (min-width: 640px) 58vw, 82vw"
+          size="feature"
+          imgClassName="aspect-video h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+        />
+      </div>
+      {item.clientName ? (
+        <p className="mt-5 text-step--1 font-semibold text-route">{item.clientName}</p>
+      ) : null}
+      <h3 className="mt-1 max-w-[34ch] text-step-2 leading-snug text-white">
+        <Link
+          href={encodePathForUrl(item.path)}
+          className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
+          data-track="view_case_study"
+        >
+          {item.title}
+        </Link>
+      </h3>
+      {item.summary ? (
+        <p className="mt-2 line-clamp-2 max-w-[60ch] text-white/75">{item.summary}</p>
+      ) : null}
+    </article>
+  )
+}
+
 export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGrid'>) {
   const items = await collectWork(block, ctx)
   if (!items.length) return null
@@ -400,6 +519,30 @@ export async function PortfolioGridBlock({ block, ctx }: BlockProps<'portfolioGr
       ? await listServices({ ids: serviceIds, limit: serviceIds.length })
       : []
     filters = services.map((s) => ({ id: s.id, label: s.navigationLabel || s.title }))
+  }
+  if (block.layout === 'strip') {
+    return (
+      <Section settings={block.settings} labelledBy={id} className="overflow-hidden">
+        <div className="container-site">
+          <SplitHeading
+            id={id}
+            heading={block.heading}
+            intro={block.intro}
+            action={
+              block.viewAllLabel ? (
+                <Link href="/our-work" className="link-text btn-more font-semibold">
+                  {block.viewAllLabel}
+                </Link>
+              ) : null
+            }
+          />
+          <WorkStripClient
+            label={block.heading ?? 'Our work'}
+            items={items.map((i) => ({ key: i.key, node: <StripCard item={i} /> }))}
+          />
+        </div>
+      </Section>
+    )
   }
   return (
     <Section settings={block.settings} labelledBy={id}>

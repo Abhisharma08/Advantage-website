@@ -362,10 +362,16 @@ export async function EnquiryFormBlock({ block, ctx }: BlockProps<'enquiryForm'>
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-14">
         <div className={settings ? 'lg:col-span-5' : 'lg:col-span-12'}>
           {block.eyebrow ? <span className="eyebrow">{block.eyebrow}</span> : null}
-          {block.heading ? <h2 id={id}>{block.heading}</h2> : null}
-          {block.intro ? (
-            <p className="mt-4 font-medium uppercase tracking-[0.04em] text-ink">{block.intro}</p>
+          <span aria-hidden="true" className="mb-5 block h-1.5 w-12 bg-route" />
+          {block.heading ? (
+            <h2
+              id={id}
+              className="text-[clamp(2rem,1.4rem+2.2vw,3.2rem)] leading-[1.08] tracking-[-0.015em]"
+            >
+              {block.heading}
+            </h2>
           ) : null}
+          {block.intro ? <p className="mt-4 text-step-1 text-stone">{block.intro}</p> : null}
           {settings ? (
             <div className="mt-8">
               <ContactCards settings={settings} />

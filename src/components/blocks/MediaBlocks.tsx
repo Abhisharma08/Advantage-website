@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { isMediaDoc, Media } from '@/components/ui/Media'
-import { Section, SectionHeading } from '@/components/ui/Section'
+import { Section, SectionHeading, SplitHeading } from '@/components/ui/Section'
 import { listClients } from '@/lib/cms/queries'
 import { slugify } from '@/lib/routing/normalize'
 import { mediaSrc } from '@/lib/url'
@@ -31,27 +31,48 @@ export function GalleryBlock({ block }: BlockProps<'gallery'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
         <SectionHeading id={id} heading={block.heading} intro={block.intro} />
-        <GalleryClient items={items} initialCount={block.initialCount ?? 12} lightbox={block.lightbox !== false} masonry={block.variant === 'masonry'} />
+        <GalleryClient
+          items={items}
+          initialCount={block.initialCount ?? 12}
+          lightbox={block.lightbox !== false}
+          masonry={block.variant === 'masonry'}
+        />
       </div>
     </Section>
   )
 }
 
 export async function LogoCloudBlock({ block }: BlockProps<'logoCloud'>) {
-  const ids = block.mode === 'manual' ? (block.clients ?? []).map((c) => (typeof c === 'object' ? c.id : c)) : []
+  const ids =
+    block.mode === 'manual'
+      ? (block.clients ?? []).map((c) => (typeof c === 'object' ? c.id : c))
+      : []
   // Access control returns only approved clients to the public.
-  const clients = await listClients({ featuredOnly: block.mode === 'featured', ids, limit: block.limit ?? 30 })
+  const clients = await listClients({
+    featuredOnly: block.mode === 'featured',
+    ids,
+    limit: block.limit ?? 30,
+  })
   const withLogos = clients.filter((c) => isMediaDoc(c.logo))
   if (!withLogos.length) return null
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
-        <SectionHeading id={id} heading={block.heading} intro={block.intro} />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <SplitHeading id={id} heading={block.heading} intro={block.intro} />
+        <ul className="flex flex-wrap justify-center gap-y-10 border-t border-rule pt-10">
           {withLogos.map((c) => (
-            <li key={c.id} className="flex h-28 items-center justify-center border border-dashed border-ink/20 bg-white p-5">
-              <Media media={c.logo} sizes="160px" size="thumbnail" alt={c.name} imgClassName="h-12 w-auto max-w-full object-contain" />
+            <li
+              key={c.id}
+              className="flex h-16 w-1/3 items-center justify-center px-3 sm:w-1/5 md:px-6"
+            >
+              <Media
+                media={c.logo}
+                sizes="160px"
+                size="thumbnail"
+                alt={c.name}
+                imgClassName="h-auto max-h-12 w-auto max-w-[8.5rem] object-contain"
+              />
             </li>
           ))}
         </ul>
@@ -61,7 +82,9 @@ export async function LogoCloudBlock({ block }: BlockProps<'logoCloud'>) {
 }
 
 export function VideoBlock({ block }: BlockProps<'videoEmbed'>) {
-  const poster = isMediaDoc(block.poster) ? mediaSrc(block.poster.sizes?.feature?.url ?? block.poster.url) : null
+  const poster = isMediaDoc(block.poster)
+    ? mediaSrc(block.poster.sizes?.feature?.url ?? block.poster.url)
+    : null
   return (
     <Section settings={block.settings}>
       <div className="container-site">
@@ -70,11 +93,19 @@ export function VideoBlock({ block }: BlockProps<'videoEmbed'>) {
           {block.source === 'embed' && block.url ? (
             <VideoEmbedClient url={block.url} title={block.title} posterUrl={poster} />
           ) : isMediaDoc(block.video) && block.video.url ? (
-            <video controls preload="none" poster={poster ?? undefined} className="aspect-video w-full rounded-[var(--radius-sm)] bg-ink" aria-label={block.title}>
+            <video
+              controls
+              preload="none"
+              poster={poster ?? undefined}
+              className="aspect-video w-full rounded-[var(--radius-sm)] bg-ink"
+              aria-label={block.title}
+            >
               <source src={mediaSrc(block.video.url)} type={block.video.mimeType ?? 'video/mp4'} />
             </video>
           ) : null}
-          {block.caption ? <figcaption className="mt-2 text-step--1 text-stone">{block.caption}</figcaption> : null}
+          {block.caption ? (
+            <figcaption className="mt-2 text-step--1 text-stone">{block.caption}</figcaption>
+          ) : null}
         </figure>
       </div>
     </Section>
@@ -84,7 +115,10 @@ export function VideoBlock({ block }: BlockProps<'videoEmbed'>) {
 export function DownloadCardBlock({ block }: BlockProps<'downloadCard'>) {
   if (!isMediaDoc(block.file) || !block.file.url) return null
   const sizeMb = block.file.filesize ? `${(block.file.filesize / 1024 / 1024).toFixed(1)} MB` : null
-  const kind = block.file.mimeType === 'application/pdf' ? 'PDF' : (block.file.mimeType?.split('/')[1]?.toUpperCase() ?? 'File')
+  const kind =
+    block.file.mimeType === 'application/pdf'
+      ? 'PDF'
+      : (block.file.mimeType?.split('/')[1]?.toUpperCase() ?? 'File')
   return (
     <Section settings={block.settings}>
       <div className="container-site">
@@ -93,7 +127,12 @@ export function DownloadCardBlock({ block }: BlockProps<'downloadCard'>) {
             <h2 className="text-step-2">{block.title}</h2>
             {block.summary ? <p className="mt-2 text-stone">{block.summary}</p> : null}
           </div>
-          <a href={mediaSrc(block.file.url)} className="btn btn-primary shrink-0" download data-track="download_profile">
+          <a
+            href={mediaSrc(block.file.url)}
+            className="btn btn-primary shrink-0"
+            download
+            data-track="download_profile"
+          >
             {block.ctaLabel || 'Download'} ({[kind, sizeMb].filter(Boolean).join(', ')})
           </a>
         </div>

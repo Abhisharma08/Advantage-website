@@ -87,6 +87,80 @@ export function RichTextBlock({ block }: BlockProps<'richText'>) {
 export function TextImageBlock({ block }: BlockProps<'textImage'>) {
   const id = block.heading ? `h-${slugify(block.heading).slice(0, 40)}` : undefined
   const imageLeft = block.imagePosition === 'left'
+  if (
+    block.layout === 'bleed' &&
+    isMediaDoc(block.media) &&
+    !block.media.mimeType?.startsWith('video/')
+  ) {
+    // Photo fills its half of the section to the window edge; the text keeps to the page column.
+    const pad = 'max(clamp(1.25rem,4vw,3rem),calc((100vw - 82rem) / 2 + 3rem))'
+    return (
+      <Section
+        settings={{ ...block.settings, spacing: 'compact' }}
+        labelledBy={id}
+        className="!py-0"
+      >
+        <div className="grid lg:grid-cols-2">
+          <div
+            className={[
+              'relative aspect-[4/3] lg:aspect-auto lg:min-h-[36rem]',
+              imageLeft ? '' : 'lg:order-2',
+            ].join(' ')}
+          >
+            <div className="absolute inset-0">
+              <Media
+                media={block.media}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                size="feature"
+                className="h-full w-full"
+              />
+            </div>
+            <span
+              aria-hidden="true"
+              className={[
+                'absolute bottom-0 h-1.5 w-1/3 bg-route lg:h-1/2 lg:w-1.5',
+                imageLeft ? 'left-0 lg:right-0 lg:left-auto' : 'left-0',
+              ].join(' ')}
+            />
+          </div>
+          <div
+            className="flex flex-col justify-center py-14 md:py-20"
+            style={
+              imageLeft
+                ? { paddingLeft: 'clamp(1.5rem,5vw,5rem)', paddingRight: pad }
+                : { paddingLeft: pad, paddingRight: 'clamp(1.5rem,5vw,5rem)' }
+            }
+          >
+            {block.eyebrow ? (
+              <p className="mb-3 font-semibold text-signal-dark">{block.eyebrow}</p>
+            ) : null}
+            <span aria-hidden="true" className="mb-5 block h-1.5 w-12 bg-route" />
+            {block.heading ? (
+              <h2
+                id={id}
+                className="text-[clamp(2rem,1.4rem+2.2vw,3.2rem)] leading-[1.08] tracking-[-0.015em]"
+              >
+                {block.heading}
+              </h2>
+            ) : null}
+            <RichText
+              data={block.body}
+              className="checklist mt-6 max-w-[60ch] text-step-0 [&_p:first-child]:text-step-1 [&_p:first-child]:text-ink [.on-dark_&]:text-white/90"
+            />
+            <div className="mt-8">
+              <CMSLink
+                link={block.cta}
+                appearance="primary"
+                className="btn-more"
+                data-cta-location="text-image"
+              />
+            </div>
+          </div>
+        </div>
+      </Section>
+    )
+  }
   return (
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-14">

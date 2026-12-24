@@ -40,6 +40,7 @@ export const HeroBlock: Block = {
             { label: 'Slider (full-bleed, multiple slides)', value: 'slider' },
             { label: 'Banner (photo background, centred title)', value: 'banner' },
             { label: 'Text only', value: 'minimal' },
+            { label: 'Statement (large text, link on the right)', value: 'statement' },
           ],
           admin: { width: '50%' },
         },
@@ -226,6 +227,15 @@ export const TextImageBlock: Block = {
       admin: {
         description: 'Tinted panel, e.g. a heading and a checklist. Shown when no photo is set.',
       },
+    },
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard (side by side in the column)', value: 'standard' },
+        { label: 'Photo bleeds to the page edge', value: 'bleed' },
+      ],
     },
     {
       name: 'imagePosition',

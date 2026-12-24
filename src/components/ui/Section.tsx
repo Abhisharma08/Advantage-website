@@ -75,3 +75,52 @@ export function SectionHeading({
     </div>
   )
 }
+
+/**
+ * Section header in two columns: a large left-aligned heading with the placement bar, and the
+ * intro (and an optional link) beside it. Stacks on small screens.
+ */
+export function SplitHeading({
+  id,
+  heading,
+  intro,
+  action,
+  className,
+}: {
+  id?: string
+  heading?: string | null
+  intro?: string | null
+  action?: React.ReactNode
+  className?: string
+}) {
+  if (!heading && !intro) return null
+  return (
+    <div
+      className={['mb-10 grid gap-6 md:mb-14 lg:grid-cols-12 lg:items-end lg:gap-12', className]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <div className="lg:col-span-6">
+        <span aria-hidden="true" className="mb-5 block h-1.5 w-12 bg-route" />
+        {heading ? (
+          <h2
+            id={id}
+            className="text-[clamp(2rem,1.4rem+2.2vw,3.2rem)] leading-[1.08] tracking-[-0.015em]"
+          >
+            {heading}
+          </h2>
+        ) : null}
+      </div>
+      {intro || action ? (
+        <div className="lg:col-span-6 lg:pb-1">
+          {intro ? (
+            <p className="max-w-[52ch] text-step-1 leading-relaxed text-stone [.on-dark_&]:text-white/80">
+              {intro}
+            </p>
+          ) : null}
+          {action ? <div className="mt-5">{action}</div> : null}
+        </div>
+      ) : null}
+    </div>
+  )
+}

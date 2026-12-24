@@ -2,7 +2,13 @@ import type { Block } from 'payload'
 
 import { sectionSettings } from '@/fields/sectionSettings'
 
-export const ALLOWED_VIDEO_HOSTS = ['www.youtube.com', 'youtube.com', 'youtu.be', 'player.vimeo.com', 'vimeo.com'] as const
+export const ALLOWED_VIDEO_HOSTS = [
+  'www.youtube.com',
+  'youtube.com',
+  'youtu.be',
+  'player.vimeo.com',
+  'vimeo.com',
+] as const
 
 export function validateVideoUrl(value: unknown): true | string {
   if (!value) return true
@@ -10,7 +16,9 @@ export function validateVideoUrl(value: unknown): true | string {
   try {
     const u = new URL(value)
     if (u.protocol !== 'https:') return 'Use an https:// URL'
-    return (ALLOWED_VIDEO_HOSTS as readonly string[]).includes(u.host) ? true : 'Only YouTube and Vimeo links are allowed'
+    return (ALLOWED_VIDEO_HOSTS as readonly string[]).includes(u.host)
+      ? true
+      : 'Only YouTube and Vimeo links are allowed'
   } catch {
     return 'Invalid URL'
   }
@@ -30,7 +38,11 @@ export const GalleryBlock: Block = {
       minRows: 1,
       fields: [
         { name: 'media', type: 'upload', relationTo: 'media', required: true },
-        { name: 'caption', type: 'text', admin: { description: 'Overrides the media caption (optional).' } },
+        {
+          name: 'caption',
+          type: 'text',
+          admin: { description: 'Overrides the media caption (optional).' },
+        },
       ],
     },
     {
@@ -46,10 +58,23 @@ export const GalleryBlock: Block = {
           ],
           admin: { width: '50%' },
         },
-        { name: 'lightbox', type: 'checkbox', defaultValue: true, label: 'Open images in a lightbox', admin: { width: '50%' } },
+        {
+          name: 'lightbox',
+          type: 'checkbox',
+          defaultValue: true,
+          label: 'Open images in a lightbox',
+          admin: { width: '50%' },
+        },
       ],
     },
-    { name: 'initialCount', type: 'number', min: 3, max: 200, defaultValue: 12, admin: { description: 'Images shown before “Show more”.' } },
+    {
+      name: 'initialCount',
+      type: 'number',
+      min: 3,
+      max: 200,
+      defaultValue: 12,
+      admin: { description: 'Images shown before “Show more”.' },
+    },
     sectionSettings,
   ],
 }
@@ -107,8 +132,18 @@ export const VideoBlock: Block = {
       filterOptions: { mimeType: { contains: 'video' } },
       admin: { condition: (_, s) => s?.source === 'upload' },
     },
-    { name: 'url', type: 'text', validate: validateVideoUrl, admin: { condition: (_, s) => s?.source === 'embed' } },
-    { name: 'title', type: 'text', required: true, admin: { description: 'Accessible title for the video.' } },
+    {
+      name: 'url',
+      type: 'text',
+      validate: validateVideoUrl,
+      admin: { condition: (_, s) => s?.source === 'embed' },
+    },
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+      admin: { description: 'Accessible title for the video.' },
+    },
     { name: 'poster', type: 'upload', relationTo: 'media' },
     { name: 'caption', type: 'text' },
     sectionSettings,

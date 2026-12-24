@@ -1,7 +1,8 @@
-# HTTPS for the site: Caddy obtains and renews certificates automatically once the domain's
-# DNS points at this server. www redirects to the bare domain (one canonical host).
+# HTTPS for the site: Caddy obtains and renews certificates automatically once each domain's
+# DNS points at this server. One canonical host (SITE_DOMAIN); www and the other domains the
+# business owns (REDIRECT_DOMAINS, comma-separated) redirect to it permanently, keeping the path.
 
-www.{$SITE_DOMAIN} {
+{$REDIRECT_HOSTS} {
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
 

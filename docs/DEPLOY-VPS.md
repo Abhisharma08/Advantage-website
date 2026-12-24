@@ -106,6 +106,12 @@ can.
 | A | `@` | server IP |
 | A | `www` | server IP |
 
+Do the same for every domain in `REDIRECT_DOMAINS` (currently `advanintegrated.com` and
+`advanintegrated.co.in`): an `A` record for `@` to the server IP, and `www` as an `A` record to the
+server IP or a `CNAME` to `@`. Turn off any registrar "domain forwarding" on them: the server does
+the redirect, keeping the path (GoDaddy's forwarding only redirected the home page). Leave
+`MX` and other mail records alone.
+
 Remove any old `AAAA` records that point elsewhere. Within minutes of the change Caddy obtains
 the certificates by itself (`dc logs caddy` shows `certificate obtained`). Then check:
 
@@ -114,6 +120,8 @@ curl -sI https://advanintegrated.in/ | head -1                 # 200
 curl -sI https://www.advanintegrated.in/ | grep -i location     # → https://advanintegrated.in/
 curl -sI http://advanintegrated.in/ | grep -i location          # → https://
 curl -sI https://advanintegrated.in/Metro-Advertising/ | grep -iE '^HTTP|location'   # 308 → /metro-advertising
+curl -sI https://advanintegrated.com/our-work | grep -i location     # → https://advanintegrated.in/our-work
+curl -sI https://www.advanintegrated.co.in/blog | grep -i location  # → https://advanintegrated.in/blog
 ```
 
 ## After launch

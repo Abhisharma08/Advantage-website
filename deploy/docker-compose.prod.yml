@@ -82,6 +82,8 @@ services:
       - '443:443/udp'
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN}
+      # www + the other domains, all redirected to SITE_DOMAIN.
+      REDIRECT_HOSTS: www.${SITE_DOMAIN}${REDIRECT_DOMAINS:+, ${REDIRECT_DOMAINS}}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

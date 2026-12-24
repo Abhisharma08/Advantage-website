@@ -2,6 +2,7 @@ import React from 'react'
 
 import { isMediaDoc, Media } from '@/components/ui/Media'
 import { Section, SplitHeading } from '@/components/ui/Section'
+import { LogoMarqueeClient } from './LogoMarqueeClient'
 import { listClients } from '@/lib/cms/queries'
 import { slugify } from '@/lib/routing/normalize'
 import { mediaSrc } from '@/lib/url'
@@ -60,22 +61,41 @@ export async function LogoCloudBlock({ block }: BlockProps<'logoCloud'>) {
     <Section settings={block.settings} labelledBy={id}>
       <div className="container-site">
         <SplitHeading id={id} heading={block.heading} intro={block.intro} />
-        <ul className="flex flex-wrap justify-center gap-y-10 border-t border-rule pt-10">
-          {withLogos.map((c) => (
-            <li
-              key={c.id}
-              className="flex h-16 w-1/3 items-center justify-center px-3 sm:w-1/5 md:px-6"
-            >
-              <Media
-                media={c.logo}
-                sizes="160px"
-                size="thumbnail"
-                alt={c.name}
-                imgClassName="h-auto max-h-12 w-auto max-w-[8.5rem] object-contain"
-              />
-            </li>
-          ))}
-        </ul>
+        {block.display === 'marquee' ? (
+          <LogoMarqueeClient label={block.heading ?? 'Clients'} count={withLogos.length}>
+            {withLogos.map((c) => (
+              <li
+                key={c.id}
+                className="flex h-16 shrink-0 items-center justify-center px-6 md:px-10"
+              >
+                <Media
+                  media={c.logo}
+                  sizes="160px"
+                  size="thumbnail"
+                  alt={c.name}
+                  imgClassName="h-auto max-h-12 w-auto max-w-[8.5rem] object-contain"
+                />
+              </li>
+            ))}
+          </LogoMarqueeClient>
+        ) : (
+          <ul className="flex flex-wrap justify-center gap-y-10 border-t border-rule pt-10">
+            {withLogos.map((c) => (
+              <li
+                key={c.id}
+                className="flex h-16 w-1/3 items-center justify-center px-3 sm:w-1/5 md:px-6"
+              >
+                <Media
+                  media={c.logo}
+                  sizes="160px"
+                  size="thumbnail"
+                  alt={c.name}
+                  imgClassName="h-auto max-h-12 w-auto max-w-[8.5rem] object-contain"
+                />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Section>
   )

@@ -105,6 +105,15 @@ export const LogoCloudBlock: Block = {
       admin: { condition: (_, s) => s?.mode === 'manual' },
     },
     { name: 'limit', type: 'number', min: 1, max: 100, defaultValue: 30 },
+    {
+      name: 'display',
+      type: 'select',
+      defaultValue: 'wall',
+      options: [
+        { label: 'Wall (all logos in even rows)', value: 'wall' },
+        { label: 'Scrolling row (logos move slowly in an endless loop)', value: 'marquee' },
+      ],
+    },
     sectionSettings,
   ],
 }

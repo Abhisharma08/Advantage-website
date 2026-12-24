@@ -1133,6 +1133,7 @@ export interface LogoCloudBlock {
   mode?: ('featured' | 'all' | 'manual') | null;
   clients?: (number | Client)[] | null;
   limit?: number | null;
+  display?: ('wall' | 'marquee') | null;
   settings?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
@@ -2466,6 +2467,7 @@ export interface LogoCloudBlockSelect<T extends boolean = true> {
   mode?: T;
   clients?: T;
   limit?: T;
+  display?: T;
   settings?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;

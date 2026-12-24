@@ -12,6 +12,7 @@ import * as migration_20261218_083032_ai_crawlers from './20261218_083032_ai_cra
 import * as migration_20261218_090541_hero_video_phone from './20261218_090541_hero_video_phone';
 import * as migration_20261218_164020_media_object_key from './20261218_164020_media_object_key';
 import * as migration_20261224_044133_home_revamp from './20261224_044133_home_revamp';
+import * as migration_20261224_105924_logo_display from './20261224_105924_logo_display';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261224_044133_home_revamp.up,
     down: migration_20261224_044133_home_revamp.down,
-    name: '20261224_044133_home_revamp'
+    name: '20261224_044133_home_revamp',
+  },
+  {
+    up: migration_20261224_105924_logo_display.up,
+    down: migration_20261224_105924_logo_display.down,
+    name: '20261224_105924_logo_display'
   },
 ];

@@ -530,6 +530,8 @@ function sectionToBlocks(
           intro: s.intro,
           mode: 'all',
           limit: 40,
+          // "Proudly Bonded With" (about) scrolls; the Clients page list stays a wall.
+          display: s.heading === 'Proudly Bonded With' ? 'marquee' : 'wall',
           settings: settings('brand'),
         },
       ]
@@ -1140,6 +1142,7 @@ async function main() {
         heading: logos.heading,
         mode: 'featured',
         limit: 30,
+        display: 'marquee',
         settings: settings('default'),
       })
     if (cta && formId && formId > 0)

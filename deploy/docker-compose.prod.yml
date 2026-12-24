@@ -63,6 +63,9 @@ services:
       TRUST_PROXY: 'true'
       TRUST_PROXY_HOPS: '1'
       INTERNAL_URL: http://127.0.0.1:3000
+    # Loopback only: lets the server (or an SSH tunnel) reach the site without Caddy.
+    ports:
+      - '127.0.0.1:3000:3000'
     volumes:
       - media:/app/media
     depends_on:
@@ -79,7 +82,6 @@ services:
       - '443:443/udp'
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN}
-      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

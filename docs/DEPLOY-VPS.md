@@ -21,7 +21,7 @@ dc() { docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env.p
 
 ## Server
 
-Ubuntu 22.04/24.04 or Debian 12, at least 2 GB memory (the setup adds swap below 4 GB, which the
+Ubuntu 22.04/24.04 or Debian 12, at least 2 GB memory (the setup adds 4 GB swap below 8 GB, which the
 build needs) and 20 GB disk. Ports 80 and 443 must be free.
 
 ```bash
@@ -40,7 +40,6 @@ nano deploy/.env.production
 ```
 
 - `POSTGRES_PASSWORD` must also appear inside `BUILD_DATABASE_URL`.
-- `ACME_EMAIL` receives certificate notices.
 - Use a **new** `PAYLOAD_SECRET`, not the preview's. Signed-in sessions don't carry over, so
   everyone signs in again once.
 - Email (`SMTP_*`, `LEAD_EMAIL_ENABLED=true`) and Cloudflare Turnstile keys can be added later. The
@@ -84,13 +83,18 @@ dc ps                                                        # app should be "he
 
 ## Test before switching the domain
 
-Caddy can't get a certificate until the domain points at the server, so test the site directly:
+Caddy can't get a certificate until the domain points at the server, so start everything except
+Caddy (`dc up -d postgres app`) and test the site on the server's loopback port:
 
 ```bash
-docker run --rm --network advantage-prod_private curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://app:3000/
-docker run --rm --network advantage-prod_private curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://app:3000/no-such-page   # 404
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/               # 200
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/no-such-page   # 404
 dc logs app --tail 50
 ```
+
+To look at it in a browser from your computer: `ssh -L 3001:127.0.0.1:3000 <user>@<server>`, then
+open `http://localhost:3001`. Start Caddy (`dc up -d`) only when switching the domain, so it does
+not keep failing certificate requests before the DNS points here.
 
 ## Switch the domain
 

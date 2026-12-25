@@ -236,7 +236,7 @@ export function ContactInfoCards({ settings }: { settings: SiteSetting }) {
           key={c.key}
           className={[
             'rounded-[var(--radius-sm)] px-6 py-5',
-            i % 2 === 0 ? 'bg-[#fff6ef]' : 'bg-signal-tint',
+            i % 2 === 0 ? 'bg-paper' : 'bg-signal-tint',
           ].join(' ')}
         >
           <p className="flex items-center gap-3 font-semibold text-ink">

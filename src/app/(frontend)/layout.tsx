@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export const viewport: Viewport = { themeColor: '#050748', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#1a1a1a', width: 'device-width', initialScale: 1 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const [seo, draft, nonce] = await Promise.all([

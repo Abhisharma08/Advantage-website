@@ -280,7 +280,7 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
       <Section settings={block.settings} labelledBy={id}>
         <div className="container-site">
           <SectionHeading id={id} heading={block.heading} eyebrow={block.eyebrow} />
-          <ul className="grid gap-x-10 gap-y-7 rounded-[var(--radius-md)] bg-gradient-to-b from-[#3f9f17] to-signal px-6 py-8 text-white sm:px-10 md:grid-cols-2 md:py-10">
+          <ul className="grid gap-x-10 gap-y-7 rounded-[var(--radius-md)] bg-signal px-6 py-8 text-white sm:px-10 md:grid-cols-2 md:py-10">
             {items.map((item, i) => (
               <li key={item.id ?? i} className="flex gap-5">
                 <FeatureIcon item={item} tone="onGreen" />
@@ -314,7 +314,7 @@ export function FeatureListBlock({ block }: BlockProps<'featureList'>) {
                   'rounded-[var(--radius-md)] p-7',
                   i % 2 === 0
                     ? 'rounded-bl-[3rem] bg-signal-tint sm:self-start'
-                    : 'bg-[#fff6ef] sm:mt-8',
+                    : 'bg-paper sm:mt-8',
                 ].join(' ')}
               >
                 <h3 className="text-step-1 font-semibold">{item.title}</h3>
@@ -711,7 +711,7 @@ export function CtaBlock({
         className="py-10 md:py-14"
       >
         <div className="container-site">
-          <div className="on-dark mx-auto max-w-3xl rounded-[var(--radius-md)] bg-gradient-to-b from-[#3f9f17] to-signal px-6 py-8 text-center text-white">
+          <div className="on-dark mx-auto max-w-3xl rounded-[var(--radius-md)] bg-signal px-6 py-8 text-center text-white">
             <h2 id={id} className="text-step-2 font-medium text-white">
               {block.heading}
             </h2>

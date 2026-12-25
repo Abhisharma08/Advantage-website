@@ -1,24 +1,26 @@
 @import 'tailwindcss';
 
 /*
- * AD Vantage design tokens — aligned with the live advanintegrated.in brand:
- * Instrument Sans (semibold headings), dark-navy headings (#050748), brand green (#4abc1e) for accents and fills,
- * light-green tint bands (#e3ffd9) and a near-black navy footer (#000014).
- * Text-bearing green (buttons, dates, links) uses a deeper green of the same hue (#2e7d0f)
- * so white/green text meets WCAG AA (the source green is 2.47:1 on white).
+ * AD Vantage design tokens — brand palette (2026-12-25):
+ * Primary green #41AC3A, secondary green #72B737, dark grey #6F6F6F, light grey #C6C6C6,
+ * dark text #1A1A1A. Instrument Sans, semibold headings.
+ * The brand greens are 2.9:1 and 2.5:1 on white, so they carry accents and fills (bars, icons,
+ * focus, tints) and green text on dark. Text-bearing green on light backgrounds (buttons with
+ * white text, links) uses a deeper shade of the primary hue, #307E2A (5.1:1 with white, WCAG AA).
  */
 @theme {
-  --color-ink: #050748;
-  --color-body: #2f3150;
-  --color-paper: #f6f8fb;
+  --color-ink: #1a1a1a;
+  --color-body: #1a1a1a;
+  --color-paper: #f5f5f5;
   --color-white: #ffffff;
-  --color-signal: #2e7d0f;
-  --color-signal-dark: #245f0b;
-  --color-signal-tint: #e3ffd9;
-  --color-route: #4abc1e;
-  --color-stone: #5f6184;
-  --color-rule: #e4e6ef;
-  --color-night: #000014;
+  --color-signal: #307e2a;
+  --color-signal-dark: #276723;
+  --color-signal-tint: #ecf7eb;
+  --color-route: #41ac3a;
+  --color-secondary: #72b737;
+  --color-stone: #6f6f6f;
+  --color-rule: #c6c6c6;
+  --color-night: #1a1a1a;
   --color-danger: #b3261e;
 
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
@@ -246,7 +248,7 @@
   .btn-primary {
     background: var(--color-signal);
     color: #fff;
-    box-shadow: 0 8px 20px -10px rgb(46 125 15 / 0.7);
+    box-shadow: 0 8px 20px -10px rgb(48 126 42 / 0.6);
   }
   .btn-primary:hover {
     background: var(--color-signal-dark);
@@ -290,7 +292,7 @@
       box-shadow 200ms;
   }
   .site-header[data-scrolled='true'] {
-    box-shadow: 0 10px 30px -20px rgb(5 7 72 / 0.45);
+    box-shadow: 0 10px 30px -20px rgb(26 26 26 / 0.4);
   }
   .site-main {
     padding-top: 4.5rem;

@@ -6,7 +6,7 @@ const BG: Record<string, string> = {
   default: 'bg-white',
   muted: 'bg-paper',
   brand: 'bg-signal-tint',
-  dark: 'bg-[#161d2b] text-white on-dark',
+  dark: 'bg-night text-white on-dark',
 }
 const SPACE: Record<string, string> = {
   compact: 'py-10 md:py-12',
